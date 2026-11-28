@@ -14,16 +14,38 @@ import { sql } from '@/lib/db'
 const PARTNERSHIP_TYPE = 'Partner with us'
 const PARTNERSHIP_INBOX = 'partnership@labelnest.in'
 
+// The notification is internal (a LabelNest mailbox), so it goes through Access Admin's mail gateway when MAIL_GATEWAY_URL and MAIL_GATEWAY_KEY are set,
+// with the visitor as the reply-to address. Any failure falls back to Brevo below.
+async function viaGateway(to: string, replyTo: string, subject: string, html: string): Promise<boolean> {
+  const url = process.env.MAIL_GATEWAY_URL
+  const key = process.env.MAIL_GATEWAY_KEY
+  if (!url || !key || !/@labelnest\.in$/i.test(to)) return false
+  try {
+    const res = await fetch(`${url.replace(/\/$/, '')}/api/mail/send`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-gate-key': key },
+      body: JSON.stringify({ app: 'website_admin', to, replyTo, subject, html }),
+      signal: AbortSignal.timeout(8000),
+    })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
 async function notifyContactSubmission(senderName: string, senderEmail: string, subject: string, message: string, to = 'contact@labelnest.in') {
+  const safeName = senderName.replace(/[<>&]/g, '')
+  const safeEmail = senderEmail.replace(/[<>&]/g, '')
+  const safeSubject = subject.replace(/[<>&]/g, '')
+  const safeMessage = message.replace(/[<>&]/g, '').replace(/\n/g, '<br/>')
+  const subjectLine = `[Contact form] ${safeSubject || 'New submission'}`
+  const htmlBody = `<p><strong>${safeName}</strong> (${safeEmail}) submitted the contact form.</p><p>${safeMessage}</p>`
+  if (await viaGateway(to, senderEmail, subjectLine, htmlBody)) return
   const apiKey = process.env.BREVO_API_KEY
   if (!apiKey) {
     console.warn('[contact] BREVO_API_KEY not configured — notification not sent')
     return
   }
-  const safeName = senderName.replace(/[<>&]/g, '')
-  const safeEmail = senderEmail.replace(/[<>&]/g, '')
-  const safeSubject = subject.replace(/[<>&]/g, '')
-  const safeMessage = message.replace(/[<>&]/g, '').replace(/\n/g, '<br/>')
   try {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -32,8 +54,8 @@ async function notifyContactSubmission(senderName: string, senderEmail: string, 
         sender: { name: 'LabelNest Website', email: 'newsletter@labelnest.in' },
         to: [{ email: to }],
         replyTo: { email: senderEmail, name: senderName },
-        subject: `[Contact form] ${safeSubject || 'New submission'}`,
-        htmlContent: `<p><strong>${safeName}</strong> (${safeEmail}) submitted the contact form.</p><p>${safeMessage}</p>`,
+        subject: subjectLine,
+        htmlContent: htmlBody,
       }),
     })
     if (!res.ok) console.error('[contact] notification email failed:', await res.text())
