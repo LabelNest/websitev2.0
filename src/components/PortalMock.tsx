@@ -448,7 +448,84 @@ const MORE2: Record<string, () => ReactNode> = {
     </Frame>
   ),
 }
-Object.assign(SCENES, MORE, MORE2)
+const STUDIO = ['Home', 'Explore', 'Markets', 'Pulse', 'Observatory', 'Workspace']
+const DISC = ['Thesis', 'Companies', 'Pipeline', 'Data rooms', 'Introductions']
+
+// Atlas launch page scenes: Intelligence Studio, Deal Discovery, the relationship path, field history, Observatory and the suite.
+const MORE3: Record<string, () => ReactNode> = {
+  'atlas-studio-plan': () => (
+    <Frame url="atlas.labelnest.in/intelligence" nav={STUDIO} on={0} title="Intelligence Studio" sub="The plan comes first">
+      <div className="pm-search"><span>Which fintechs raised a seed round this quarter?</span><b>Analyse</b></div>
+      <div className="pm-row pm-12">
+        <div className="pm-card"><h4>The plan</h4>
+          {[['Look at', 'Funding events, last 90 days, seed stage'], ['Filter to', 'Fintech, reviewed events only'], ['Group by', 'City, round size and lead investor'], ['Write', 'A report with sources and method']].map((r, i) => <div className="pm-li" key={r[0]}><span className="pm-pill">{i + 1}</span><p><b>{r[0]}</b><small>{r[1]}</small></p></div>)}
+        </div>
+        <div className="pm-card"><h4>Before you run</h4><div className="pm-k">Depth</div><div style={{ margin: '.4em 0 .8em' }}><span className="pm-chip">Answer</span><span className="pm-chip">Brief</span><span className="pm-chip on">Report</span></div><div className="pm-k">Cost</div><div className="pm-v">100 credits</div><div className="pm-note pm-k">Nothing is charged until you press Run.</div></div>
+      </div>
+    </Frame>
+  ),
+  'atlas-studio-depth': () => (
+    <Frame url="atlas.labelnest.in/intelligence" nav={STUDIO} on={0} title="Choose the depth" sub="Pay only when you press Run">
+      <div className="pm-row pm-c4">{[['Answer', '25', 'The conclusion, the key numbers and one chart.'], ['Brief', '50', 'Summary, momentum, who is active and next steps.'], ['Report', '100', 'Stages, sectors, cities, largest rounds and method.'], ['Custom', 'from 500', 'Built for your question by our team.']].map((d, i) => <div className="pm-card" key={d[0]} style={i === 2 ? { borderColor: '#1F3A5F', boxShadow: '0 0 0 2px #1F3A5F' } : undefined}><h4>{d[0]}</h4><div className="pm-v">{d[1]}</div><div className="pm-k">credits</div><p className="pm-k" style={{ marginTop: '.8em' }}>{d[2]}</p></div>)}</div>
+    </Frame>
+  ),
+  'atlas-studio-report': () => (
+    <Frame url="atlas.labelnest.in/intelligence/report" nav={STUDIO} on={0} title="Seed rounds in fintech, this quarter" sub="Report">
+      <div className="pm-row pm-c4" style={{ marginBottom: '1em' }}><Stat k="Seed rounds" v="42" /><Stat k="Median round" v="$1.8M" /><Stat k="Active investors" v="31" /><Stat k="Largest round" v="$6.5M" /></div>
+      <div className="pm-row pm-12">
+        <div className="pm-card"><h4>Rounds by city</h4><Bars rows={[['Bengaluru', 78, '19'], ['Mumbai', 52, '12'], ['Delhi NCR', 38, '9'], ['Hyderabad', 16, '4'], ['Other', 8, '2']]} /></div>
+        <div className="pm-card"><h4>Sources and method</h4><div className="pm-li"><p>38 reviewed events<small>Filings, press releases, firm sites</small></p><span className="pm-pill g">Reviewed</span></div><div className="pm-li"><p>4 early signals<small>Kept apart, not counted</small></p><span className="pm-pill a">Unconfirmed</span></div></div>
+      </div>
+    </Frame>
+  ),
+  'atlas-discovery-fit': () => (
+    <Frame url="atlas.labelnest.in/discovery" nav={DISC} on={1} title="Deal Discovery" sub="Your thesis, set once">
+      <div style={{ marginBottom: '.6em' }}><span className="pm-chip on">Sector: Climate</span><span className="pm-chip on">Country: India</span><span className="pm-chip on">Stage: Seed to Series A</span></div>
+      <div className="pm-card"><table className="pm-t"><thead><tr><th>Company</th><th>Fit</th><th>How it got here</th><th>Last signal</th></tr></thead><tbody>
+        {[['Kestrel Energy', 94, 'Programme network', 'Data room updated'], ['Alder Grid', 88, 'Founder application', 'Hire'], ['Northfield Cells', 81, 'Programme network', 'Grant won'], ['Harbor Water', 74, 'Atlas record', 'News']].map((r) => <tr key={r[0] as string}><td><b>{r[0]}</b></td><td><span className="pm-pill g">{r[1]}% fit</span></td><td>{r[2]}</td><td>{r[3]}</td></tr>)}
+      </tbody></table></div>
+    </Frame>
+  ),
+  'atlas-discovery-screen': () => (
+    <Frame url="atlas.labelnest.in/discovery/kestrel-energy" nav={DISC} on={1} title="Kestrel Energy" sub="AI screen, 25 credits">
+      <div className="pm-row pm-c2">
+        <div className="pm-card"><h4>Fit with your thesis</h4><Ring pct={94} label="fit" color="#2C6B4B" /><Bars rows={[['Sector', 100], ['Country', 100], ['Stage', 82]]} tone="g" /></div>
+        <div className="pm-card"><h4>A short read</h4><div className="pm-li"><p>Strong<small>Sector and country match, revenue in two cities</small></p><span className="pm-pill g">Fit</span></div><div className="pm-li"><p>Gap<small>No audited financials in the data room yet</small></p><span className="pm-pill a">Ask</span></div><div style={{ marginTop: '.8em' }}><span className="pm-chip on">Add to pipeline</span><span className="pm-chip">Request data room</span><span className="pm-chip">Ask for an introduction</span></div></div>
+      </div>
+    </Frame>
+  ),
+  'atlas-discovery-pipeline': () => (
+    <Frame url="atlas.labelnest.in/discovery/pipeline" nav={DISC} on={2} title="Your pipeline" sub="From first look to introduction">
+      <div className="pm-row pm-c4">{[['Watching', ['Harbor Water', 'Alder Grid']], ['Screening', ['Northfield Cells']], ['Data room asked', ['Kestrel Energy']], ['Introduction', ['Meridian Soil']]].map((c) => <div className="pm-card" key={c[0] as string}><h4>{c[0]}</h4>{(c[1] as string[]).map((n) => <div className="pm-tile" key={n} style={{ minHeight: '3.5em', marginBottom: '.5em', padding: '.7em' }}>{n}</div>)}</div>)}</div>
+    </Frame>
+  ),
+  'atlas-path': () => (
+    <Frame url="atlas.labelnest.in/relationships" nav={ATLAS} on={2} title="Relationship explorer" sub="Four steps out">
+      <div className="pm-row pm-c4" style={{ alignItems: 'center' }}>{[['Capital manager', 'Northfield Capital'], ['Fund', 'Northfield Fund II'], ['Capital provider', 'Meridian Pension'], ['Partner firm', 'Harbor Ridge Advisers']].map((n, i) => <div className="pm-card" key={n[0]} style={{ textAlign: 'center' }}><div className="pm-k">{n[0]}</div><b>{n[1]}</b><div style={{ marginTop: '.6em' }}><span className={'pm-pill ' + (i === 2 ? 'a' : 'g')}>{i === 2 ? 'Inferred' : 'Confirmed'}</span></div></div>)}</div>
+      <div className="pm-note"><b>Why you are seeing this</b><div className="pm-k">Confirmed links say a source states them. Inferred links are worked out from the data and are marked, so you know which to double check.</div></div>
+    </Frame>
+  ),
+  'atlas-provenance': () => (
+    <Frame url="atlas.labelnest.in/firm/northfield-capital" nav={ATLAS} on={2} title="Northfield Capital" sub="Open any field">
+      <div className="pm-card">
+        {[['Headquarters', 'Mumbai, India', 'Regulator register', 'g', 'Re-checked by a rule'], ['Fund size', '$420M', 'Filing', 'g', 'Checked by a person'], ['Strategy', 'Venture, early stage', 'Firm website', 'a', 'Source on file'], ['Team size', '38', 'LinkedIn', 'r', 'Not reviewed']].map((r) => <div className="pm-li" key={r[0]}><p><b>{r[0]}: {r[1]}</b><small>Source: {r[2]}. Set by NestAgent, 12 Nov 2026</small></p><span className={'pm-pill ' + r[3]}>{r[4]}</span></div>)}
+      </div>
+    </Frame>
+  ),
+  'atlas-observatory': () => (
+    <Frame url="atlas.labelnest.in/observatory" nav={['Home', 'Explore', 'Markets', 'Pulse', 'Observatory', 'Workspace']} on={4} title="Observatory" sub="Published research from the record">
+      <div className="pm-row pm-c3">{[['Capital managers', 'Who raises, where, and how often'], ['Capital providers', 'Where institutional capital sits'], ['Ecosystem builders', 'The programmes behind the startups']].map((r) => <div className="pm-card" key={r[0]}><span className="pm-pill">Report</span><h4 style={{ margin: '.8em 0 .3em' }}>{r[0]}</h4><p className="pm-k">{r[1]}</p><p className="pm-k" style={{ marginTop: '.8em' }}>Method and sources on every page</p></div>)}</div>
+    </Frame>
+  ),
+  'atlas-suite': () => (
+    <Frame url="labelnest.in/nestlens" nav={['Atlas', 'Ascent', 'Command']} on={0} title="One record, three products" sub="First look to portfolio">
+      <div className="pm-row pm-c3">{[['Atlas', 'Find and research', 'Firms, funds, companies and people'], ['Ascent', 'Diligence', 'The founder data room, questions answered before you ask'], ['Command', 'Run the fund', 'Pipeline, portfolio and LP reports']].map((r) => <div className="pm-card" key={r[0]}><span className="pm-ico" /><h4 style={{ margin: '.8em 0 .2em' }}>{r[0]}</h4><div className="pm-k"><b>{r[1]}</b></div><p className="pm-k" style={{ marginTop: '.6em' }}>{r[2]}</p></div>)}</div>
+      <div className="pm-note pm-k">A fix made once reaches every product. Data created in Ascent can flow back after review.</div>
+    </Frame>
+  ),
+}
+
+Object.assign(SCENES, MORE, MORE2, MORE3)
 
 export const MOCK_IDS = Object.keys(SCENES)
 
