@@ -3,7 +3,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import PortalMock from '@/components/PortalMock'
 import SlideCarousel from '@/components/SlideCarousel'
-import { getAtlasStats, getPlans, inr, usd, num } from '@/lib/plans'
+import { getAtlasStats, getPlans, inr, usd, num, unlockPrice } from '@/lib/plans'
 
 // The Atlas launch announcement, rendered by /announcements/atlas-what-you-can-do.
 
@@ -213,7 +213,7 @@ export default async function AtlasLaunch() {
                 ['atlas-pulse', 'Market Pulse', 'Everything that changed in one place: fundraises, moves, deals, news and sector trends. Reviewed events and early signals are counted separately, never mixed.'],
                 ['atlas-observatory', 'Observatory', 'Published research drawn from the record, with the method and sources on every page.'],
                 ['atlas-notes', 'Field Notes', 'Know something we do not? Add it in about a minute. Every approved note earns credits and passes the same review as our own changes.'],
-                ['atlas-exports', 'Exports and credits', 'Export what you filtered, within your plan. Credits cover the premium reads, and your balance is always on screen.'],
+                ['atlas-unlocks', 'Unlocks, credits and exports', 'Unlock the full record with credits, and a higher plan makes every unlock cheaper. Export what you filtered, within your plan. Your balance is always on screen.'],
               ].map(([id, t, d]) => (
                 <div key={id}>
                   <div className="at-shotl">{mock(id, t)}</div>
@@ -268,12 +268,12 @@ export default async function AtlasLaunch() {
           <div className="ln-wrap" style={{ maxWidth: 900 }}>
             <p className="ln-eyebrow">What it costs</p>
             <h2 className="ln-h2">Ready to buy today.</h2>
-            <p className="ln-lead" style={{ margin: '18px 0 0' }}>Atlas is billed yearly. Credits unlock records and reads beyond your plan.</p>
+            <p className="ln-lead" style={{ margin: '18px 0 0' }}>Atlas is billed yearly. Every record you unlock uses credits, and a higher plan makes each unlock cheaper.</p>
             <table className="at-price">
-              <thead><tr><th>Plan</th><th>Per year</th><th>Seats</th><th>Exported rows a month</th></tr></thead>
+              <thead><tr><th>Plan</th><th>Per year</th><th>Seats</th><th>Price per unlock</th><th>Studio reports a month</th><th>Exported rows a month</th></tr></thead>
               <tbody>
                 {intel.map(([k, p]) => (
-                  <tr key={k}><td>{p.name.replace(/^Atlass*/, '')}{p.popular ? ' · popular' : ''}</td><td>{usd(p.priceUSD ?? 0)} <span style={{ color: 'var(--text3)', fontSize: 14 }}>({inr(p.priceINR ?? 0)})</span></td><td>{p.seats}</td><td>{num(p.exportsPerMonth)}</td></tr>
+                  <tr key={k}><td>{p.name.replace(/^Atlas\s*/, '')}{p.popular ? ' · popular' : ''}</td><td>{usd(p.priceUSD ?? 0)} <span style={{ color: 'var(--text3)', fontSize: 14 }}>({inr(p.priceINR ?? 0)})</span></td><td>{p.seats}</td><td>{unlockPrice(p)}</td><td>{num(p.studioReportsPerMonth)}</td><td>{num(p.exportsPerMonth)}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -285,7 +285,7 @@ export default async function AtlasLaunch() {
         <section id="credits" className="ln-sec">
           <div className="ln-wrap" style={{ maxWidth: 900 }}>
             <p className="ln-eyebrow">Credits</p>
-            <h2 className="ln-h2">You see the price before you run.</h2>
+            <h2 className="ln-h2">You see the price before you spend.</h2>
             <table className="at-price">
               <thead><tr><th>Intelligence Studio</th><th>What you get</th><th>Credits</th></tr></thead>
               <tbody>
