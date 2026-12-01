@@ -33,112 +33,29 @@ export interface Announcement {
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     slug: 'atlas-what-you-can-do',
-    title: 'What you can do with Atlas that you could not before',
+    title: 'Atlas is open for business: private markets intelligence, built around the job you need done',
     summary:
-      'Atlas is LabelNest’s private markets intelligence. Find who may back your fund and how to reach them, see companies before the round, and get a sourced answer to a plain-English question. Every fact carries where it came from.',
+      'Atlas is ready for customers. Find who may back your fund and how to reach them, see companies before the round, and get a sourced answer to a plain-English question. Plans start at $1,800 a year, and every fact carries its source.',
     date: '2026-12-01',
-    tag: 'Product',
-    readTime: '5 min read',
-    social: `What can you do with Atlas that you could not before?
+    tag: 'Launch',
+    readTime: '6 min read',
+    social: `You have seen the applications. You have not seen the data. Now it goes to market.
 
-Most databases tell you how much they hold. We would rather tell you what you can do with it.
+Atlas is open for business.
 
-With Atlas you can:
+Most databases tell you how much they hold. We would rather tell you what you can do with it:
 • Find capital providers by strategy, geography and size, and see the path to reach them
-• Set your thesis once and see companies before the round, with their fit already shown
+• Set your thesis once and see companies, before the round, with their fit already shown
 • Ask a question in plain English and get a report where every figure has its source
 
-Behind it sit 310,000+ firms, companies and people, and 7 million+ source records. Every fact carries where it came from, and we say plainly when something is not yet reviewed.
+Behind it sit 310,000+ firms, companies and people, and 7 million+ source records. Every fact carries where it came from.
 
-Everything, by the job you need done: ${SITE_URL}/announcements/atlas-what-you-can-do
+What it offers, the screens and the plans: ${SITE_URL}/announcements/atlas-what-you-can-do
 
 #PrivateMarkets #VentureCapital #PrivateEquity #FundManagers #LimitedPartners #FundraisingStrategy #DealSourcing #InvestmentResearch #MarketIntelligence #AlternativeInvestments #IndianStartups #Founders #FinTech`,
-    cta: {
-      title: 'Try Atlas',
-      text: 'Explore profiles, the relationship explorer and Intelligence Studio. Plans and credit prices are on the pricing page.',
-      label: 'Open Atlas',
-      href: 'https://atlas.labelnest.in',
-    },
+    // The page itself is a designed layout (src/components/AtlasLaunch.tsx); this body is the plain-text version for search and previews.
     body: [
-      {
-        t: 'lead',
-        text: 'Most databases tell you how much they hold. We would rather tell you what you can do with it. Atlas is built around three jobs: raising a fund, finding deals, and researching a market. Every fact in it carries where it came from.',
-      },
-      {
-        t: 'facts',
-        items: [
-          { label: 'Firms, companies, people', value: '310,000+' },
-          { label: 'Investment funds', value: '155,000+' },
-          { label: 'Companies', value: '91,000+' },
-          { label: 'Source records', value: '7 million+' },
-        ],
-      },
-      { t: 'note', text: 'Counts are what is recorded in Atlas on 25 November 2026, rounded down. They are not the whole market.' },
-
-      { t: 'h2', text: 'I am raising a fund' },
-      {
-        t: 'p',
-        text: 'You do not need a longer list of investors. You need the ones who invest like you, and a way to reach them.',
-      },
-      {
-        t: 'cards',
-        items: [
-          { title: 'Find who fits', text: 'Filter capital providers by strategy, geography and size.' },
-          { title: 'See the path', text: 'Start at a manager, see its funds, then the LPs and partner firms connected to it.' },
-          { title: 'Know how sure we are', text: 'Confirmed links say a source states them. Inferred links are worked out from the data and marked as such.' },
-        ],
-      },
-
-      { t: 'h2', text: 'I am finding deals' },
-      {
-        t: 'p',
-        text: 'By the time most deals reach you, someone else has seen them first. Atlas is built to show you companies earlier.',
-      },
-      {
-        t: 'steps',
-        items: [
-          { label: 'Step 1', title: 'Set your thesis once', bullets: ['Sector, country and stage', 'Every company on your list shows how well it fits'] },
-          { label: 'Step 2', title: 'See companies before the round', bullets: ['Our network of programmes, applications and founders’ own data rooms puts companies on your list early', 'Many companies elsewhere are only tracked after they are funded'] },
-          { label: 'Step 3', title: 'Screen, then go to the source', bullets: ['A quick AI screen for 25 credits, then add the good ones to a pipeline', 'Ask for the founder’s structured data room (Ascent), or an introduction'] },
-        ],
-      },
-
-      { t: 'h2', text: 'I am researching a market' },
-      {
-        t: 'p',
-        text: 'Intelligence Studio takes a question the way you would ask a colleague, for example “Which Indian fintechs raised a seed round this quarter?”. It shows its plan first, then writes the answer.',
-      },
-      {
-        t: 'cards',
-        items: [
-          { title: 'Answer · 25 credits', text: 'The conclusion, the key numbers and one chart.' },
-          { title: 'Brief · 50 credits', text: 'Summary, momentum, who is active and next steps.' },
-          { title: 'Report · 100 credits', text: 'Stages, sectors, cities, largest rounds and method.' },
-          { title: 'Custom · from 500 credits', text: 'Built for your question by our team.' },
-        ],
-      },
-      { t: 'p', text: 'You pay only when you press Run. Every figure carries its source, and if a part is not yet reviewed, the report says so.' },
-
-      { t: 'h2', text: 'Where every fact comes from' },
-      {
-        t: 'steps',
-        items: [
-          { label: 'Source', title: 'A fact starts with where it came from', bullets: ['Filings, company and fund sites, press releases and other public sources'] },
-          { label: 'Check', title: 'It is compared and logged', bullets: ['Each change is recorded, so a value can be traced and reverted'] },
-          { label: 'Review', title: 'It is reviewed, or marked as not reviewed', bullets: ['We say plainly when something has not been reviewed yet, so you know what to double check'] },
-        ],
-      },
-      { t: 'note', text: 'Data building is a continuous exercise. We keep building it, all in house, and what you see is what is recorded in Atlas, not the whole market.' },
-
-      { t: 'h2', text: 'From first look to portfolio' },
-      {
-        t: 'cards',
-        items: [
-          { title: 'Atlas', text: 'Find and research: firms, funds, companies and people.' },
-          { title: 'Ascent', text: 'The founder’s structured data room, with diligence questions answered before you ask.' },
-          { title: 'Command', text: 'Run the fund: pipeline, portfolio and reports.' },
-        ],
-      },
+      { t: 'lead', text: 'A year of building. Today Atlas is open for business: private markets intelligence built around the job you need done. Raise a fund, find deals before the round, and research a market, with every fact carrying its source.' },
     ],
   },
   {
