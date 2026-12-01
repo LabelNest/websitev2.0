@@ -30,6 +30,12 @@ export default async function AnnouncementPage({ params }: Props) {
   if (!a) notFound()
   const url = announcementUrl(a.slug)
   const others = ANNOUNCEMENTS.filter((x) => x.slug !== a.slug).slice(0, 3)
+  const cta = a.cta ?? {
+    title: 'Want to build with LabelNest?',
+    text: 'We work with partners who bring a sector and a market. We bring the technology, product and growth.',
+    label: 'Partner with us',
+    href: '/partners',
+  }
 
   const schema = {
     '@context': 'https://schema.org',
@@ -155,11 +161,11 @@ export default async function AnnouncementPage({ params }: Props) {
             })}
 
             <div style={{ marginTop: 48, padding: '24px 26px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14 }}>
-              <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: 18, color: 'var(--text)', marginBottom: 6 }}>Want to build with LabelNest?</div>
-              <p style={{ ...p, margin: '0 0 14px' }}>We work with partners who bring a sector and a market. We bring the technology, product and growth.</p>
-              <Link href="/partners" style={{ font: '600 13.5px var(--font-sans),system-ui,sans-serif', padding: '10px 16px', borderRadius: 8, background: 'var(--text)', color: 'var(--bg)', textDecoration: 'none', display: 'inline-block' }}>
-                Partner with us
-              </Link>
+              <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: 18, color: 'var(--text)', marginBottom: 6 }}>{cta.title}</div>
+              <p style={{ ...p, margin: '0 0 14px' }}>{cta.text}</p>
+              <a href={cta.href} style={{ font: '600 13.5px var(--font-sans),system-ui,sans-serif', padding: '10px 16px', borderRadius: 8, background: 'var(--text)', color: 'var(--bg)', textDecoration: 'none', display: 'inline-block' }}>
+                {cta.label}
+              </a>
             </div>
           </div>
         </article>
