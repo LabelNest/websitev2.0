@@ -1,20 +1,11 @@
-import { Metadata } from 'next'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import PortalMock from '@/components/PortalMock'
 import SlideCarousel from '@/components/SlideCarousel'
-import { getAtlasStats } from '@/lib/plans'
-import { pageMetadata } from '@/lib/seo'
+import { getAtlasStats, getPlans, inr, usd, num } from '@/lib/plans'
 
-export const revalidate = 300
-
-export async function generateMetadata(): Promise<Metadata> {
-  return pageMetadata('/atlas', {
-    title: 'Atlas — find who to talk to, find the deal, get the answer — LabelNest',
-    description: 'Atlas is private markets intelligence built around the job you need done: raise a fund, find deals before the round, and get a sourced answer to a plain-English question. Every fact carries its source.',
-  })
-}
+// The Atlas launch announcement, rendered by /announcements/atlas-what-you-can-do.
 
 const ATLAS_URL = 'https://atlas.labelnest.in'
 
@@ -79,10 +70,11 @@ const FAQ: [string, string][] = [
   ['Can I add what I know?', 'Yes. Field Notes lets you add something we do not have in about a minute. Every approved note earns credits and passes the same review as our own changes.'],
 ]
 
-export default async function AtlasLandingPage() {
-  const s = await getAtlasStats()
+export default async function AtlasLaunch() {
+  const [s, { plans }] = await Promise.all([getAtlasStats(), getPlans()])
+  const intel = ['atlas_basic', 'atlas_starter', 'atlas_growth', 'atlas_scale'].map((k) => [k, plans.intelligence[k]] as const).filter(([, p]) => p)
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
-  const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Atlas by LabelNest', applicationCategory: 'BusinessApplication', url: 'https://labelnest.in/atlas', publisher: { '@type': 'Organization', name: 'LabelNest India Private Limited', url: 'https://labelnest.in' } }
+  const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Atlas by LabelNest', applicationCategory: 'BusinessApplication', url: 'https://labelnest.in/announcements/atlas-what-you-can-do', publisher: { '@type': 'Organization', name: 'LabelNest India Private Limited', url: 'https://labelnest.in' } }
 
   return (
     <>
@@ -96,7 +88,7 @@ export default async function AtlasLandingPage() {
         <section className="ln-night at-hero">
           <div className="ln-wrap at-hero-grid">
             <div style={{ paddingBottom: 110 }}>
-              <p className="ln-eyebrow ln-rise">Atlas · private markets intelligence</p>
+              <p className="ln-eyebrow ln-rise">Announcement · 1 December 2026 · Atlas is open for business</p>
               <h1 className="ln-h1 ln-rise" style={{ ['--d' as string]: '.1s' }}>Find who to talk to. Find the deal. Get the answer.</h1>
               <p className="ln-lead ln-rise" style={{ margin: '24px 0 32px', maxWidth: '30em', ['--d' as string]: '.2s' }}>Most databases tell you how much they hold. Atlas is built around what you need to get done, and every fact in it carries its source.</p>
               <div className="ln-rise" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, ['--d' as string]: '.3s' }}>
@@ -125,7 +117,7 @@ export default async function AtlasLandingPage() {
 
         <nav className="at-nav" aria-label="On this page">
           <div className="ln-wrap">
-            <a href="#raise">Raising a fund</a><a href="#deals">Finding deals</a><a href="#research">Researching a market</a><a href="#tour">The full tour</a><a href="#trust">Where facts come from</a><a href="#suite">Atlas, Ascent, Command</a><a href="#credits">Credits</a><a href="#faq">Questions</a>
+            <a href="#raise">Raising a fund</a><a href="#deals">Finding deals</a><a href="#research">Researching a market</a><a href="#tour">The full tour</a><a href="#trust">Where facts come from</a><a href="#suite">Atlas, Ascent, Command</a><a href="#plans">Plans and credits</a><a href="#faq">Questions</a>
           </div>
         </nav>
 
@@ -268,6 +260,24 @@ export default async function AtlasLandingPage() {
                 <Link className="ln-tlink" href="/nestlens/capital">About Ascent</Link>
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Plans */}
+        <section id="plans" className="ln-sec" style={{ background: 'var(--bg2)' }}>
+          <div className="ln-wrap" style={{ maxWidth: 900 }}>
+            <p className="ln-eyebrow">What it costs</p>
+            <h2 className="ln-h2">Ready to buy today.</h2>
+            <p className="ln-lead" style={{ margin: '18px 0 0' }}>Atlas is billed yearly. Credits unlock records and reads beyond your plan.</p>
+            <table className="at-price">
+              <thead><tr><th>Plan</th><th>Per year</th><th>Seats</th><th>Exported rows a month</th></tr></thead>
+              <tbody>
+                {intel.map(([k, p]) => (
+                  <tr key={k}><td>{p.name.replace(/^Atlass*/, '')}{p.popular ? ' · popular' : ''}</td><td>{usd(p.priceUSD ?? 0)} <span style={{ color: 'var(--text3)', fontSize: 14 }}>({inr(p.priceINR ?? 0)})</span></td><td>{p.seats}</td><td>{num(p.exportsPerMonth)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p style={{ margin: '28px 0 0' }}><Link className="ln-tlink" href="/nestlens/pricing#atlas">Full pricing</Link></p>
           </div>
         </section>
 

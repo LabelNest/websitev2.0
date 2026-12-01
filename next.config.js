@@ -39,7 +39,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: '/announcements/atlas-what-you-can-do', destination: '/atlas', permanent: false },
+      { source: '/atlas', destination: '/announcements/atlas-what-you-can-do', permanent: false },
       { source: '/products/nestlens', destination: '/nestlens', permanent: true },
       { source: '/products/nesthr', destination: '/nesthr', permanent: true },
       { source: '/team/ankit-kumar-suman', destination: '/about/ankit', permanent: true },

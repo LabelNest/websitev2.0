@@ -4,10 +4,13 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CopyLink from '@/components/CopyLink'
+import AtlasLaunch from '@/components/AtlasLaunch'
 import { pageMetadata } from '@/lib/seo'
 import { ANNOUNCEMENTS, SITE_URL, announcementUrl, formatDate, getAnnouncement } from '@/lib/announcements'
 
 type Props = { params: Promise<{ slug: string }> }
+
+export const revalidate = 300
 
 export function generateStaticParams() {
   return ANNOUNCEMENTS.map((a) => ({ slug: a.slug }))
@@ -28,6 +31,8 @@ export default async function AnnouncementPage({ params }: Props) {
   const { slug } = await params
   const a = getAnnouncement(slug)
   if (!a) notFound()
+  // The Atlas launch is a designed page (screens, carousels, live plans), not text blocks.
+  if (slug === 'atlas-what-you-can-do') return <AtlasLaunch />
   const url = announcementUrl(a.slug)
   const others = ANNOUNCEMENTS.filter((x) => x.slug !== a.slug).slice(0, 3)
   const cta = a.cta ?? {
