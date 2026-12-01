@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import NestLensModuleNav from '@/components/NestLensModuleNav'
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 import { getContent, text, items } from '@/lib/siteContent'
-import { getPlans, inr, usd, num, unlimited, type ApiPlan } from '@/lib/plans'
+import { getPlans, inr, usd, num, unlimited, unlockPrice, type ApiPlan } from '@/lib/plans'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/pricing', {
@@ -84,10 +84,10 @@ export default async function PricingPage() {
 
         <div className="ln-wrap">
 
-          <Section id="atlas" title="Data on funds, companies and people." lead="Billed yearly. Credits unlock records beyond your plan.">
-            <table className="ln-tbl"><thead><tr><th>Plan</th><th>Price per year</th><th>Seats</th><th>Exported rows a month</th></tr></thead><tbody>
+          <Section id="atlas" title="Data on funds, companies and people." lead="Billed yearly. Every record you unlock uses credits, and a higher plan makes each unlock cheaper.">
+            <table className="ln-tbl"><thead><tr><th>Plan</th><th>Price per year</th><th>Seats</th><th>Price per unlock</th><th>Studio reports a month</th><th>Exported rows a month</th></tr></thead><tbody>
               {intel.map(([k, p]) => (
-                <tr key={k} className={p.popular ? 'hl' : undefined}><td className="nm">{p.name.replace(/^Atlas\s*/, '')}</td><td className="p">{usd(p.priceUSD ?? 0)}<small>{inr(p.priceINR ?? 0)}</small></td><td>{p.seats}</td><td>{num(p.exportsPerMonth)}</td></tr>
+                <tr key={k} className={p.popular ? 'hl' : undefined}><td className="nm">{p.name.replace(/^Atlas\s*/, '')}</td><td className="p">{usd(p.priceUSD ?? 0)}<small>{inr(p.priceINR ?? 0)}</small></td><td>{p.seats}</td><td>{unlockPrice(p)}</td><td>{num(p.studioReportsPerMonth)}</td><td>{num(p.exportsPerMonth)}</td></tr>
               ))}
             </tbody></table>
             <p className="pp-note">{text(c, 'pricing.atlas.note')}</p>

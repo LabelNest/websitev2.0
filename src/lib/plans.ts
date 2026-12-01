@@ -14,6 +14,8 @@ export interface ApiPlan {
   seats?: number
   creditsPerMonth?: number
   exportsPerMonth?: number
+  studioReportsPerMonth?: number
+  description?: string
   jobPostsIncluded?: number
   applicationsPerMonth?: number
   creditRolloverCap?: number | null
@@ -32,10 +34,10 @@ export interface PlanCatalog {
 
 const FALLBACK: PlanCatalog = {
   intelligence: {
-    atlas_basic: { name: 'Atlas Basic', billing: 'year', priceINR: 173556, priceUSD: '1800', seats: 1, exportsPerMonth: 1000 },
-    atlas_starter: { name: 'Atlas Starter', billing: 'year', priceINR: 694224, priceUSD: '7200', seats: 3, exportsPerMonth: 10000 },
-    atlas_growth: { name: 'Atlas Growth', billing: 'year', priceINR: 1388448, priceUSD: '14400', seats: 8, exportsPerMonth: 100000, popular: true },
-    atlas_scale: { name: 'Atlas Scale', billing: 'year', priceINR: 2776896, priceUSD: '28800', seats: 15, exportsPerMonth: 999999 },
+    atlas_basic: { name: 'Atlas Basic', billing: 'year', priceINR: 173556, priceUSD: '1800', seats: 1, exportsPerMonth: 1000, studioReportsPerMonth: 2, description: 'Standard price per unlock' },
+    atlas_starter: { name: 'Atlas Starter', billing: 'year', priceINR: 694224, priceUSD: '7200', seats: 3, exportsPerMonth: 10000, studioReportsPerMonth: 8, description: '5% less per unlock' },
+    atlas_growth: { name: 'Atlas Growth', billing: 'year', priceINR: 1388448, priceUSD: '14400', seats: 8, exportsPerMonth: 100000, studioReportsPerMonth: 25, description: '10% less per unlock', popular: true },
+    atlas_scale: { name: 'Atlas Scale', billing: 'year', priceINR: 2776896, priceUSD: '28800', seats: 15, exportsPerMonth: 999999, studioReportsPerMonth: 80, description: '15% less per unlock' },
   },
   exchange: {
     buyer: { name: 'Free', billing: 'year', priceINR: 0, jobPostsIncluded: 5, applicationsPerMonth: 2 },
@@ -79,6 +81,12 @@ export function priceLabel(p: ApiPlan | undefined, currency: 'INR' | 'USD'): str
   if (currency === 'INR') return p.priceINR ? inr(p.priceINR) : null
   const v = Number(p.priceUSD)
   return v > 0 ? usd(v) : null
+}
+
+/** What a plan does to the price of each unlock: read from the plan's own description, never guessed. */
+export function unlockPrice(p: ApiPlan | undefined): string {
+  const m = p?.description?.match(/(\d+)% less per unlock/i)
+  return m ? `${m[1]}% less per unlock` : 'Standard price per unlock'
 }
 
 export const unlimited = (n: number | undefined): boolean => (n ?? 0) >= 999999

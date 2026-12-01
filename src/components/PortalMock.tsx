@@ -453,6 +453,16 @@ const DISC = ['Thesis', 'Companies', 'Pipeline', 'Data rooms', 'Introductions']
 
 // Atlas launch page scenes: Intelligence Studio, Deal Discovery, the relationship path, field history, Observatory and the suite.
 const MORE3: Record<string, () => ReactNode> = {
+  'atlas-unlocks': () => (
+    <Frame url="atlas.labelnest.in/firm/northfield-capital" nav={ATLAS} on={2} title="Northfield Capital" sub="Unlock what you need">
+      <div className="pm-row pm-12">
+        <div className="pm-card"><h4>Profile</h4>
+          {[['Overview, strategy and funds', 'Open', 'g'], ['Team and roles', 'Open', 'g'], ['Contact details for 4 people', 'Unlock', 'a'], ['Full fund history and portfolio', 'Unlock', 'a']].map((r) => <div className="pm-li" key={r[0]}><p><b>{r[0]}</b></p><span className={'pm-pill ' + r[2]}>{r[1]}</span></div>)}
+        </div>
+        <div className="pm-card"><h4>Your plan</h4><div className="pm-k">Growth</div><div className="pm-v" style={{ fontSize: '1.4em' }}>10% less</div><div className="pm-k">on every unlock</div><div className="pm-note pm-k" style={{ marginTop: '1em' }}><b>Credits</b><br />Balance, always on screen</div></div>
+      </div>
+    </Frame>
+  ),
   'atlas-studio-plan': () => (
     <Frame url="atlas.labelnest.in/intelligence" nav={STUDIO} on={0} title="Intelligence Studio" sub="The plan comes first">
       <div className="pm-search"><span>Which fintechs raised a seed round this quarter?</span><b>Analyse</b></div>
