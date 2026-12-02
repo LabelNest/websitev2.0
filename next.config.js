@@ -39,6 +39,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/annual-review/2025-26', destination: '/annual-review/year-1', permanent: true },
+      { source: '/annual-review/2025-26/:section', destination: '/annual-review/year-1/:section', permanent: true },
+      { source: '/annual-review/2026-27', destination: '/annual-review/year-2', permanent: true },
+      { source: '/annual-review/2026-27/:section', destination: '/annual-review/year-2/:section', permanent: true },
       { source: '/atlas', destination: '/announcements/atlas-what-you-can-do', permanent: false },
       { source: '/products/nestlens', destination: '/nestlens', permanent: true },
       { source: '/products/nesthr', destination: '/nesthr', permanent: true },

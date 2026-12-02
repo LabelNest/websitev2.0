@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sec = getSectionBySlug(section)
   if (!r || !sec || !isVisible(r)) return { title: 'Annual Review — LabelNest' }
   const base = await pageMetadata(`/annual-review/${year}/${section}`, {
-    title: `${sec.title}, ${r.title}: LabelNest Annual Review ${r.slug}`,
-    description: `${sec.title} from the LabelNest Annual Review ${r.slug}, ${r.title}.`,
+    title: `${sec.title}, ${r.title}: LabelNest Annual Review ${r.edition.split(" · ")[0]}`,
+    description: `${sec.title} from the LabelNest Annual Review ${r.edition.split(" · ")[0]}, ${r.title}.`,
   })
   return { ...base, robots: r.state === 'draft' ? { index: false, follow: false } : undefined }
 }
@@ -50,7 +50,7 @@ export default async function AnnualReviewSectionPage({ params }: Props) {
           <div style={{ maxWidth: 880, margin: '0 auto' }}>
             <Link href={`/annual-review/${r.slug}`} style={{ fontSize: 13.5, color: 'var(--text3)', textDecoration: 'none' }}>← {r.title}, the full review</Link>
             <div style={{ ...mono, fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9A4B1F', margin: '22px 0 12px' }}>
-              Annual Review {r.slug} · {r.edition}
+              Annual Review · {r.edition}
               {r.state === 'draft' && <span style={{ marginLeft: 10, color: '#9A4B1F' }}>Draft, visible on preview only</span>}
             </div>
             <h1 style={{ ...head, fontSize: 'clamp(28px,4.2vw,44px)', fontWeight: 800, letterSpacing: '-.03em', lineHeight: 1.1, color: 'var(--text)', margin: '0 0 14px' }}>{sec.title}</h1>

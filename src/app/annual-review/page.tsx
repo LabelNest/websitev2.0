@@ -41,7 +41,7 @@ export default function AnnualReviewIndex() {
               <Link key={r.slug} href={`/annual-review/${r.slug}`} style={{ textDecoration: 'none' }}>
                 <article style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: '26px 28px' }}>
                   <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', marginBottom: 10 }}>
-                    <span style={{ ...mono, fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9A4B1F' }}>{r.slug} · {r.edition}</span>
+                    <span style={{ ...mono, fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9A4B1F' }}>{r.edition}</span>
                     {r.state === 'in-progress' && <span style={{ fontSize: 12.5, color: 'var(--text3)' }}>In progress</span>}
                     {r.state === 'draft' && <span style={{ fontSize: 12.5, color: '#9A4B1F' }}>Draft, preview only</span>}
                   </div>
@@ -51,7 +51,7 @@ export default function AnnualReviewIndex() {
               </Link>
             ))}
             <div style={{ border: '1px dashed var(--border)', borderRadius: 16, padding: '22px 28px' }}>
-              <div style={{ ...mono, fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 6 }}>2027-28 and beyond</div>
+              <div style={{ ...mono, fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 6 }}>Year 3 and beyond</div>
               <p style={{ fontSize: 15.5, lineHeight: 1.65, color: 'var(--text2)', margin: 0 }}>A growing archive of LabelNest&apos;s journey. A new page opens each December.</p>
             </div>
           </div>

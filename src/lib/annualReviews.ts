@@ -73,7 +73,7 @@ export type MetricKey = (typeof METRIC_KEYS)[number]['key']
 export interface Item { title: string; text: string }
 
 export interface AnnualReview {
-  slug: string // '2025-26', the permanent URL segment
+  slug: string // 'year-1', the permanent URL segment
   edition: string // 'Year One'
   title: string // 'The Foundation Year'
   tagline: string
@@ -99,8 +99,8 @@ export interface AnnualReview {
 
 export const ANNUAL_REVIEWS: AnnualReview[] = [
   {
-    slug: '2026-27',
-    edition: 'Upcoming',
+    slug: 'year-2',
+    edition: 'Year 2 · January to December 2027',
     title: 'The Growth Year',
     tagline: 'What we take to market: customers, adoption, partnerships and expansion.',
     state: 'in-progress',
@@ -114,8 +114,8 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
     next: [],
   },
   {
-    slug: '2025-26',
-    edition: 'Year One',
+    slug: 'year-1',
+    edition: 'Year 1 · December 2025 to December 2026',
     title: 'The Foundation Year',
     tagline: 'What we built, our datasets, products, experiments, people and lessons.',
     state: 'draft',

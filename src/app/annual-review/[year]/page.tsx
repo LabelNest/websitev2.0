@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = getReview(year)
   if (!r || !isVisible(r)) return { title: 'Annual Review — LabelNest' }
   const base = await pageMetadata(`/annual-review/${year}`, {
-    title: `${r.title}, LabelNest Annual Review ${r.slug}`,
+    title: `${r.title}, LabelNest Annual Review ${r.edition.split(" · ")[0]}`,
     description: r.tagline,
   })
   return {
@@ -47,7 +47,7 @@ export default async function AnnualReviewPage({ params }: Props) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${r.title}: LabelNest Annual Review ${r.slug}`,
+    headline: `${r.title}: LabelNest Annual Review ${r.edition.split(" · ")[0]}`,
     description: r.tagline,
     ...(r.published ? { datePublished: r.published } : {}),
     publisher: { '@type': 'Organization', name: 'LabelNest India Private Limited', logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-default.png` } },
@@ -63,7 +63,7 @@ export default async function AnnualReviewPage({ params }: Props) {
           <div style={{ maxWidth: 880, margin: '0 auto' }}>
             <Link href="/annual-review" style={{ fontSize: 13.5, color: 'var(--text3)', textDecoration: 'none' }}>← The Annual Review</Link>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', margin: '22px 0 12px' }}>
-              <span style={{ ...mono, fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9A4B1F' }}>{r.slug} · {r.edition}</span>
+              <span style={{ ...mono, fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9A4B1F' }}>{r.edition}</span>
               {inProgress && <span style={{ fontSize: 13, color: 'var(--text3)' }}>In progress. Published in December.</span>}
               {r.state === 'draft' && <span style={{ fontSize: 13, color: '#9A4B1F' }}>Draft, visible on preview only</span>}
             </div>
@@ -87,8 +87,8 @@ export default async function AnnualReviewPage({ params }: Props) {
             ))}
 
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', margin: '64px 0 0', paddingTop: 20, borderTop: '1px solid var(--border)', fontSize: 14.5 }}>
-              {prev ? <Link href={`/annual-review/${prev.slug}`} style={{ color: 'var(--text2)', textDecoration: 'none' }}>← {prev.slug} · {prev.title}</Link> : <span />}
-              {later ? <Link href={`/annual-review/${later.slug}`} style={{ color: 'var(--text2)', textDecoration: 'none' }}>{later.slug} · {later.title} →</Link> : <span />}
+              {prev ? <Link href={`/annual-review/${prev.slug}`} style={{ color: 'var(--text2)', textDecoration: 'none' }}>← {prev.edition.split(' · ')[0]} · {prev.title}</Link> : <span />}
+              {later ? <Link href={`/annual-review/${later.slug}`} style={{ color: 'var(--text2)', textDecoration: 'none' }}>{later.edition.split(' · ')[0]} · {later.title} →</Link> : <span />}
             </div>
           </div>
         </article>
