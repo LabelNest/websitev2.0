@@ -118,7 +118,8 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
     edition: 'Year 1 · December 2025 to December 2026',
     title: 'The Foundation Year',
     tagline: 'What we built, our datasets, products, experiments, people and lessons.',
-    state: 'draft',
+    state: 'published',
+    published: '2026-12-02',
     asOf: '2 December 2026',
     letter: {
       paragraphs: [
