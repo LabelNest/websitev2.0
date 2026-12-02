@@ -7,6 +7,7 @@ import CopyLink from '@/components/CopyLink'
 import { ReferenceLinks, SectionBody, SectionHead } from '@/components/AnnualReviewParts'
 import { pageMetadata } from '@/lib/seo'
 import { SITE_URL } from '@/lib/announcements'
+import GrowingNotice from '@/components/GrowingNotice'
 import { ANNUAL_REVIEWS, SECTIONS, getReview, isVisible, sectionPath } from '@/lib/annualReviews'
 
 type Props = { params: Promise<{ year: string }> }
@@ -72,13 +73,15 @@ export default async function AnnualReviewPage({ params }: Props) {
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', padding: '14px 0 18px', borderBottom: '1px solid var(--border)' }}>
               <CopyLink text={url} label="Copy link" copiedLabel="Link copied" />
             </div>
-            <nav aria-label="Sections" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '16px 0 0' }}>
+            {!inProgress && <nav aria-label="Sections" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '16px 0 0' }}>
               {SECTIONS.map((s) => (
                 <Link key={s.id} href={sectionPath(r.slug, s.id)} style={{ fontSize: 13, color: 'var(--text2)', border: '1px solid var(--border)', borderRadius: 20, padding: '4px 12px', textDecoration: 'none' }}>{s.n} {s.title}</Link>
               ))}
-            </nav>
+            </nav>}
 
-            {SECTIONS.map((s) => (
+            {inProgress && <GrowingNotice edition={r.edition} />}
+
+            {!inProgress && SECTIONS.map((s) => (
               <section key={s.id}>
                 <SectionHead r={r} id={s.id} />
                 <SectionBody r={r} id={s.id} />
