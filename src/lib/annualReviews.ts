@@ -143,7 +143,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'The conviction',
           paragraphs: [
-            'A year ago we had one conviction and almost nothing else. The demand is there. The supply is there. Investors want better information, and the people who hold it are willing to share it. And still the market is fragmented: scattered, uneven and expensive to trust, with no system joining the two sides. Our bet was that the fix is a system that structures it, not another list. We had no roadmap that would survive twelve months, and we were right about that: it did not.',
+            'A year ago we had one conviction and almost nothing else. The demand is there. The supply is there. Investors want better information, and the people who hold it are willing to share it. And still the market is fragmented: scattered, uneven and expensive to trust, with no system joining the two sides. Picture it: a fund manager holds the information, a researcher needs it and has five tabs open, and neither knows the other is looking. Our bet was that the fix is a system that structures it, not another list. We had no roadmap that would survive twelve months, and we were right about that: it did not.',
           ],
           pull: 'The demand is there. The supply is there. The market is still fragmented.',
         },
