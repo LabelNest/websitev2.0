@@ -228,6 +228,25 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
           pull: 'Direction is something you find by moving.',
         },
         {
+          heading: 'From building to selling',
+          paragraphs: [
+            'If this letter has talked mostly about building, that is because Year One was a building year. It is not where the story stops. From now until the end of 2027, the work is growth and customer conversations. We know who we are building for, and we have a plan to reach them properly.',
+            'It has already started. Orbit and Ascent are in the hands of pilot customers today, more than 50 users between them: incubation centres on Orbit, founders and the funds that back them on Ascent. They are teaching us faster than any plan could. Next in line are Atlas and Command. Atlas, because the data is ready to be sold and investors are already asking for Deal Discovery. Command, because fund operations teams feel the problem every week.',
+            'So the second year has a different shape. Less of the quiet work nobody sees, more of the conversations that decide what we build next. We will write down how that went, the failures included, in the Year Two review.',
+          ],
+          pull: 'Year One we built the system. Year Two we put it in front of customers.',
+          inset: {
+            title: 'Where the customer conversations are today',
+            items: [
+              { name: 'Orbit', note: 'Pilot customers using it today: incubation centres in India' },
+              { name: 'Ascent', note: 'Pilot customers using it today: founders and the funds that collect their updates' },
+              { name: 'Atlas', note: 'Next: the data is ready to be sold, Deal Discovery already has investor pull' },
+              { name: 'Command', note: 'Next: fund operations, portfolio management and LP reporting' },
+            ],
+            foot: '50+ users across the pilots, as of 2 December 2026.',
+          },
+        },
+        {
           heading: 'What never stopped',
           paragraphs: [
             'What never stopped was the building. Underneath every screen is a layer nobody applauds, and a team of interns, fellows and colleagues learned to hold the standard of showing our working. People ask whether changing direction this often is a weakness. I think it is the opposite of drifting. Focus belongs to the problem, not to the product. The product is only our best answer so far. The problem has not moved: private market information is scattered, uneven and expensive to trust. We simply kept getting closer to it, and getting closer meant being wrong in useful ways, quickly.',
