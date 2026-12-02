@@ -104,6 +104,13 @@ function Letter({ r }: { r: AnnualReview }) {
   if (!letter) return empty(r.state === 'in-progress' ? "The founder's letter is written at the end of the year." : "The founder's letter will be added before publication.")
   return (
     <div>
+      {r.quotes?.filter((q) => q.top).map((q) => (
+        <blockquote key={q.text} style={{ margin: '0 0 36px', borderLeft: `4px solid ${BRASS}`, padding: '10px 0 10px 22px' }}>
+          <p style={{ ...head, fontSize: 'clamp(24px,3.4vw,32px)', fontWeight: 700, lineHeight: 1.35, letterSpacing: '-.01em', color: 'var(--text)', margin: '0 0 10px' }}>{q.text}</p>
+          <cite style={{ fontSize: 13.5, color: 'var(--text3)', fontStyle: 'normal' }}>{q.by}</cite>
+          {q.credit && <div style={{ fontSize: 11, color: 'var(--text3)', opacity: 0.8, marginTop: 3, letterSpacing: '.02em' }}>{q.credit}</div>}
+        </blockquote>
+      ))}
       {r.journey && r.journey.length > 0 && <Journey steps={r.journey} />}
       <div style={{ display: 'grid', gap: 44 }}>
         {letter.chapters.map((c, ci) => (
@@ -150,9 +157,9 @@ function Letter({ r }: { r: AnnualReview }) {
         ))}
       </div>
       <p style={{ ...head, fontSize: 20, color: 'var(--text)', fontWeight: 700, margin: '40px 0 0' }}>{letter.signature}</p>
-      {r.quotes && r.quotes.length > 0 && (
+      {r.quotes && r.quotes.filter((q) => !q.top).length > 0 && (
         <div style={{ display: 'grid', gap: 14, margin: '30px 0 0' }}>
-          {r.quotes.map((q) => (
+          {r.quotes.filter((q) => !q.top).map((q) => (
             <blockquote key={q.text} style={{ margin: 0, borderLeft: `4px solid ${BRASS}`, padding: '6px 0 6px 20px' }}>
               <p style={{ ...head, fontSize: 24, fontWeight: 700, lineHeight: 1.4, color: 'var(--text)', margin: '0 0 6px' }}>{q.text}</p>
               <cite style={{ fontSize: 13.5, color: 'var(--text3)', fontStyle: 'normal' }}>{q.by}</cite>
