@@ -21,6 +21,9 @@ export default function GrowingNotice({ edition }: { edition: string }) {
         {[0, 1, 2].map((i) => <span key={i} className="ln-dot" style={{ width: 7, height: 7, borderRadius: '50%', background: '#9A4B1F', animationDelay: `${i * 0.25}s` }} />)}
       </div>
       <h2 style={{ fontSize: 'clamp(22px,3vw,30px)', fontWeight: 800, letterSpacing: '-.02em', color: 'var(--text)', margin: '0 0 10px' }}>Wait for us to grow, and we will share.</h2>
+      <p style={{ fontSize: 17.5, fontWeight: 700, color: 'var(--text)', maxWidth: 520, margin: '0 auto 12px', lineHeight: 1.5 }}>
+        We are working towards making {edition.split(' · ')[0]} worth documenting.
+      </p>
       <p style={{ fontSize: 16.5, lineHeight: 1.6, color: 'var(--text2)', maxWidth: 520, margin: '0 auto' }}>
         {edition.split(' · ')[0]} is still being lived. The full review, with the same eight sections as last year and the failures included, will be published here in December.
       </p>
