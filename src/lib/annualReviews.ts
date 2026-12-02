@@ -308,7 +308,8 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { value: '7.4M+', label: 'Edits kept with their old value', note: 'DataNest keeps the audit trail so any change can be traced and reverted' },
       { value: '1.0M+', label: 'Lines of code, live products', note: 'Approximate, across eleven codebases: DataNest, NestLens, NestIntel, NestResolve, NestHR and more' },
       { value: '120K', label: 'Lines in AnnoNest, then paused', note: 'Real work, kept in the record on purpose' },
-      { value: '2', label: 'Fellowship batches', note: 'Fellows worked on real data and product problems' },
+      { value: '40+', label: 'Interns and fellows', note: 'Across intern batches and two fellowship batches, working on real data and product problems' },
+      { value: '2', label: 'Fellowship batches', note: 'Cohorts that worked on real data and product problems' },
     ],
     products: [
       { name: 'NestHR', href: '/nesthr', status: 'Live', text: 'The first thing we built. We tried third-party HR systems, were not satisfied, and made our own. The first iteration was built by Snehal and the intern batch, with Sumedha guiding what HR needs.', icp: 'HR teams and people leads (first built for our own team)' },
