@@ -290,6 +290,21 @@ function Glance({ r }: { r: AnnualReview }) {
           })}
         </dl>
       )}
+      {r.behind && r.behind.length > 0 && (
+        <div style={{ marginTop: 28 }}>
+          <h3 style={{ ...head, fontWeight: 800, fontSize: 21, color: 'var(--text)', margin: '0 0 6px' }}>Behind the data</h3>
+          <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 14px', maxWidth: 640 }}>The numbers above are only what you see in Atlas. This is what it took to build and keep it honest.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 12 }}>
+            {r.behind.map((b) => (
+              <div key={b.label} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `3px solid ${BRASS}`, borderRadius: 12, padding: '16px 18px' }}>
+                <div style={{ ...head, fontWeight: 800, fontSize: 30, letterSpacing: '-.02em', color: 'var(--text)', lineHeight: 1 }}>{b.value}</div>
+                <div style={{ ...mono, fontSize: 9.5, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text3)', margin: '8px 0 4px' }}>{b.label}</div>
+                {b.note && <div style={{ fontSize: 12.5, lineHeight: 1.5, color: 'var(--text3)' }}>{b.note}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       {r.asOf && <p style={{ fontSize: 13, color: 'var(--text3)', margin: '14px 0 0' }}>Figures frozen on {r.asOf}.</p>}
       {r.definitions && <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: 'var(--text3)' }}>{r.definitions.map((d) => <li key={d}>{d}</li>)}</ul>}
     </>
