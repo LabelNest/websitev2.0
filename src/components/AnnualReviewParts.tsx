@@ -125,6 +125,21 @@ function Letter({ r }: { r: AnnualReview }) {
                 ) : t}
               </p>
             ))}
+            {c.inset && (
+              <figure style={{ margin: '8px 0 0', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: '22px 24px' }}>
+                <figcaption style={{ ...mono, fontSize: 10.5, letterSpacing: '.12em', textTransform: 'uppercase', color: BRASS, marginBottom: 14 }}>{c.inset.title}</figcaption>
+                <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12 }}>
+                  {c.inset.items.map((it, n) => (
+                    <li key={it.name} style={{ background: it.hard ? NAVY : 'transparent', border: it.hard ? 'none' : '1px solid var(--border)', borderRadius: 12, padding: '14px 16px', gridColumn: it.hard ? '1 / -1' : undefined }}>
+                      <div style={{ ...mono, fontSize: 10.5, color: BRASS, marginBottom: 4 }}>{String(n + 1).padStart(2, '0')}</div>
+                      <div style={{ ...head, fontSize: 16, fontWeight: 800, color: it.hard ? '#fff' : 'var(--text)' }}>{it.name}</div>
+                      {it.note && <div style={{ fontSize: 13, lineHeight: 1.5, color: it.hard ? 'rgba(255,255,255,.75)' : 'var(--text3)', marginTop: 3 }}>{it.note}</div>}
+                    </li>
+                  ))}
+                </ol>
+                {c.inset.foot && <div style={{ ...head, fontSize: 15, fontWeight: 700, color: 'var(--text)', marginTop: 14 }}>{c.inset.foot}</div>}
+              </figure>
+            )}
             {c.pull && (
               <blockquote style={{ margin: '8px 0 0', background: NAVY, borderRadius: 16, padding: '26px 30px', position: 'relative' }}>
                 <span aria-hidden style={{ ...head, position: 'absolute', top: 6, left: 16, fontSize: 64, lineHeight: 1, color: BRASS, opacity: 0.55 }}>“</span>

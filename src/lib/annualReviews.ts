@@ -74,7 +74,8 @@ export interface Item { title: string; text: string; figure?: string; figureLabe
 
 export type JourneyKind = 'built' | 'live' | 'pivot' | 'paused' | 'experiment'
 export interface JourneyStep { name: string; note: string; kind: JourneyKind }
-export interface LetterChapter { heading: string; paragraphs: string[]; pull?: string }
+export interface ChapterInset { title: string; items: { name: string; note?: string; hard?: boolean }[]; foot?: string }
+export interface LetterChapter { heading: string; paragraphs: string[]; pull?: string; inset?: ChapterInset }
 export interface Product { name: string; status: ProductStatus; text: string; href?: string; parent?: string; icp?: string }
 export interface ReviewCharts {
   entities: { label: string; value: number }[]
@@ -164,9 +165,20 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'Atlas: the system behind the data',
           paragraphs: [
-            'So we went to what any marketplace needs first, and that became Atlas. After a year of building the system and the data behind it, Atlas data is now ready to be sold. What a customer sees is data and intelligence. What I had been chasing since day one is the part they do not see: the internal mechanism, and it took six months to build. We were not building data. We were building a system that maintains data and makes it intelligent. People challenged that then and still do: surely AI can do this. I do not think it can. AI can give you an answer. Structure at scale is a different thing, and it is more than those systems are built for. Intelligent Studios and Deal sourcing grew inside Atlas along the way: Studios turns a plain-English question into a report, and Deal sourcing helps investors find companies before the round, not after it. We decided early that a database which cannot say how it knows something is just a confident rumour.',
+            'So we went to what any marketplace needs first, and that became Atlas. After a year of building the system and the data behind it, Atlas data is now ready to be sold. What a customer sees is data and intelligence. What I had been chasing since day one is the part they do not see: the internal mechanism, and it took six months to build. We were not building data. We were building a system that maintains data and makes it intelligent. It was a data CRM, an extraction engine, a mapper and AI agents, and above all the connected layer behind them. We knew what to build; getting it right took four iterations, and the connected layer took the longest. People challenged that then and still do: surely AI can do this. I do not think it can. AI can give you an answer. Structure at scale is a different thing, and it is more than those systems are built for. Intelligent Studios and Deal sourcing grew inside Atlas along the way: Studios turns a plain-English question into a report, and Deal sourcing helps investors find companies before the round, not after it. We decided early that a database which cannot say how it knows something is just a confident rumour.',
           ],
           pull: 'We were not building data. We were building a system that maintains data and makes it intelligent.',
+          inset: {
+            title: 'What the six months were',
+            items: [
+              { name: 'Data CRM', note: 'Where the records live and are managed' },
+              { name: 'Extraction engine', note: 'Reads sources and pulls the facts out' },
+              { name: 'Mapper', note: 'Places each fact on the right record' },
+              { name: 'AI agents', note: 'Do the repeatable research and checking work' },
+              { name: 'The connected layer', note: 'Joins everything into one graph. It took the longest', hard: true },
+            ],
+            foot: 'We knew what to build. Getting it right took four iterations.',
+          },
         },
         {
           heading: 'Why the system is the point',
