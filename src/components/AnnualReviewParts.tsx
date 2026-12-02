@@ -156,6 +156,7 @@ function Letter({ r }: { r: AnnualReview }) {
             <blockquote key={q.text} style={{ margin: 0, borderLeft: `4px solid ${BRASS}`, padding: '6px 0 6px 20px' }}>
               <p style={{ ...head, fontSize: 24, fontWeight: 700, lineHeight: 1.4, color: 'var(--text)', margin: '0 0 6px' }}>{q.text}</p>
               <cite style={{ fontSize: 13.5, color: 'var(--text3)', fontStyle: 'normal' }}>{q.by}</cite>
+              {q.credit && <div style={{ fontSize: 11, color: 'var(--text3)', opacity: 0.8, marginTop: 3, letterSpacing: '.02em' }}>{q.credit}</div>}
             </blockquote>
           ))}
         </div>
