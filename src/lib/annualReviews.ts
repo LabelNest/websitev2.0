@@ -102,6 +102,8 @@ export interface AnnualReview {
   // Pull-quotes shown under the letter. Added by the founder; omit until then.
   quotes?: { text: string; by: string }[]
   metrics: Partial<Record<MetricKey, { value: string; note?: string }>>
+  // what it takes to run the data and the products: DataNest, code, people. Optional.
+  behind?: { value: string; label: string; note?: string }[]
   products: Product[]
   data: Item[]
   people: Item[]
@@ -301,6 +303,13 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       sources: { value: '650,000+' },
       relationships: { value: '1.1 million+' },
     },
+    behind: [
+      { value: '8.5M+', label: 'Field reviews logged in DataNest', note: 'Every reviewed value records who or what checked it, and when' },
+      { value: '7.4M+', label: 'Edits kept with their old value', note: 'DataNest keeps the audit trail so any change can be traced and reverted' },
+      { value: '1.0M+', label: 'Lines of code, live products', note: 'Approximate, across eleven codebases: DataNest, NestLens, NestIntel, NestResolve, NestHR and more' },
+      { value: '120K', label: 'Lines in AnnoNest, then paused', note: 'Real work, kept in the record on purpose' },
+      { value: '2', label: 'Fellowship batches', note: 'Fellows worked on real data and product problems' },
+    ],
     products: [
       { name: 'NestHR', href: '/nesthr', status: 'Live', text: 'The first thing we built. We tried third-party HR systems, were not satisfied, and made our own. The first iteration was built by Snehal and the intern batch, with Sumedha guiding what HR needs.', icp: 'HR teams and people leads (first built for our own team)' },
       { name: 'NestLens Atlas', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.', icp: 'Investors, researchers, analysts and capital teams who need sourced private market intelligence' },
