@@ -182,7 +182,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { title: 'Counts are not quality', text: 'Large numbers were the easy part. Showing the source of each fact, and being careful about the word "verified", took far longer and mattered more.' },
     ],
     highlights: [
-      { title: 'Selected for the Sarvam AI startup programme', text: 'LabelNest was selected for the Sarvam AI startup programme, with 150K in Sarvam credits.' },
+      { title: 'Selected for the Sarvam AI startup programme', text: 'LabelNest was selected for the Sarvam AI startup programme, with INR 150K in Sarvam credits.' },
       { title: 'Part of the Razorpay Rize community', text: 'LabelNest is part of Razorpay Rize, one of the largest startup communities in India, run by Razorpay.' },
       { title: 'Atlas launched', text: 'NestLens Atlas went public in November 2026 with sourced private market intelligence, a plain-English Studio for reports, and plans for individuals and teams.' },
       { title: 'Three connected products', text: 'Command for fund operations, Ascent for startup fundraising readiness and Atlas for private market intelligence, joined by one idea: private market information should be structured, accessible and useful.' },
