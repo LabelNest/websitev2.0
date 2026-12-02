@@ -1,0 +1,185 @@
+// The LabelNest Annual Review: one permanent page per year, every December.
+//
+// Rules this file enforces by type:
+//  - every year has the same sections (SECTIONS), even when a section is thin;
+//  - every year shows the same "at a glance" rows (METRIC_KEYS), a missing value
+//    renders as "Not recorded this year" instead of disappearing;
+//  - product status uses one fixed vocabulary (ProductStatus);
+//  - numbers are FROZEN at publication with an as-of date: never read live.
+//
+// States:
+//  - 'published'    public, in the sitemap;
+//  - 'in-progress'  public, the headings are visible, content is a promise;
+//  - 'draft'        shown on Vercel previews only (VERCEL_ENV !== 'production'),
+//                   404 in production, not in the sitemap. Flip to 'published'
+//                   once the founder's letter, the team's words and the numbers
+//                   are signed off.
+
+export type ReviewState = 'published' | 'in-progress' | 'draft'
+export type ProductStatus = 'Completed' | 'Live' | 'Paused' | 'Experimental'
+
+export const SECTIONS = [
+  { id: 'letter', n: '01', title: "Founder's letter" },
+  { id: 'glance', n: '02', title: 'Year at a glance' },
+  { id: 'products', n: '03', title: 'Products built and evolved' },
+  { id: 'data', n: '04', title: 'Data and infrastructure milestones' },
+  { id: 'people', n: '05', title: 'Team and people milestones' },
+  { id: 'lessons', n: '06', title: 'Experiments, failures and lessons' },
+  { id: 'highlights', n: '07', title: 'Highlights and achievements' },
+  { id: 'next', n: '08', title: "What's next" },
+] as const
+
+// The same rows every year, in this order.
+export const METRIC_KEYS = [
+  { key: 'funds', label: 'Investment funds' },
+  { key: 'managers', label: 'Capital managers' },
+  { key: 'providers', label: 'Capital providers' },
+  { key: 'companies', label: 'Capital seekers (companies)' },
+  { key: 'people', label: 'People' },
+  { key: 'events', label: 'Events' },
+  { key: 'facts', label: 'Sourced facts' },
+  { key: 'sources', label: 'Distinct source pages' },
+  { key: 'relationships', label: 'Relationships mapped' },
+  { key: 'products', label: 'Products live' },
+] as const
+
+export type MetricKey = (typeof METRIC_KEYS)[number]['key']
+
+export interface Item { title: string; text: string }
+
+export interface AnnualReview {
+  slug: string // '2025-26', the permanent URL segment
+  edition: string // 'Year One'
+  title: string // 'The Foundation Year'
+  tagline: string
+  state: ReviewState
+  published?: string // YYYY-MM-DD, set when state becomes 'published'
+  asOf?: string // date the numbers were frozen, shown next to them
+  letter?: { paragraphs: string[]; signature: string }
+  // Pull-quotes shown under the letter. Added by the founder; omit until then.
+  quotes?: { text: string; by: string }[]
+  metrics: Partial<Record<MetricKey, { value: string; note?: string }>>
+  products: { name: string; status: ProductStatus; text: string }[]
+  data: Item[]
+  people: Item[]
+  // The team's own words, shown inside "Team and people milestones" under the milestones.
+  // Each person's thought, in their own voice, with their role.
+  team: { name: string; role: string; text: string }[]
+  lessons: Item[]
+  highlights: Item[]
+  next: Item[]
+  // Honest footnote shown under the numbers (definitions, what is not claimed).
+  definitions?: string[]
+}
+
+export const ANNUAL_REVIEWS: AnnualReview[] = [
+  {
+    slug: '2026-27',
+    edition: 'Upcoming',
+    title: 'The Growth Year',
+    tagline: 'What we take to market: customers, adoption, partnerships and expansion.',
+    state: 'in-progress',
+    metrics: {},
+    products: [],
+    data: [],
+    people: [],
+    team: [],
+    lessons: [],
+    highlights: [],
+    next: [],
+  },
+  {
+    slug: '2025-26',
+    edition: 'Year One',
+    title: 'The Foundation Year',
+    tagline: 'What we built, our datasets, products, experiments, people and lessons.',
+    state: 'draft',
+    asOf: '2 December 2026',
+    letter: {
+      paragraphs: [
+        'A year ago we had a conviction and almost nothing else. No roadmap that would survive twelve months, and we were right about that: it did not.',
+        'Here is what the year taught me about plans. A plan is a hypothesis wearing a suit. Ours met customers, and the customers rewrote it. We built Command for fund operations, took it back to the same people, and found the real bottleneck sitting outside the fund: portfolio updates arriving in a dozen shapes and no two alike. That became Ascent. An investor told us to come back when we had 5,000 companies, and we turned that sentence over until it stopped being about a number and became a question about discovery. Every product we have is a conversation we refused to forget.',
+        'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh came from noticing that even a plain event workflow was harder than it needed to be. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
+        'What never stopped was the building. Underneath every screen is a layer nobody applauds: more than seven million facts, each carrying where it came from, and more than a million relationships joining funds to managers to capital to companies. We decided early that a database which cannot say how it knows something is just a confident rumour. So we built the habit of showing our working, and a team of interns, fellows and colleagues learned to hold that standard with us.',
+        'People ask whether changing direction this often is a weakness. I think it is the opposite of drifting. Focus belongs to the problem, not to the product. The product is only our best answer so far. The problem has not moved: private market information is scattered, uneven and expensive to trust. We simply kept getting closer to it, and getting closer meant being wrong in useful ways, quickly.',
+        'So this is the first page of a record we will keep every December, with the same sections each year, the failures included. Put the pages side by side in five years and you will see exactly what we became. Year One was the foundation. We poured it fast, we poured parts of it crooked, and we are still pouring. The best part is that the work is nowhere near done.',
+      ],
+      signature: 'Ankit Kumar Suman, Founder, LabelNest',
+    },
+    metrics: {
+      funds: { value: '164,044', note: 'Funds shown on Atlas' },
+      managers: { value: '37,251', note: 'Plus 10,620 RIAs and 10,248 mutual-fund houses, counted separately' },
+      providers: { value: '14,709' },
+      companies: { value: '91,981' },
+      people: { value: '165,164' },
+      events: { value: '103,935' },
+      facts: { value: '7.4 million+', note: 'Each with its source recorded' },
+      sources: { value: '650,000+' },
+      relationships: { value: '1.1 million+' },
+    },
+    products: [
+      { name: 'NestLens Atlas', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.' },
+      { name: 'NestLens Command', status: 'Live', text: 'Fund operations, portfolio management and LP reporting. Built after conversations with fund managers and their operations teams.' },
+      { name: 'NestLens Ascent', status: 'Live', text: 'Helps startups organise their fundraising information and become investor-ready. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.' },
+      { name: 'Intelligent Studios', status: 'Live', text: 'Research and report creation from plain-English instructions inside Atlas.' },
+      { name: 'Samaroh', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.' },
+      { name: 'AnnoNest', status: 'Paused', text: 'Annotation infrastructure. Explored and developed, then paused. Kept in the record on purpose.' },
+    ],
+    data: [
+      { title: 'Sourced, not just collected', text: 'More than 7.4 million facts carry their source, drawn from over 650,000 distinct pages. The largest share comes from regulator filings (SEC IAPD and EDGAR, SEBI), then news and company websites.' },
+      { title: 'Relationships, not lists', text: 'More than 1.1 million relationships connect funds, managers, capital providers, companies and people, so a question can follow the links instead of the tabs.' },
+      { title: 'Grants and commitments', text: '2.7 million grant lines from US foundation filings, 33,927 capital-provider commitments to funds, and 55,016 portfolio investment-history rows.' },
+      { title: 'An audit trail', text: '7.4 million recorded field changes, each keeping the old value, so any edit can be traced and reverted.' },
+    ],
+    people: [
+      { title: 'Teams across four functions', text: 'Data, technology, operations and people each became a working team with its own routine, instead of one founder doing everything.' },
+      { title: 'Interns and fellows on real work', text: 'We brought in interns and fellows and gave them real product and data problems: research, entity matching, quality checks and coverage tracking. There were learning curves on both sides, and that was the point.' },
+      { title: 'Quality checks as a habit', text: 'Workflows for collection, standardisation, verification and review were written down and repeated until they stopped depending on one person.' },
+      { title: 'A rule for the whole company', text: 'Every researched fact is stored with its source, and the person or process that wrote it is never the one that reviews it.' },
+    ],
+    team: [], // To be added: each teammate's own thoughts on the year.
+    lessons: [
+      { title: 'The product you imagine first is not always the one to build', text: 'We started with assumptions, spoke to customers, built something, took it back to the same people, and sometimes they showed us a different problem. We changed direction, built new things, paused others and kept refining.' },
+      { title: 'One solution uncovered the next problem', text: 'Command organised fund operations, but the information still arrived from outside, separately and in different formats. The same problem existed on both sides of the table: funds struggled to collect structured information and founders struggled to maintain it. That is how Ascent began.' },
+      { title: 'A directory is not intelligence', text: 'A list of names tells you who exists. Intelligence helps you understand what is happening between them: who invested, who invests together, who is new. More records make a headline; completeness, accuracy and freshness make a dataset useful.' },
+      { title: 'We asked the wrong question first', text: 'We began by asking fund teams which software they used. The better question was which part of their work they would happily never do again.' },
+      { title: 'Some ideas were paused', text: 'AnnoNest (annotation infrastructure) was explored and developed, then paused. Not everything became a finished product, and every experiment taught us something about building, prioritising and understanding customers.' },
+      { title: 'Counts are not quality', text: 'Large numbers were the easy part. Showing the source of each fact, and being careful about the word "verified", took far longer and mattered more.' },
+    ],
+    highlights: [
+      { title: 'Atlas launched', text: 'NestLens Atlas went public in November 2026 with sourced private market intelligence, a plain-English Studio for reports, and plans for individuals and teams.' },
+      { title: 'Three connected products', text: 'Command for fund operations, Ascent for startup fundraising readiness and Atlas for private market intelligence, joined by one idea: private market information should be structured, accessible and useful.' },
+      { title: 'A data layer with receipts', text: 'Millions of facts, relationships and grants, each traceable to a source, and an audit trail of every change.' },
+      { title: 'Beyond the original market', text: 'Samaroh took the same instinct for structuring information into event technology, an industry we had not planned to enter.' },
+    ],
+    next: [
+      { title: 'Take it to market', text: 'The Growth Year: customers, adoption, partnerships and expansion. The foundation exists; the work now is getting it into the hands of the people who need it.' },
+      { title: 'Discoverable companies', text: 'Help emerging Indian startups build structured data rooms so investors can explore relevant companies without waiting for an introduction.' },
+      { title: 'Deeper trust', text: 'Move from automated review towards a visible share of facts reviewed by people, and publish that share.' },
+      { title: 'Keep the record', text: 'Publish the Growth Year review next December, with the same sections, the failures included.' },
+    ],
+    definitions: [
+      'Counts are what Atlas shows, frozen on the date above. They are not live and will not change after publication.',
+      'Capital managers, mutual-fund houses and registered investment advisers are counted separately.',
+      'Reviews by NestAgent are automated; they are not described here as human verification.',
+    ],
+  },
+]
+
+export function getReview(slug: string): AnnualReview | undefined {
+  return ANNUAL_REVIEWS.find((r) => r.slug === slug)
+}
+
+// Production hides drafts; Vercel previews and local dev show them for review.
+export function isVisible(r: AnnualReview): boolean {
+  if (r.state !== 'draft') return true
+  return process.env.VERCEL_ENV !== 'production'
+}
+
+export function visibleReviews(): AnnualReview[] {
+  return ANNUAL_REVIEWS.filter(isVisible).sort((a, b) => b.slug.localeCompare(a.slug))
+}
+
+export function publicReviews(): AnnualReview[] {
+  return ANNUAL_REVIEWS.filter((r) => r.state !== 'draft')
+}
