@@ -223,7 +223,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'Not everything survived the trip',
           paragraphs: [
-            'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh was a byproduct of Orbit and Command events. Incubation centres organise events all the time, and they needed more than a column in a spreadsheet to run them. That need became a product, and two event organisers already use it. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
+            'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh was born in the margins of Orbit and Command events. Incubation centres run events all the time, and a column in a sheet was never going to be enough. So the side-quest became a product, and two event organisers already run on it. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
           ],
           pull: 'Direction is something you find by moving.',
         },
@@ -309,7 +309,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { name: 'Deal Discovery', href: 'https://atlas.labelnest.in/intelligence/discovery', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it. 7,199 discovery-ready companies, each with sector, description, country and website on file.', parent: 'NestLens Atlas', icp: 'Investors looking for companies before the round' },
       { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a place for buyers and sellers of private market data to meet at scale. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.', icp: 'Buyers and sellers of private market data' },
       { name: 'Intelligent Studios', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Research and report creation from plain-English instructions, with every figure showing its source.', parent: 'NestLens Atlas', icp: 'Analysts and associates who write research reports' },
-      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'A byproduct of Orbit and Command events. Incubation centres organise events and needed more than a column in a sheet, so it became a product for registration, organisation and management. Two event organisers already use it.', icp: 'Event organisers, starting with incubation centres' },
+      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Born from Orbit and Command events. Incubation centres needed more than a column in a sheet to run theirs, so we built registration, organisation and management in one place. Two event organisers already run on it.', icp: 'Event organisers, starting with incubation centres' },
       { name: 'AnnoNest', status: 'Paused', text: 'Annotation infrastructure. Explored and developed, then paused. Kept in the record on purpose.' },
     ],
     data: [
