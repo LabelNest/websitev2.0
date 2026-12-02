@@ -47,7 +47,7 @@ export const SECTION_LINKS: Record<SectionId, { label: string; href: string }[]>
   letter: [{ label: 'Meet the founder', href: '/about/ankit' }, { label: 'About LabelNest', href: '/about' }],
   glance: [{ label: 'Explore Atlas, the live data', href: 'https://atlas.labelnest.in' }, { label: 'See plans and pricing', href: '/nestlens/pricing' }],
   products: [{ label: 'Command', href: '/nestlens/command' }, { label: 'Ascent', href: '/nestlens/capital' }, { label: 'Atlas', href: '/announcements/atlas-what-you-can-do' }, { label: 'Connect', href: '/nestlens/connect' }, { label: 'Orbit', href: '/nestlens/orbit' }],
-  data: [{ label: 'Research reports', href: '/reports' }, { label: 'The Observatory', href: '/nestlens/intelligence/observatory' }, { label: 'How it all connects', href: '/ecosystem' }],
+  data: [{ label: 'Research reports', href: '/reports' }, { label: 'Read Volume 1: India\'s AIF universe', href: 'https://atlas.labelnest.in/observatory/india-aif-universe-vol-1' }, { label: 'The Observatory', href: '/nestlens/intelligence/observatory' }, { label: 'How it all connects', href: '/ecosystem' }],
   people: [{ label: 'Meet the team', href: '/team' }, { label: 'Open roles', href: '/careers' }],
   lessons: [{ label: 'All announcements', href: '/announcements' }, { label: 'Demos and guides', href: '/demo' }],
   highlights: [{ label: 'The Atlas launch', href: '/announcements/atlas-what-you-can-do' }, { label: 'Briefings', href: '/briefings' }],
@@ -158,7 +158,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'The Exchange: early is a position',
           paragraphs: [
-            'The first big idea for the market was an exchange, a place where buyers and sellers of private market data and intelligence could meet at scale. India still has a gap exactly there. We were early, and we ran straight into the oldest problem in any marketplace: buyers wait for sellers, and sellers wait for buyers. The Exchange is live today. Our effort on it has reduced, and I would rather say that plainly than dress it up. Early is a position, not a verdict.',
+            'The first big idea for the market was an exchange, a Datarade for India: a place where buyers and sellers of any kind of data, from private market intelligence to AI training data, could meet at scale. India still has a gap exactly there. We were early, and we ran straight into the oldest problem in any marketplace: buyers wait for sellers, and sellers wait for buyers. The Exchange is live today. Our effort on it has reduced, and I would rather say that plainly than dress it up. Early is a position, not a verdict.',
           ],
           pull: 'Early is a position, not a verdict.',
         },
@@ -217,15 +217,35 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'The products, in plain words',
           paragraphs: [
-            'Command is not just a fund CRM. It is built for operations, and it is connected to Ascent, so the work that used to land on the operations or admin team arrives already organised. Ascent is not an ordinary data room either. It is one of its kind: a startup\'s story, kept ready, an application you can carry with you and use for anything, for anyone. Orbit is the one people question most, because there were players already. We built it because incubation centres across India are building the next successful companies, and they deserve the same connected layer behind them.',
+            'Command is not just a fund CRM. It is built for operations, and it is connected to Ascent, so the work that used to land on the operations or admin team arrives already organised. Ascent is not an ordinary data room either. It is one of its kind: a startup\'s story, kept ready, an application you can carry with you and use for anything, for anyone. Orbit is the one people question most, because there were players already. We built it because incubation centres across India are building the next successful companies, and they deserve the same connected layer behind them. Observatory, which sits inside Atlas, is where the data speaks in full sentences: research reports written from the same connected system. Our three-volume series starts with India\'s AIF universe, which found 2,036 registered funds, commitments 3.9 times their 2021 level, and 82 percent of managers running a single fund. Volume 2 covers the ecosystem builders and Volume 3, due in December, follows capital across the start-up chain. Alongside it we keep writing entity reports on builders, capital managers and capital providers, each figure traced back to its source.',
           ],
         },
         {
           heading: 'Not everything survived the trip',
           paragraphs: [
-            'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh came from noticing that even a plain event workflow was harder than it needed to be. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
+            'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh was born in the margins of Orbit and Command events. Incubation centres run events all the time, and a column in a sheet was never going to be enough. So the side-quest became a product, and two event organisers already run on it. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
           ],
           pull: 'Direction is something you find by moving.',
+        },
+        {
+          heading: 'From building to selling',
+          paragraphs: [
+            'If this letter has talked mostly about building, that is because Year One was a building year. It is not where the story stops. From now until the end of 2027, the work is growth and customer conversations. We know who we are building for, and we have a plan to reach them properly.',
+            'It has already started. Orbit and Ascent are in the hands of pilot customers today, more than 50 users between them: incubation centres on Orbit, founders and the funds that back them on Ascent. They are teaching us faster than any plan could. Next in line are Atlas and Command. Atlas, because the data is ready to be sold and investors are already asking for Deal Discovery. Command, because fund operations teams feel the problem every week.',
+            'We are not betting on one door. We are using all of them: our network, strategic partnerships, the events we run and attend, direct outbound, and social media, where we show our working in public. Each channel does a different job. The network opens the first conversation, partners bring trust we could not buy, events turn handshakes into pilots, outbound finds the people who did not know to look for us, and social media keeps the whole thing visible.',
+            'So the second year has a different shape. Less of the quiet work nobody sees, more of the conversations that decide what we build next. We will write down how that went, the failures included, in the Year Two review.',
+          ],
+          pull: 'Year One we built the system. Year Two we put it in front of customers.',
+          inset: {
+            title: 'Where the customer conversations are today',
+            items: [
+              { name: 'Orbit', note: 'Pilot customers using it today: incubation centres in India' },
+              { name: 'Ascent', note: 'Pilot customers using it today: founders and the funds that collect their updates' },
+              { name: 'Atlas', note: 'Next: the data is ready to be sold, Deal Discovery already has investor pull' },
+              { name: 'Command', note: 'Next: fund operations, portfolio management and LP reporting' },
+            ],
+            foot: '50+ users across the pilots, as of 2 December 2026.',
+          },
         },
         {
           heading: 'What never stopped',
@@ -288,9 +308,10 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { name: 'NestLens Ascent', href: '/nestlens/capital', status: 'Live', text: 'Not an ordinary data room. A startup\'s story kept ready, an application you carry with you and use for anything, for anyone. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.', icp: 'Startup founders raising capital, and the funds that collect their updates' },
       { name: 'NestLens Orbit', href: '/nestlens/orbit', status: 'Live', text: 'There were players already. We built it because incubation centres in India are building the next successful companies, and they deserve a connected layer behind that work.', icp: 'Incubation centres and accelerators across India' },
       { name: 'Deal Discovery', href: 'https://atlas.labelnest.in/intelligence/discovery', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it. 7,199 discovery-ready companies, each with sector, description, country and website on file.', parent: 'NestLens Atlas', icp: 'Investors looking for companies before the round' },
-      { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a place for buyers and sellers of private market data to meet at scale. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.', icp: 'Buyers and sellers of private market data' },
+      { name: 'Observatory', href: 'https://atlas.labelnest.in/observatory/india-aif-universe-vol-1', status: 'Live', parent: 'NestLens Atlas', text: 'Part of Atlas. Research from the same connected system: Volume 1 maps India\'s AIF universe: 2,036 registered funds, commitments 3.9 times their 2021 level, 82 percent of managers running a single fund. Volume 2 covers ecosystem builders, Volume 3 follows capital across the start-up chain, and entity reports go deeper on builders, capital managers and capital providers. Every figure traces to its source.', icp: 'Investors, policy teams, ecosystem builders and analysts who read research' },
+      { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a Datarade-style marketplace where anyone can buy or sell data, from private market intelligence to AI training data. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.', icp: 'Data buyers and sellers: companies, AI teams and data owners' },
       { name: 'Intelligent Studios', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Research and report creation from plain-English instructions, with every figure showing its source.', parent: 'NestLens Atlas', icp: 'Analysts and associates who write research reports' },
-      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.', icp: 'Event organisers' },
+      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Born from Orbit and Command events. Incubation centres needed more than a column in a sheet to run theirs, so we built registration, organisation and management in one place. Two event organisers already run on it.', icp: 'Event organisers, starting with incubation centres' },
       { name: 'AnnoNest', status: 'Paused', text: 'Annotation infrastructure. Explored and developed, then paused. Kept in the record on purpose.' },
     ],
     data: [
