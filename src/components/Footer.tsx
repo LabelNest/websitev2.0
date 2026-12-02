@@ -28,6 +28,7 @@ const COLUMNS = [
       { label: 'Pricing', href: '/nestlens/pricing' },
       { label: 'Who it is for', href: '/who-we-serve' },
       { label: 'Announcements', href: '/announcements' },
+      { label: 'Annual Review', href: '/annual-review' },
       { label: 'Briefings', href: '/briefings' },
       { label: 'Research reports', href: '/reports' },
       { label: 'Resource hub', href: 'https://nestlens.labelnest.in/DIY' },
