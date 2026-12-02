@@ -32,6 +32,9 @@ export default function AnnualReviewIndex() {
             <p style={{ fontSize: 17, color: 'var(--text2)', lineHeight: 1.7, maxWidth: 600, margin: 0 }}>
               An annual record of what we build, learn and become. Each year has its own permanent page, and every page answers the same questions, so you can see how LabelNest changes rather than read unrelated announcements.
             </p>
+            <p style={{ ...head, fontSize: 'clamp(19px,2.4vw,24px)', fontWeight: 800, letterSpacing: '-.01em', lineHeight: 1.35, color: 'var(--text)', maxWidth: 600, margin: '22px 0 0' }}>
+              We’re not announcing the outcome. We’re documenting the journey.
+            </p>
           </div>
         </section>
 
