@@ -19,15 +19,40 @@ export type ReviewState = 'published' | 'in-progress' | 'draft'
 export type ProductStatus = 'Completed' | 'Live' | 'Paused' | 'Experimental'
 
 export const SECTIONS = [
-  { id: 'letter', n: '01', title: "Founder's letter" },
-  { id: 'glance', n: '02', title: 'Year at a glance' },
-  { id: 'products', n: '03', title: 'Products built and evolved' },
-  { id: 'data', n: '04', title: 'Data and infrastructure milestones' },
-  { id: 'people', n: '05', title: 'Team and people milestones' },
-  { id: 'lessons', n: '06', title: 'Experiments, failures and lessons' },
-  { id: 'highlights', n: '07', title: 'Highlights and achievements' },
-  { id: 'next', n: '08', title: "What's next" },
+  { id: 'letter', slug: 'foundersletter', n: '01', title: "Founder's letter" },
+  { id: 'glance', slug: 'glance', n: '02', title: 'Year at a glance' },
+  { id: 'products', slug: 'products', n: '03', title: 'Products built and evolved' },
+  { id: 'data', slug: 'data', n: '04', title: 'Data and infrastructure milestones' },
+  { id: 'people', slug: 'people', n: '05', title: 'Team and people milestones' },
+  { id: 'lessons', slug: 'lessons', n: '06', title: 'Experiments, failures and lessons' },
+  { id: 'highlights', slug: 'highlights', n: '07', title: 'Highlights and achievements' },
+  { id: 'next', slug: 'next', n: '08', title: "What's next" },
 ] as const
+
+export type SectionId = (typeof SECTIONS)[number]['id']
+
+export function getSectionBySlug(slug: string) {
+  return SECTIONS.find((x) => x.slug === slug)
+}
+
+// Each section has its own permanent page: /annual-review/<year>/<section slug>.
+export function sectionPath(year: string, id: SectionId): string {
+  const sec = SECTIONS.find((x) => x.id === id)!
+  return `/annual-review/${year}/${sec.slug}`
+}
+
+// Reference links: existing LabelNest pages that give background for each section.
+// The set is the same every year so the pages stay comparable. Internal paths are site routes; full URLs are other LabelNest hosts.
+export const SECTION_LINKS: Record<SectionId, { label: string; href: string }[]> = {
+  letter: [{ label: 'Meet the founder', href: '/about/ankit' }, { label: 'About LabelNest', href: '/about' }],
+  glance: [{ label: 'Explore Atlas, the live data', href: 'https://atlas.labelnest.in' }, { label: 'See plans and pricing', href: '/nestlens/pricing' }],
+  products: [{ label: 'Command', href: '/nestlens/command' }, { label: 'Ascent', href: '/nestlens/capital' }, { label: 'Atlas', href: '/announcements/atlas-what-you-can-do' }, { label: 'Connect', href: '/nestlens/connect' }, { label: 'Orbit', href: '/nestlens/orbit' }],
+  data: [{ label: 'Research reports', href: '/reports' }, { label: 'The Observatory', href: '/nestlens/intelligence/observatory' }, { label: 'How it all connects', href: '/ecosystem' }],
+  people: [{ label: 'Meet the team', href: '/team' }, { label: 'Open roles', href: '/careers' }],
+  lessons: [{ label: 'All announcements', href: '/announcements' }, { label: 'Demos and guides', href: '/demo' }],
+  highlights: [{ label: 'The Atlas launch', href: '/announcements/atlas-what-you-can-do' }, { label: 'Briefings', href: '/briefings' }],
+  next: [{ label: 'Partner with us', href: '/partners' }, { label: 'Book a demo', href: '/demo' }, { label: 'Talk to us', href: '/contact' }],
+}
 
 // The same rows every year, in this order.
 export const METRIC_KEYS = [
@@ -48,7 +73,7 @@ export type MetricKey = (typeof METRIC_KEYS)[number]['key']
 export interface Item { title: string; text: string }
 
 export interface AnnualReview {
-  slug: string // '2025-26', the permanent URL segment
+  slug: string // 'year-1', the permanent URL segment
   edition: string // 'Year One'
   title: string // 'The Foundation Year'
   tagline: string
@@ -59,7 +84,7 @@ export interface AnnualReview {
   // Pull-quotes shown under the letter. Added by the founder; omit until then.
   quotes?: { text: string; by: string }[]
   metrics: Partial<Record<MetricKey, { value: string; note?: string }>>
-  products: { name: string; status: ProductStatus; text: string }[]
+  products: { name: string; status: ProductStatus; text: string; href?: string }[]
   data: Item[]
   people: Item[]
   // The team's own words, shown inside "Team and people milestones" under the milestones.
@@ -74,8 +99,8 @@ export interface AnnualReview {
 
 export const ANNUAL_REVIEWS: AnnualReview[] = [
   {
-    slug: '2026-27',
-    edition: 'Upcoming',
+    slug: 'year-2',
+    edition: 'Year 2 · January to December 2027',
     title: 'The Growth Year',
     tagline: 'What we take to market: customers, adoption, partnerships and expansion.',
     state: 'in-progress',
@@ -89,8 +114,8 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
     next: [],
   },
   {
-    slug: '2025-26',
-    edition: 'Year One',
+    slug: 'year-1',
+    edition: 'Year 1 · December 2025 to December 2026',
     title: 'The Foundation Year',
     tagline: 'What we built, our datasets, products, experiments, people and lessons.',
     state: 'draft',
@@ -98,14 +123,20 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
     letter: {
       paragraphs: [
         'A year ago we had a conviction and almost nothing else. No roadmap that would survive twelve months, and we were right about that: it did not.',
+        'The first thing we made was NestHR. We had tried third-party HR systems and were not satisfied, so we built our own. The first iteration came from Snehal and the intern batch, with Sumedha guiding what HR actually needs. It was a small, practical start, and it set the habit we kept: build the thing we ourselves need, with the people who live the problem.',
+        'The first big idea for the market was an exchange, a place where buyers and sellers of private market data and intelligence could meet at scale. India still has a gap exactly there. We were early, and we ran straight into the oldest problem in any marketplace: buyers wait for sellers, and sellers wait for buyers. The Exchange is live today. Our effort on it has reduced, and I would rather say that plainly than dress it up. Early is a position, not a verdict.',
+        'So we went to what any marketplace needs first, and that became Atlas. After a year of building the system and the data behind it, Atlas data is now ready to be sold. What a customer sees is data and intelligence. What I had been chasing since day one is the part they do not see: the internal mechanism, and it took six months to build. We were not building data. We were building a system that maintains data and makes it intelligent. People challenged that then and still do: surely AI can do this. I do not think it can. AI can give you an answer. Structure at scale is a different thing, and it is more than those systems are built for. Intelligent Studios and Deal sourcing grew inside Atlas along the way: Studios turns a plain-English question into a report, and Deal sourcing helps investors find companies before the round, not after it. We decided early that a database which cannot say how it knows something is just a confident rumour.',
+        'Today I can say this with confidence: the NestLens ecosystem is hard to reproduce quickly, even for a very capable team, and the data is a large part of why. Data building is slow, careful work. The interface is the part you can see, and it is the easiest to imitate. A screen can be copied. A system is built, one layer at a time. What took us the year is everything behind the screen: how facts are collected, matched, sourced, reviewed and kept current, and how every product draws on the same layer.',
         'Here is what the year taught me about plans. A plan is a hypothesis wearing a suit. Ours met customers, and the customers rewrote it. We built Command for fund operations, took it back to the same people, and found the real bottleneck sitting outside the fund: portfolio updates arriving in a dozen shapes and no two alike. That became Ascent. An investor told us to come back when we had 5,000 companies, and we turned that sentence over until it stopped being about a number and became a question about discovery. Every product we have is a conversation we refused to forget.',
+        'Command is not just a fund CRM. It is built for operations, and it is connected to Ascent, so the work that used to land on the operations or admin team arrives already organised. Ascent is not an ordinary data room either. It is one of its kind: a startup\'s story, kept ready, an application you can carry with you and use for anything, for anyone. Orbit is the one people question most, because there were players already. We built it because incubation centres across India are building the next successful companies, and they deserve the same connected layer behind them.',
+        'The part that is hardest to copy is the connected layer. Facts link to firms, firms to funds, funds to companies, companies to people and events, across four layers you can walk one at a time. A typical firm reaches about 40 entities within two layers, and about 4,000 within four. Across the whole graph there are more than 530,000 connected entities and more than 930,000 distinct connections. Anyone can draw a screen on top of that. Building what sits underneath takes a year.',
         'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh came from noticing that even a plain event workflow was harder than it needed to be. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
-        'What never stopped was the building. Underneath every screen is a layer nobody applauds: more than seven million facts, each carrying where it came from, and more than a million relationships joining funds to managers to capital to companies. We decided early that a database which cannot say how it knows something is just a confident rumour. So we built the habit of showing our working, and a team of interns, fellows and colleagues learned to hold that standard with us.',
-        'People ask whether changing direction this often is a weakness. I think it is the opposite of drifting. Focus belongs to the problem, not to the product. The product is only our best answer so far. The problem has not moved: private market information is scattered, uneven and expensive to trust. We simply kept getting closer to it, and getting closer meant being wrong in useful ways, quickly.',
+        'What never stopped was the building. Underneath every screen is a layer nobody applauds, and a team of interns, fellows and colleagues learned to hold the standard of showing our working. People ask whether changing direction this often is a weakness. I think it is the opposite of drifting. Focus belongs to the problem, not to the product. The product is only our best answer so far. The problem has not moved: private market information is scattered, uneven and expensive to trust. We simply kept getting closer to it, and getting closer meant being wrong in useful ways, quickly.',
         'So this is the first page of a record we will keep every December, with the same sections each year, the failures included. Put the pages side by side in five years and you will see exactly what we became. Year One was the foundation. We poured it fast, we poured parts of it crooked, and we are still pouring. The best part is that the work is nowhere near done.',
       ],
       signature: 'Ankit Kumar Suman, Founder, LabelNest',
     },
+    quotes: [{ text: 'The interface can be replicated. The system cannot.', by: 'Ankit Kumar Suman, Founder' }],
     metrics: {
       funds: { value: '164,044', note: 'Funds shown on Atlas' },
       managers: { value: '37,251', note: 'Plus 10,620 RIAs and 10,248 mutual-fund houses, counted separately' },
@@ -118,11 +149,15 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       relationships: { value: '1.1 million+' },
     },
     products: [
-      { name: 'NestLens Atlas', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.' },
-      { name: 'NestLens Command', status: 'Live', text: 'Fund operations, portfolio management and LP reporting. Built after conversations with fund managers and their operations teams.' },
-      { name: 'NestLens Ascent', status: 'Live', text: 'Helps startups organise their fundraising information and become investor-ready. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.' },
-      { name: 'Intelligent Studios', status: 'Live', text: 'Research and report creation from plain-English instructions inside Atlas.' },
-      { name: 'Samaroh', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.' },
+      { name: 'NestHR', href: '/nesthr', status: 'Live', text: 'The first thing we built. We tried third-party HR systems, were not satisfied, and made our own. The first iteration was built by Snehal and the intern batch, with Sumedha guiding what HR needs.' },
+      { name: 'NestLens Atlas', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.' },
+      { name: 'NestLens Command', href: '/nestlens/command', status: 'Live', text: 'Not just a fund CRM. Built for operations: fund operations, portfolio management and LP reporting, and connected to Ascent so the work that used to fall on the operations or admin team arrives already organised.' },
+      { name: 'NestLens Ascent', href: '/nestlens/capital', status: 'Live', text: 'Not an ordinary data room. A startup\'s story kept ready, an application you carry with you and use for anything, for anyone. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.' },
+      { name: 'NestLens Orbit', href: '/nestlens/orbit', status: 'Live', text: 'There were players already. We built it because incubation centres in India are building the next successful companies, and they deserve a connected layer behind that work.' },
+      { name: 'Atlas Deal sourcing', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it.' },
+      { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a place for buyers and sellers of private market data to meet at scale. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.' },
+      { name: 'Atlas Intelligent Studios', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Research and report creation from plain-English instructions, with every figure showing its source.' },
+      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.' },
       { name: 'AnnoNest', status: 'Paused', text: 'Annotation infrastructure. Explored and developed, then paused. Kept in the record on purpose.' },
     ],
     data: [
