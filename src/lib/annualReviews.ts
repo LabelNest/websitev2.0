@@ -19,19 +19,31 @@ export type ReviewState = 'published' | 'in-progress' | 'draft'
 export type ProductStatus = 'Completed' | 'Live' | 'Paused' | 'Experimental'
 
 export const SECTIONS = [
-  { id: 'letter', n: '01', title: "Founder's letter" },
-  { id: 'glance', n: '02', title: 'Year at a glance' },
-  { id: 'products', n: '03', title: 'Products built and evolved' },
-  { id: 'data', n: '04', title: 'Data and infrastructure milestones' },
-  { id: 'people', n: '05', title: 'Team and people milestones' },
-  { id: 'lessons', n: '06', title: 'Experiments, failures and lessons' },
-  { id: 'highlights', n: '07', title: 'Highlights and achievements' },
-  { id: 'next', n: '08', title: "What's next" },
+  { id: 'letter', slug: 'foundersletter', n: '01', title: "Founder's letter" },
+  { id: 'glance', slug: 'glance', n: '02', title: 'Year at a glance' },
+  { id: 'products', slug: 'products', n: '03', title: 'Products built and evolved' },
+  { id: 'data', slug: 'data', n: '04', title: 'Data and infrastructure milestones' },
+  { id: 'people', slug: 'people', n: '05', title: 'Team and people milestones' },
+  { id: 'lessons', slug: 'lessons', n: '06', title: 'Experiments, failures and lessons' },
+  { id: 'highlights', slug: 'highlights', n: '07', title: 'Highlights and achievements' },
+  { id: 'next', slug: 'next', n: '08', title: "What's next" },
 ] as const
 
-// Every section links onward, and the set is the same every year so the pages
-// stay comparable. Internal paths are site routes; full URLs are other LabelNest hosts.
-export const SECTION_LINKS: Record<(typeof SECTIONS)[number]['id'], { label: string; href: string }[]> = {
+export type SectionId = (typeof SECTIONS)[number]['id']
+
+export function getSectionBySlug(slug: string) {
+  return SECTIONS.find((x) => x.slug === slug)
+}
+
+// Each section has its own permanent page: /annual-review/<year>/<section slug>.
+export function sectionPath(year: string, id: SectionId): string {
+  const sec = SECTIONS.find((x) => x.id === id)!
+  return `/annual-review/${year}/${sec.slug}`
+}
+
+// Reference links: existing LabelNest pages that give background for each section.
+// The set is the same every year so the pages stay comparable. Internal paths are site routes; full URLs are other LabelNest hosts.
+export const SECTION_LINKS: Record<SectionId, { label: string; href: string }[]> = {
   letter: [{ label: 'Meet the founder', href: '/about/ankit' }, { label: 'About LabelNest', href: '/about' }],
   glance: [{ label: 'Explore Atlas, the live data', href: 'https://atlas.labelnest.in' }, { label: 'See plans and pricing', href: '/nestlens/pricing' }],
   products: [{ label: 'Command', href: '/nestlens/command' }, { label: 'Ascent', href: '/nestlens/capital' }, { label: 'Atlas', href: '/announcements/atlas-what-you-can-do' }, { label: 'Connect', href: '/nestlens/connect' }, { label: 'Orbit', href: '/nestlens/orbit' }],
