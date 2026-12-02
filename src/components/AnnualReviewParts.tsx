@@ -431,6 +431,10 @@ export function SectionBody({ r, id }: { r: AnnualReview; id: SectionId }) {
     case 'people':
       return (
         <>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 14, flexWrap: 'wrap', margin: '0 0 26px', padding: '18px 22px', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `4px solid ${BRASS}`, borderRadius: 14 }}>
+            <p style={{ ...head, margin: 0, fontSize: 'clamp(18px,2.4vw,23px)', fontWeight: 800, letterSpacing: '-.01em', color: 'var(--text)', lineHeight: 1.3 }}>People we hired for potential, not pedigree.</p>
+            <Link href="/team" style={{ fontSize: 14, fontWeight: 600, color: BRASS, textDecoration: 'none', whiteSpace: 'nowrap' }}>Meet the team →</Link>
+          </div>
           <Items items={r.people} emptyText={inProgress ? 'Who joined, teams formed and processes introduced.' : 'Not recorded this year.'} />
           <h3 style={{ ...head, fontWeight: 800, fontSize: 21, color: 'var(--text)', margin: '34px 0 14px' }}>What the team says</h3>
           {r.team.length === 0 ? empty(inProgress ? 'In their own words: what the team thinks of the year.' : "The team's own words will be added before publication.") : (
