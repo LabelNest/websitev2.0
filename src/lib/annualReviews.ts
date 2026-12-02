@@ -182,6 +182,24 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
           },
         },
         {
+          heading: 'What people said',
+          paragraphs: [
+            'We showed it to ecosystem leaders, analysts, associates and the people who would actually use it, and we listened more than we pitched. The reactions fell into a few groups. Most of them were useful, including the ones that stung.',
+            'The people who said it was impossible did us a favour: they pointed at exactly the part that is hard. The ones who found gaps gave us a work list. The ones who compared it to existing tools were right that those tools exist, and right that they stay isolated from each other, which is the point of the connected layer. And some liked what they saw, and are still with us as the product evolves.',
+          ],
+          pull: 'Some said impossible. Some are still with us as we evolve.',
+          inset: {
+            title: 'What we heard',
+            items: [
+              { name: 'They liked the idea' },
+              { name: 'Some said it was impossible' },
+              { name: 'Some found gaps' },
+              { name: 'Some compared it to existing, isolated tools' },
+              { name: 'Some liked it and are still connected with us as we evolve', hard: true },
+            ],
+          },
+        },
+        {
           heading: 'Why the system is the point',
           paragraphs: [
             'Today I can say this with confidence: the NestLens ecosystem is hard to reproduce quickly, even for a very capable team, and the data is a large part of why. Data building is slow, careful work. The interface is the part you can see, and it is the easiest to imitate. A screen can be copied. A system is built, one layer at a time. What took us the year is everything behind the screen: how facts are collected, matched, sourced, reviewed and kept current, and how every product draws on the same layer.',
