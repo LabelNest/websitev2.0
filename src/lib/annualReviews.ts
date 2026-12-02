@@ -70,7 +70,22 @@ export const METRIC_KEYS = [
 
 export type MetricKey = (typeof METRIC_KEYS)[number]['key']
 
-export interface Item { title: string; text: string }
+export interface Item { title: string; text: string; figure?: string; figureLabel?: string }
+
+export type JourneyKind = 'built' | 'live' | 'pivot' | 'paused' | 'experiment'
+export interface JourneyStep { name: string; note: string; kind: JourneyKind }
+export interface LetterChapter { heading: string; paragraphs: string[]; pull?: string }
+export interface Product { name: string; status: ProductStatus; text: string; href?: string; parent?: string; icp?: string }
+export interface ReviewCharts {
+  entities: { label: string; value: number }[]
+  layers: { label: string; reach: number }[] // typical entity (median), cumulative
+  layersNote: string
+  sources: { label: string; share: number }[] // shares sum to 100
+}
+
+export function letterParagraphs(letter: { chapters: LetterChapter[] }): string[] {
+  return letter.chapters.flatMap((c) => c.paragraphs)
+}
 
 export interface AnnualReview {
   slug: string // 'year-1', the permanent URL segment
@@ -80,11 +95,13 @@ export interface AnnualReview {
   state: ReviewState
   published?: string // YYYY-MM-DD, set when state becomes 'published'
   asOf?: string // date the numbers were frozen, shown next to them
-  letter?: { paragraphs: string[]; signature: string }
+  letter?: { chapters: LetterChapter[]; signature: string }
+  journey?: JourneyStep[]
+  charts?: ReviewCharts
   // Pull-quotes shown under the letter. Added by the founder; omit until then.
   quotes?: { text: string; by: string }[]
   metrics: Partial<Record<MetricKey, { value: string; note?: string }>>
-  products: { name: string; status: ProductStatus; text: string; href?: string }[]
+  products: Product[]
   data: Item[]
   people: Item[]
   // The team's own words, shown inside "Team and people milestones" under the milestones.
@@ -122,22 +139,105 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
     published: '2026-12-02',
     asOf: '2 December 2026',
     letter: {
-      paragraphs: [
-        'A year ago we had a conviction and almost nothing else. No roadmap that would survive twelve months, and we were right about that: it did not.',
-        'The first thing we made was NestHR. We had tried third-party HR systems and were not satisfied, so we built our own. The first iteration came from Snehal and the intern batch, with Sumedha guiding what HR actually needs. It was a small, practical start, and it set the habit we kept: build the thing we ourselves need, with the people who live the problem.',
-        'The first big idea for the market was an exchange, a place where buyers and sellers of private market data and intelligence could meet at scale. India still has a gap exactly there. We were early, and we ran straight into the oldest problem in any marketplace: buyers wait for sellers, and sellers wait for buyers. The Exchange is live today. Our effort on it has reduced, and I would rather say that plainly than dress it up. Early is a position, not a verdict.',
-        'So we went to what any marketplace needs first, and that became Atlas. After a year of building the system and the data behind it, Atlas data is now ready to be sold. What a customer sees is data and intelligence. What I had been chasing since day one is the part they do not see: the internal mechanism, and it took six months to build. We were not building data. We were building a system that maintains data and makes it intelligent. People challenged that then and still do: surely AI can do this. I do not think it can. AI can give you an answer. Structure at scale is a different thing, and it is more than those systems are built for. Intelligent Studios and Deal sourcing grew inside Atlas along the way: Studios turns a plain-English question into a report, and Deal sourcing helps investors find companies before the round, not after it. We decided early that a database which cannot say how it knows something is just a confident rumour.',
-        'Today I can say this with confidence: the NestLens ecosystem is hard to reproduce quickly, even for a very capable team, and the data is a large part of why. Data building is slow, careful work. The interface is the part you can see, and it is the easiest to imitate. A screen can be copied. A system is built, one layer at a time. What took us the year is everything behind the screen: how facts are collected, matched, sourced, reviewed and kept current, and how every product draws on the same layer.',
-        'Here is what the year taught me about plans. A plan is a hypothesis wearing a suit. Ours met customers, and the customers rewrote it. We built Command for fund operations, took it back to the same people, and found the real bottleneck sitting outside the fund: portfolio updates arriving in a dozen shapes and no two alike. That became Ascent. An investor told us to come back when we had 5,000 companies, and we turned that sentence over until it stopped being about a number and became a question about discovery. Every product we have is a conversation we refused to forget.',
-        'Command is not just a fund CRM. It is built for operations, and it is connected to Ascent, so the work that used to land on the operations or admin team arrives already organised. Ascent is not an ordinary data room either. It is one of its kind: a startup\'s story, kept ready, an application you can carry with you and use for anything, for anyone. Orbit is the one people question most, because there were players already. We built it because incubation centres across India are building the next successful companies, and they deserve the same connected layer behind them.',
-        'The part that is hardest to copy is the connected layer. Facts link to firms, firms to funds, funds to companies, companies to people and events, across four layers you can walk one at a time. A typical firm reaches about 40 entities within two layers, and about 4,000 within four. Across the whole graph there are more than 530,000 connected entities and more than 930,000 distinct connections. Anyone can draw a screen on top of that. Building what sits underneath takes a year.',
-        'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh came from noticing that even a plain event workflow was harder than it needed to be. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
-        'What never stopped was the building. Underneath every screen is a layer nobody applauds, and a team of interns, fellows and colleagues learned to hold the standard of showing our working. People ask whether changing direction this often is a weakness. I think it is the opposite of drifting. Focus belongs to the problem, not to the product. The product is only our best answer so far. The problem has not moved: private market information is scattered, uneven and expensive to trust. We simply kept getting closer to it, and getting closer meant being wrong in useful ways, quickly.',
-        'So this is the first page of a record we will keep every December, with the same sections each year, the failures included. Put the pages side by side in five years and you will see exactly what we became. Year One was the foundation. We poured it fast, we poured parts of it crooked, and we are still pouring. The best part is that the work is nowhere near done.',
+      chapters: [
+        {
+          heading: 'The conviction',
+          paragraphs: [
+            'A year ago we had a conviction and almost nothing else. No roadmap that would survive twelve months, and we were right about that: it did not.',
+          ],
+        },
+        {
+          heading: 'First, we built for ourselves',
+          paragraphs: [
+            'The first thing we made was NestHR. We had tried third-party HR systems and were not satisfied, so we built our own. The first iteration came from Snehal and the intern batch, with Sumedha guiding what HR actually needs. It was a small, practical start, and it set the habit we kept: build the thing we ourselves need, with the people who live the problem.',
+          ],
+          pull: 'Build the thing we ourselves need, with the people who live the problem.',
+        },
+        {
+          heading: 'The Exchange: early is a position',
+          paragraphs: [
+            'The first big idea for the market was an exchange, a place where buyers and sellers of private market data and intelligence could meet at scale. India still has a gap exactly there. We were early, and we ran straight into the oldest problem in any marketplace: buyers wait for sellers, and sellers wait for buyers. The Exchange is live today. Our effort on it has reduced, and I would rather say that plainly than dress it up. Early is a position, not a verdict.',
+          ],
+          pull: 'Early is a position, not a verdict.',
+        },
+        {
+          heading: 'Atlas: the system behind the data',
+          paragraphs: [
+            'So we went to what any marketplace needs first, and that became Atlas. After a year of building the system and the data behind it, Atlas data is now ready to be sold. What a customer sees is data and intelligence. What I had been chasing since day one is the part they do not see: the internal mechanism, and it took six months to build. We were not building data. We were building a system that maintains data and makes it intelligent. People challenged that then and still do: surely AI can do this. I do not think it can. AI can give you an answer. Structure at scale is a different thing, and it is more than those systems are built for. Intelligent Studios and Deal sourcing grew inside Atlas along the way: Studios turns a plain-English question into a report, and Deal sourcing helps investors find companies before the round, not after it. We decided early that a database which cannot say how it knows something is just a confident rumour.',
+          ],
+          pull: 'We were not building data. We were building a system that maintains data and makes it intelligent.',
+        },
+        {
+          heading: 'Why the system is the point',
+          paragraphs: [
+            'Today I can say this with confidence: the NestLens ecosystem is hard to reproduce quickly, even for a very capable team, and the data is a large part of why. Data building is slow, careful work. The interface is the part you can see, and it is the easiest to imitate. A screen can be copied. A system is built, one layer at a time. What took us the year is everything behind the screen: how facts are collected, matched, sourced, reviewed and kept current, and how every product draws on the same layer.',
+            'The part that is hardest to copy is the connected layer. Facts link to firms, firms to funds, funds to companies, companies to people and events, across four layers you can walk one at a time. A typical firm reaches about 40 entities within two layers, and about 4,000 within four. Across the whole graph there are more than 530,000 connected entities and more than 930,000 distinct connections. Anyone can draw a screen on top of that. Building what sits underneath takes a year.',
+          ],
+          pull: 'A screen can be copied. A system is built, one layer at a time.',
+        },
+        {
+          heading: 'Plans meet customers',
+          paragraphs: [
+            'Here is what the year taught me about plans. A plan is a hypothesis wearing a suit. Ours met customers, and the customers rewrote it. We built Command for fund operations, took it back to the same people, and found the real bottleneck sitting outside the fund: portfolio updates arriving in a dozen shapes and no two alike. That became Ascent. An investor told us to come back when we had 5,000 companies, and we turned that sentence over until it stopped being about a number and became a question about discovery. Every product we have is a conversation we refused to forget.',
+          ],
+          pull: 'A plan is a hypothesis wearing a suit.',
+        },
+        {
+          heading: 'The products, in plain words',
+          paragraphs: [
+            'Command is not just a fund CRM. It is built for operations, and it is connected to Ascent, so the work that used to land on the operations or admin team arrives already organised. Ascent is not an ordinary data room either. It is one of its kind: a startup\'s story, kept ready, an application you can carry with you and use for anything, for anyone. Orbit is the one people question most, because there were players already. We built it because incubation centres across India are building the next successful companies, and they deserve the same connected layer behind them.',
+          ],
+        },
+        {
+          heading: 'Not everything survived the trip',
+          paragraphs: [
+            'Not everything survived the trip. AnnoNest was real work, and we paused it. Other things appeared where we were not looking: Samaroh came from noticing that even a plain event workflow was harder than it needed to be. I used to call that wandering. I now think direction is something you find by moving, not something you announce before you leave.',
+          ],
+          pull: 'Direction is something you find by moving.',
+        },
+        {
+          heading: 'What never stopped',
+          paragraphs: [
+            'What never stopped was the building. Underneath every screen is a layer nobody applauds, and a team of interns, fellows and colleagues learned to hold the standard of showing our working. People ask whether changing direction this often is a weakness. I think it is the opposite of drifting. Focus belongs to the problem, not to the product. The product is only our best answer so far. The problem has not moved: private market information is scattered, uneven and expensive to trust. We simply kept getting closer to it, and getting closer meant being wrong in useful ways, quickly.',
+            'So this is the first page of a record we will keep every December, with the same sections each year, the failures included. Put the pages side by side in five years and you will see exactly what we became. Year One was the foundation. We poured it fast, we poured parts of it crooked, and we are still pouring. The best part is that the work is nowhere near done.',
+          ],
+          pull: 'Focus belongs to the problem, not to the product.',
+        },
       ],
       signature: 'Ankit Kumar Suman, Founder, LabelNest',
     },
     quotes: [{ text: 'The interface can be replicated. The system cannot.', by: 'Ankit Kumar Suman, Founder' }],
+    journey: [
+      { name: 'NestHR', kind: 'built', note: 'Built for ourselves after third-party HR tools fell short' },
+      { name: 'Exchange', kind: 'pivot', note: 'The first big idea. Early, and met the buyer-and-seller problem' },
+      { name: 'Atlas', kind: 'live', note: 'The system behind the data. Went public in November 2026' },
+      { name: 'Command', kind: 'live', note: 'Built for fund operations' },
+      { name: 'Ascent', kind: 'pivot', note: 'Born from what Command exposed' },
+      { name: 'Orbit', kind: 'live', note: 'For the incubation centres building the next companies' },
+      { name: 'Samaroh', kind: 'experiment', note: 'Event technology, found by noticing a hard workflow' },
+      { name: 'AnnoNest', kind: 'paused', note: 'Annotation infrastructure. Paused, kept in the record' },
+    ],
+    charts: {
+      entities: [
+        { label: 'People', value: 165164 },
+        { label: 'Investment funds', value: 164044 },
+        { label: 'Events', value: 103935 },
+        { label: 'Capital seekers', value: 91981 },
+        { label: 'Capital managers', value: 37251 },
+        { label: 'Capital providers', value: 14709 },
+      ],
+      layers: [
+        { label: 'Layer 1: direct', reach: 1 },
+        { label: 'Within 2 layers', reach: 40 },
+        { label: 'Within 3 layers', reach: 185 },
+        { label: 'Within 4 layers', reach: 4007 },
+      ],
+      layersNote: 'A typical entity (median) in the relationship graph, counting everything reachable up to that layer. The whole graph holds more than 530,000 connected entities and more than 930,000 distinct connections.',
+      sources: [
+        { label: 'SEC filings (IAPD and EDGAR)', share: 52 },
+        { label: 'Regulators such as SEBI, company websites, news and other primary documents', share: 48 },
+      ],
+    },
     metrics: {
       funds: { value: '164,044', note: 'Funds shown on Atlas' },
       managers: { value: '37,251', note: 'Plus 10,620 RIAs and 10,248 mutual-fund houses, counted separately' },
@@ -150,22 +250,22 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       relationships: { value: '1.1 million+' },
     },
     products: [
-      { name: 'NestHR', href: '/nesthr', status: 'Live', text: 'The first thing we built. We tried third-party HR systems, were not satisfied, and made our own. The first iteration was built by Snehal and the intern batch, with Sumedha guiding what HR needs.' },
-      { name: 'NestLens Atlas', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.' },
-      { name: 'NestLens Command', href: '/nestlens/command', status: 'Live', text: 'Not just a fund CRM. Built for operations: fund operations, portfolio management and LP reporting, and connected to Ascent so the work that used to fall on the operations or admin team arrives already organised.' },
-      { name: 'NestLens Ascent', href: '/nestlens/capital', status: 'Live', text: 'Not an ordinary data room. A startup\'s story kept ready, an application you carry with you and use for anything, for anyone. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.' },
-      { name: 'NestLens Orbit', href: '/nestlens/orbit', status: 'Live', text: 'There were players already. We built it because incubation centres in India are building the next successful companies, and they deserve a connected layer behind that work.' },
-      { name: 'Atlas Deal sourcing', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it.' },
-      { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a place for buyers and sellers of private market data to meet at scale. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.' },
-      { name: 'Atlas Intelligent Studios', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Research and report creation from plain-English instructions, with every figure showing its source.' },
-      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.' },
+      { name: 'NestHR', href: '/nesthr', status: 'Live', text: 'The first thing we built. We tried third-party HR systems, were not satisfied, and made our own. The first iteration was built by Snehal and the intern batch, with Sumedha guiding what HR needs.', icp: 'HR teams and people leads (first built for our own team)' },
+      { name: 'NestLens Atlas', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.', icp: 'Investors, researchers, analysts and capital teams who need sourced private market intelligence' },
+      { name: 'NestLens Command', href: '/nestlens/command', status: 'Live', text: 'Not just a fund CRM. Built for operations: fund operations, portfolio management and LP reporting, and connected to Ascent so the work that used to fall on the operations or admin team arrives already organised.', icp: 'Fund managers, and their operations and admin teams' },
+      { name: 'NestLens Ascent', href: '/nestlens/capital', status: 'Live', text: 'Not an ordinary data room. A startup\'s story kept ready, an application you carry with you and use for anything, for anyone. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.', icp: 'Startup founders raising capital, and the funds that collect their updates' },
+      { name: 'NestLens Orbit', href: '/nestlens/orbit', status: 'Live', text: 'There were players already. We built it because incubation centres in India are building the next successful companies, and they deserve a connected layer behind that work.', icp: 'Incubation centres and accelerators across India' },
+      { name: 'Deal sourcing', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it.', parent: 'NestLens Atlas', icp: 'Investors looking for companies before the round' },
+      { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a place for buyers and sellers of private market data to meet at scale. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.', icp: 'Buyers and sellers of private market data' },
+      { name: 'Intelligent Studios', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Research and report creation from plain-English instructions, with every figure showing its source.', parent: 'NestLens Atlas', icp: 'Analysts and associates who write research reports' },
+      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.', icp: 'Event organisers' },
       { name: 'AnnoNest', status: 'Paused', text: 'Annotation infrastructure. Explored and developed, then paused. Kept in the record on purpose.' },
     ],
     data: [
-      { title: 'Sourced, not just collected', text: 'More than 7.4 million facts carry their source, drawn from over 650,000 distinct pages. The largest share comes from regulator filings (SEC IAPD and EDGAR, SEBI), then news and company websites.' },
-      { title: 'Relationships, not lists', text: 'More than 1.1 million relationships connect funds, managers, capital providers, companies and people, so a question can follow the links instead of the tabs.' },
-      { title: 'Grants and commitments', text: '2.7 million grant lines from US foundation filings, 33,927 capital-provider commitments to funds, and 55,016 portfolio investment-history rows.' },
-      { title: 'An audit trail', text: '7.4 million recorded field changes, each keeping the old value, so any edit can be traced and reverted.' },
+      { title: 'Sourced, not just collected', figure: '7.4M+', figureLabel: 'sourced facts', text: 'More than 7.4 million facts carry their source, drawn from over 650,000 distinct pages. The largest share comes from regulator filings (SEC IAPD and EDGAR, SEBI), then news and company websites.' },
+      { title: 'Relationships, not lists', figure: '1.1M+', figureLabel: 'relationships mapped', text: 'More than 1.1 million relationships connect funds, managers, capital providers, companies and people, so a question can follow the links instead of the tabs.' },
+      { title: 'Grants and commitments', figure: '2.7M', figureLabel: 'grant lines', text: '2.7 million grant lines from US foundation filings, 33,927 capital-provider commitments to funds, and 55,016 portfolio investment-history rows.' },
+      { title: 'An audit trail', figure: '7.4M', figureLabel: 'recorded field changes', text: '7.4 million recorded field changes, each keeping the old value, so any edit can be traced and reverted.' },
     ],
     people: [
       { title: 'Teams across four functions', text: 'Data, technology, operations and people each became a working team with its own routine, instead of one founder doing everything.' },
