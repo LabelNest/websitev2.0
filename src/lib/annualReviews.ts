@@ -29,6 +29,19 @@ export const SECTIONS = [
   { id: 'next', n: '08', title: "What's next" },
 ] as const
 
+// Every section links onward, and the set is the same every year so the pages
+// stay comparable. Internal paths are site routes; full URLs are other LabelNest hosts.
+export const SECTION_LINKS: Record<(typeof SECTIONS)[number]['id'], { label: string; href: string }[]> = {
+  letter: [{ label: 'Meet the founder', href: '/about/ankit' }, { label: 'About LabelNest', href: '/about' }],
+  glance: [{ label: 'Explore Atlas, the live data', href: 'https://atlas.labelnest.in' }, { label: 'See plans and pricing', href: '/nestlens/pricing' }],
+  products: [{ label: 'Command', href: '/nestlens/command' }, { label: 'Ascent', href: '/nestlens/capital' }, { label: 'Atlas', href: '/announcements/atlas-what-you-can-do' }, { label: 'Connect', href: '/nestlens/connect' }, { label: 'Orbit', href: '/nestlens/orbit' }],
+  data: [{ label: 'Research reports', href: '/reports' }, { label: 'The Observatory', href: '/nestlens/intelligence/observatory' }, { label: 'How it all connects', href: '/ecosystem' }],
+  people: [{ label: 'Meet the team', href: '/team' }, { label: 'Open roles', href: '/careers' }],
+  lessons: [{ label: 'All announcements', href: '/announcements' }, { label: 'Demos and guides', href: '/demo' }],
+  highlights: [{ label: 'The Atlas launch', href: '/announcements/atlas-what-you-can-do' }, { label: 'Briefings', href: '/briefings' }],
+  next: [{ label: 'Partner with us', href: '/partners' }, { label: 'Book a demo', href: '/demo' }, { label: 'Talk to us', href: '/contact' }],
+}
+
 // The same rows every year, in this order.
 export const METRIC_KEYS = [
   { key: 'funds', label: 'Investment funds' },
@@ -59,7 +72,7 @@ export interface AnnualReview {
   // Pull-quotes shown under the letter. Added by the founder; omit until then.
   quotes?: { text: string; by: string }[]
   metrics: Partial<Record<MetricKey, { value: string; note?: string }>>
-  products: { name: string; status: ProductStatus; text: string }[]
+  products: { name: string; status: ProductStatus; text: string; href?: string }[]
   data: Item[]
   people: Item[]
   // The team's own words, shown inside "Team and people milestones" under the milestones.
@@ -118,11 +131,11 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       relationships: { value: '1.1 million+' },
     },
     products: [
-      { name: 'NestLens Atlas', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.' },
-      { name: 'NestLens Command', status: 'Live', text: 'Fund operations, portfolio management and LP reporting. Built after conversations with fund managers and their operations teams.' },
-      { name: 'NestLens Ascent', status: 'Live', text: 'Helps startups organise their fundraising information and become investor-ready. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.' },
-      { name: 'Intelligent Studios', status: 'Live', text: 'Research and report creation from plain-English instructions inside Atlas.' },
-      { name: 'Samaroh', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.' },
+      { name: 'NestLens Atlas', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Private market intelligence: capital providers, capital managers, companies, funds, events and the relationships between them, with the source of every fact recorded.' },
+      { name: 'NestLens Command', href: '/nestlens/command', status: 'Live', text: 'Fund operations, portfolio management and LP reporting. Built after conversations with fund managers and their operations teams.' },
+      { name: 'NestLens Ascent', href: '/nestlens/capital', status: 'Live', text: 'Helps startups organise their fundraising information and become investor-ready. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.' },
+      { name: 'Intelligent Studios', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Research and report creation from plain-English instructions inside Atlas.' },
+      { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.' },
       { name: 'AnnoNest', status: 'Paused', text: 'Annotation infrastructure. Explored and developed, then paused. Kept in the record on purpose.' },
     ],
     data: [

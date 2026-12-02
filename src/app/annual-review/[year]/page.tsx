@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 import CopyLink from '@/components/CopyLink'
 import { pageMetadata } from '@/lib/seo'
 import { SITE_URL } from '@/lib/announcements'
-import { ANNUAL_REVIEWS, METRIC_KEYS, SECTIONS, getReview, isVisible, type Item, type ProductStatus } from '@/lib/annualReviews'
+import { ANNUAL_REVIEWS, METRIC_KEYS, SECTIONS, SECTION_LINKS, getReview, isVisible, type Item, type ProductStatus } from '@/lib/annualReviews'
 
 type Props = { params: Promise<{ year: string }> }
 
@@ -40,11 +40,32 @@ const STATUS: Record<ProductStatus, { bg: string; fg: string }> = {
   Paused: { bg: '#E5E7EB', fg: '#374151' },
 }
 
+function SmartLink({ href, children, style }: { href: string; children: React.ReactNode; style?: React.CSSProperties }) {
+  const external = /^https?:\/\//.test(href)
+  return external
+    ? <a href={href} target="_blank" rel="noopener noreferrer" style={style}>{children}</a>
+    : <Link href={href} style={style}>{children}</Link>
+}
+
 function SectionHead({ n, title, id }: { n: string; title: string; id: string }) {
   return (
     <div id={id} style={{ scrollMarginTop: 84, margin: '56px 0 16px', borderTop: '2px solid var(--border)', paddingTop: 18 }}>
       <div style={{ ...mono, fontSize: 10.5, letterSpacing: '.12em', color: '#9A4B1F', marginBottom: 6 }}>{n}</div>
-      <h2 style={{ ...head, fontWeight: 800, fontSize: 26, letterSpacing: '-.02em', lineHeight: 1.2, color: 'var(--text)', margin: 0 }}>{title}</h2>
+      <h2 style={{ ...head, fontWeight: 800, fontSize: 26, letterSpacing: '-.02em', lineHeight: 1.2, color: 'var(--text)', margin: 0 }}>
+        {title}{' '}
+        <a href={`#${id}`} aria-label={`Link to ${title}`} style={{ color: 'var(--text3)', textDecoration: 'none', fontWeight: 400, fontSize: 18 }}>#</a>
+      </h2>
+    </div>
+  )
+}
+
+function GoDeeper({ id }: { id: (typeof SECTIONS)[number]['id'] }) {
+  return (
+    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '16px 0 0' }}>
+      <span style={{ ...mono, fontSize: 10, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text3)' }}>Go deeper</span>
+      {SECTION_LINKS[id].map((l) => (
+        <SmartLink key={l.href + l.label} href={l.href} style={{ fontSize: 13, color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 20, padding: '4px 12px', textDecoration: 'none', background: 'var(--surface)' }}>{l.label} →</SmartLink>
+      ))}
     </div>
   )
 }
@@ -125,10 +146,13 @@ export default async function AnnualReviewPage({ params }: Props) {
               </div>
             ) : <p style={{ fontSize: 15.5, color: 'var(--text3)', margin: 0 }}>{inProgress ? "The founder's letter is written at the end of the year." : "The founder's letter will be added before publication."}</p>}
 
+            <GoDeeper id="letter" />
+
             <SectionHead id="glance" n={sec('glance').n} title={sec('glance').title} />
             <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 12, margin: 0 }}>
               {METRIC_KEYS.map((m) => {
-                const v = r.metrics[m.key]
+                const liveCount = r.products.filter((x) => x.status === 'Live').length
+                const v = r.metrics[m.key] ?? (m.key === 'products' && liveCount > 0 ? { value: String(liveCount), note: 'Products with Live status below' } : undefined)
                 return (
                   <div key={m.key} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderTop: '3px solid var(--brass-line)', borderRadius: 12, padding: '14px 16px' }}>
                     <dt style={{ ...mono, fontSize: 9.5, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 6 }}>{m.label}</dt>
@@ -143,13 +167,15 @@ export default async function AnnualReviewPage({ params }: Props) {
             {r.asOf && <p style={{ fontSize: 13, color: 'var(--text3)', margin: '12px 0 0' }}>Figures frozen on {r.asOf}.</p>}
             {r.definitions && <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: 'var(--text3)' }}>{r.definitions.map((d) => <li key={d}>{d}</li>)}</ul>}
 
+            <GoDeeper id="glance" />
+
             <SectionHead id="products" n={sec('products').n} title={sec('products').title} />
             {r.products.length === 0 ? <p style={{ fontSize: 15.5, color: 'var(--text3)', margin: 0 }}>Each product is listed here with its status: Completed, Live, Paused or Experimental.</p> : (
               <div style={{ display: 'grid', gap: 12 }}>
                 {r.products.map((p) => (
                   <section key={p.name} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, padding: '18px 22px' }}>
                     <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginBottom: 6 }}>
-                      <h3 style={{ ...head, fontWeight: 800, fontSize: 18, color: 'var(--text)', margin: 0 }}>{p.name}</h3>
+                      <h3 style={{ ...head, fontWeight: 800, fontSize: 18, color: 'var(--text)', margin: 0 }}>{p.href ? <SmartLink href={p.href} style={{ color: 'inherit', textDecoration: 'underline', textDecorationColor: 'var(--border)', textUnderlineOffset: 4 }}>{p.name} →</SmartLink> : p.name}</h3>
                       <span style={{ ...mono, fontSize: 10, letterSpacing: '.08em', textTransform: 'uppercase', background: STATUS[p.status].bg, color: STATUS[p.status].fg, borderRadius: 20, padding: '3px 10px' }}>{p.status}</span>
                     </div>
                     <p style={{ fontSize: 14.5, lineHeight: 1.65, color: 'var(--text2)', margin: 0 }}>{p.text}</p>
@@ -158,8 +184,12 @@ export default async function AnnualReviewPage({ params }: Props) {
               </div>
             )}
 
+            <GoDeeper id="products" />
+
             <SectionHead id="data" n={sec('data').n} title={sec('data').title} />
             <Items items={r.data} empty="Datasets, coverage, quality and verification work." />
+
+            <GoDeeper id="data" />
 
             <SectionHead id="people" n={sec('people').n} title={sec('people').title} />
             <Items items={r.people} empty={inProgress ? 'Who joined, teams formed and processes introduced.' : 'Not recorded this year.'} />
@@ -178,14 +208,22 @@ export default async function AnnualReviewPage({ params }: Props) {
               </div>
             )}
 
+            <GoDeeper id="people" />
+
             <SectionHead id="lessons" n={sec('lessons').n} title={sec('lessons').title} />
             <Items items={r.lessons} empty="What we tried, what we paused and what it taught us." />
+
+            <GoDeeper id="lessons" />
 
             <SectionHead id="highlights" n={sec('highlights').n} title={sec('highlights').title} />
             <Items items={r.highlights} empty="What shipped, what was won, what was recognised." />
 
+            <GoDeeper id="highlights" />
+
             <SectionHead id="next" n={sec('next').n} title={sec('next').title} />
             <Items items={r.next} empty="The direction for the following year." />
+
+            <GoDeeper id="next" />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', margin: '64px 0 0', paddingTop: 20, borderTop: '1px solid var(--border)', fontSize: 14.5 }}>
               {prev ? <Link href={`/annual-review/${prev.slug}`} style={{ color: 'var(--text2)', textDecoration: 'none' }}>← {prev.slug} · {prev.title}</Link> : <span />}
