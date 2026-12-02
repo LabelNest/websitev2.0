@@ -377,7 +377,7 @@ export function isVisible(r: AnnualReview): boolean {
 }
 
 export function visibleReviews(): AnnualReview[] {
-  return ANNUAL_REVIEWS.filter(isVisible).sort((a, b) => b.slug.localeCompare(a.slug))
+  return ANNUAL_REVIEWS.filter(isVisible).sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }))
 }
 
 export function publicReviews(): AnnualReview[] {
