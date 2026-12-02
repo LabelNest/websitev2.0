@@ -74,7 +74,8 @@ export interface Item { title: string; text: string; figure?: string; figureLabe
 
 export type JourneyKind = 'built' | 'live' | 'pivot' | 'paused' | 'experiment'
 export interface JourneyStep { name: string; note: string; kind: JourneyKind }
-export interface LetterChapter { heading: string; paragraphs: string[]; pull?: string }
+export interface ChapterInset { title: string; items: { name: string; note?: string; hard?: boolean }[]; foot?: string }
+export interface LetterChapter { heading: string; paragraphs: string[]; pull?: string; inset?: ChapterInset }
 export interface Product { name: string; status: ProductStatus; text: string; href?: string; parent?: string; icp?: string }
 export interface ReviewCharts {
   entities: { label: string; value: number }[]
@@ -143,8 +144,9 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'The conviction',
           paragraphs: [
-            'A year ago we had a conviction and almost nothing else. No roadmap that would survive twelve months, and we were right about that: it did not.',
+            'A year ago we had one conviction and almost nothing else. The demand is there. The supply is there. Investors want better information, and the people who hold it are willing to share it. And still the market is fragmented: scattered, uneven and expensive to trust, with no system joining the two sides. Picture it: a fund manager holds the information, a researcher needs it and has five tabs open, and neither knows the other is looking. Our bet was that the fix is a system that structures it, not another list. We had no roadmap that would survive twelve months, and we were right about that: it did not.',
           ],
+          pull: 'The demand is there. The supply is there. The market is still fragmented.',
         },
         {
           heading: 'First, we built for ourselves',
@@ -163,9 +165,39 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'Atlas: the system behind the data',
           paragraphs: [
-            'So we went to what any marketplace needs first, and that became Atlas. After a year of building the system and the data behind it, Atlas data is now ready to be sold. What a customer sees is data and intelligence. What I had been chasing since day one is the part they do not see: the internal mechanism, and it took six months to build. We were not building data. We were building a system that maintains data and makes it intelligent. People challenged that then and still do: surely AI can do this. I do not think it can. AI can give you an answer. Structure at scale is a different thing, and it is more than those systems are built for. Intelligent Studios and Deal sourcing grew inside Atlas along the way: Studios turns a plain-English question into a report, and Deal sourcing helps investors find companies before the round, not after it. We decided early that a database which cannot say how it knows something is just a confident rumour.',
+            'So we went to what any marketplace needs first, and that became Atlas. After a year of building the system and the data behind it, Atlas data is now ready to be sold, and we have been taking it to ecosystem leaders, analysts, associates and the people who would actually use it. What a customer sees is data and intelligence. What I had been chasing since day one is the part they do not see: the internal mechanism, and it took six months to build. We were not building data. We were building a system that maintains data and makes it intelligent. It was a data CRM, an extraction engine, a mapper, AI agents and the governance that keeps the data trustworthy, and above all the connected layer behind them. We knew what to build; getting it right took four iterations, and the connected layer took the longest. People challenged that then and still do: surely AI can do this. I do not think it can. AI can give you an answer. Structure at scale is a different thing, and it is more than those systems are built for. Intelligent Studios and Deal Discovery grew inside Atlas along the way: Studios turns a plain-English question into a report, and Deal Discovery helps investors find companies before the round, not after it. We decided early that a database which cannot say how it knows something is just a confident rumour.',
           ],
           pull: 'We were not building data. We were building a system that maintains data and makes it intelligent.',
+          inset: {
+            title: 'What the six months were',
+            items: [
+              { name: 'Data CRM', note: 'Where the records live and are managed' },
+              { name: 'Extraction engine', note: 'Reads sources and pulls the facts out' },
+              { name: 'Mapper', note: 'Places each fact on the right record' },
+              { name: 'AI agents', note: 'Do the repeatable research and checking work' },
+              { name: 'Governance of data', note: 'Every fact keeps its source, every change keeps the old value, and whoever writes a value never reviews it' },
+              { name: 'The connected layer', note: 'Joins everything into one graph. It took the longest', hard: true },
+            ],
+            foot: 'We knew what to build. Getting it right took four iterations.',
+          },
+        },
+        {
+          heading: 'What people said',
+          paragraphs: [
+            'We showed it to ecosystem leaders, analysts, associates and the people who would actually use it, and we listened more than we pitched. The reactions fell into a few groups. Most of them were useful, including the ones that stung.',
+            'The people who said it was impossible did us a favour: they pointed at exactly the part that is hard. The ones who found gaps gave us a work list. The ones who compared it to existing tools were right that those tools exist, and right that they stay isolated from each other, which is the point of the connected layer. And some liked what they saw, and are still with us as the product evolves.',
+          ],
+          pull: 'Some said impossible. Some are still with us as we evolve.',
+          inset: {
+            title: 'What we heard',
+            items: [
+              { name: 'They liked the idea' },
+              { name: 'Some said it was impossible' },
+              { name: 'Some found gaps' },
+              { name: 'Some compared it to existing, isolated tools' },
+              { name: 'Some liked it and are still connected with us as we evolve', hard: true },
+            ],
+          },
         },
         {
           heading: 'Why the system is the point',
@@ -178,7 +210,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
         {
           heading: 'Plans meet customers',
           paragraphs: [
-            'Here is what the year taught me about plans. A plan is a hypothesis wearing a suit. Ours met customers, and the customers rewrote it. We built Command for fund operations, took it back to the same people, and found the real bottleneck sitting outside the fund: portfolio updates arriving in a dozen shapes and no two alike. That became Ascent. An investor told us to come back when we had 5,000 companies, and we turned that sentence over until it stopped being about a number and became a question about discovery. Every product we have is a conversation we refused to forget.',
+            'Here is what the year taught me about plans. A plan is a hypothesis wearing a suit. Ours met customers, and the customers rewrote it. We built Command for fund operations, took it back to the same people, and found the real bottleneck sitting outside the fund: portfolio updates arriving in a dozen shapes and no two alike. That became Ascent. About four weeks before the review, an investor told us to come back when we had 5,000 deal discovery entities. Not 5,000 random records: companies an investor could actually discover. Investors had been asking for a better place to find deals, and that sentence made the ask concrete. So we launched Deal Discovery inside Atlas, and today it holds 7,199 discovery-ready companies, each with a sector, description, country and website on file. What kept our conviction through all of this was simple: the pieces worked. We connected them together and enhanced them, and each one made the others stronger. Every product we have is a conversation we refused to forget.',
           ],
           pull: 'A plan is a hypothesis wearing a suit.',
         },
@@ -255,7 +287,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { name: 'NestLens Command', href: '/nestlens/command', status: 'Live', text: 'Not just a fund CRM. Built for operations: fund operations, portfolio management and LP reporting, and connected to Ascent so the work that used to fall on the operations or admin team arrives already organised.', icp: 'Fund managers, and their operations and admin teams' },
       { name: 'NestLens Ascent', href: '/nestlens/capital', status: 'Live', text: 'Not an ordinary data room. A startup\'s story kept ready, an application you carry with you and use for anything, for anyone. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.', icp: 'Startup founders raising capital, and the funds that collect their updates' },
       { name: 'NestLens Orbit', href: '/nestlens/orbit', status: 'Live', text: 'There were players already. We built it because incubation centres in India are building the next successful companies, and they deserve a connected layer behind that work.', icp: 'Incubation centres and accelerators across India' },
-      { name: 'Deal sourcing', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it.', parent: 'NestLens Atlas', icp: 'Investors looking for companies before the round' },
+      { name: 'Deal Discovery', href: 'https://atlas.labelnest.in/intelligence/discovery', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it. 7,199 discovery-ready companies, each with sector, description, country and website on file.', parent: 'NestLens Atlas', icp: 'Investors looking for companies before the round' },
       { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a place for buyers and sellers of private market data to meet at scale. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.', icp: 'Buyers and sellers of private market data' },
       { name: 'Intelligent Studios', href: '/announcements/atlas-what-you-can-do', status: 'Live', text: 'Part of Atlas. Research and report creation from plain-English instructions, with every figure showing its source.', parent: 'NestLens Atlas', icp: 'Analysts and associates who write research reports' },
       { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Event technology for registration, organisation and management, explored beyond the original market.', icp: 'Event organisers' },
