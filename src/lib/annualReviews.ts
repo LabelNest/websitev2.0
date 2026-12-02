@@ -100,7 +100,7 @@ export interface AnnualReview {
   journey?: JourneyStep[]
   charts?: ReviewCharts
   // Pull-quotes shown under the letter. Added by the founder; omit until then.
-  quotes?: { text: string; by: string; credit?: string }[]
+  quotes?: { text: string; by: string; credit?: string; top?: boolean }[]
   metrics: Partial<Record<MetricKey, { value: string; note?: string }>>
   // what it takes to run the data and the products: DataNest, code, people. Optional.
   behind?: { value: string; label: string; note?: string }[]
@@ -261,7 +261,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       signature: 'Ankit Kumar Suman, Founder, LabelNest',
     },
     quotes: [{ text: 'The interface can be replicated. The system cannot.', by: 'Ankit Kumar Suman, Founder' },
-      { text: 'What you do when no one is watching determines how much you do when everyone is watching.', by: 'The line Ankit Kumar Suman, Founder, follows', credit: 'Words by Harsha Bhogle' },
+      { text: 'What you do when no one is watching determines how much you do when everyone is watching.', by: 'The line Ankit Kumar Suman, Founder, follows', credit: 'Words by Harsha Bhogle', top: true },
     ],
     journey: [
       { name: 'NestHR', kind: 'built', note: 'Built for ourselves after third-party HR tools fell short' },
