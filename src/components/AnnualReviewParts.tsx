@@ -8,6 +8,7 @@ import {
   type Item,
   type JourneyKind,
   type Product,
+  type Engine,
   type ProductStatus,
   type SectionId,
 } from '@/lib/annualReviews'
@@ -350,6 +351,50 @@ function ProductCard({ p, children, big }: { p: Product; children?: React.ReactN
   )
 }
 
+
+function Engines({ engines }: { engines: Engine[] }) {
+  return (
+    <div style={{ marginTop: 34 }}>
+      <div style={{ ...mono, fontSize: 10.5, letterSpacing: '.14em', textTransform: 'uppercase', color: BRASS, marginBottom: 6 }}>Internal engines</div>
+      <h3 style={{ ...head, fontWeight: 800, fontSize: 26, color: 'var(--text)', margin: '0 0 6px' }}>The engines behind the products</h3>
+      <p style={{ fontSize: 14.5, lineHeight: 1.65, color: 'var(--text2)', margin: '0 0 16px', maxWidth: 680 }}>Customers never log into these, but every product runs on them: one reads the world, one keeps the record, one carries our voice out.</p>
+      <div style={{ display: 'grid', gap: 16 }}>
+        {engines.map((e) => (
+          <section key={e.name} style={{ background: NAVY, color: '#F4F0E8', borderRadius: 18, padding: '26px 28px', borderTop: `3px solid ${BRASS}` }}>
+            <div style={{ ...mono, fontSize: 10, letterSpacing: '.14em', textTransform: 'uppercase', color: BRASS }}>Engine</div>
+            <h4 style={{ ...head, fontWeight: 800, fontSize: 28, margin: '4px 0 4px', color: '#F4F0E8' }}>{e.name}</h4>
+            <p style={{ ...head, fontStyle: 'italic', fontSize: 17, margin: '0 0 12px', color: '#d9d2c2' }}>{e.line}</p>
+            <p style={{ fontSize: 14.5, lineHeight: 1.7, margin: '0 0 18px', color: '#e8e3d6' }}>{e.intro}</p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 12 }}>
+              {e.goals.map((g, i) => (
+                <div key={g.title} style={{ background: 'rgba(244,240,232,.07)', border: '1px solid rgba(244,240,232,.14)', borderRadius: 12, padding: '14px 16px' }}>
+                  <div style={{ ...mono, fontSize: 10, color: BRASS, marginBottom: 4 }}>{String(i + 1).padStart(2, '0')}</div>
+                  <div style={{ ...head, fontWeight: 800, fontSize: 15.5, marginBottom: 4, color: '#F4F0E8' }}>{g.title}</div>
+                  <p style={{ fontSize: 13.5, lineHeight: 1.6, margin: 0, color: '#d9d2c2' }}>{g.text}</p>
+                </div>
+              ))}
+            </div>
+            {e.today && e.today.length > 0 && (
+              <div style={{ marginTop: 18 }}>
+                <div style={{ ...mono, fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: BRASS, marginBottom: 6 }}>Today</div>
+                <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}>
+                  {e.today.map((x) => <li key={x} style={{ fontSize: 14, lineHeight: 1.6, color: '#e8e3d6' }}>{x}</li>)}
+                </ul>
+              </div>
+            )}
+            {e.vision && (
+              <div style={{ marginTop: 18, borderLeft: `3px solid ${BRASS}`, paddingLeft: 16 }}>
+                <div style={{ ...mono, fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: BRASS, marginBottom: 4 }}>Where it is heading</div>
+                <p style={{ fontSize: 14.5, lineHeight: 1.7, margin: 0, color: '#e8e3d6' }}>{e.vision}</p>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Products({ r }: { r: AnnualReview }) {
   if (r.products.length === 0) return empty('Each product is listed here with its status: Completed, Live, Paused or Experimental.')
   const top = r.products.filter((p) => !p.parent)
@@ -389,6 +434,7 @@ function Products({ r }: { r: AnnualReview }) {
           )
         })}
       </div>
+      {r.engines && r.engines.length > 0 && <Engines engines={r.engines} />}
     </>
   )
 }
