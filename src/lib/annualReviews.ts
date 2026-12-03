@@ -77,7 +77,7 @@ export interface JourneyStep { name: string; note: string; kind: JourneyKind }
 export interface ChapterInset { title: string; items: { name: string; note?: string; hard?: boolean }[]; foot?: string }
 export interface LetterChapter { heading: string; paragraphs: string[]; pull?: string; inset?: ChapterInset }
 export interface Product { name: string; status: ProductStatus; text: string; href?: string; parent?: string; icp?: string }
-export interface Engine { name: string; line: string; intro: string; goals: { title: string; text: string }[]; vision?: string; href?: string }
+export interface Engine { name: string; line: string; intro: string; today?: string[]; goals: { title: string; text: string }[]; vision?: string; href?: string }
 export interface ReviewCharts {
   entities: { label: string; value: number }[]
   layers: { label: string; reach: number }[] // typical entity (median), cumulative
@@ -264,6 +264,11 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       signature: 'Ankit Kumar Suman, Founder, LabelNest',
     },
     quotes: [{ text: 'The interface can be replicated. The system cannot.', by: 'Ankit Kumar Suman, Founder' },
+      { text: 'Build intelligent systems that solve real problems, make data more reliable, and create meaningful impact.', by: 'Suhas Bhat, AI/ML Engineer-I' },
+      { text: 'Still learning, still growing, and grateful for all the opportunities and people who made this journey worthwhile.', by: 'Srishti, Analyst, People and Culture' },
+      { text: 'Learning, adapting, making it happen.', by: 'Shubham, Analyst' },
+      { text: "You don't always have to know the way. Sometimes you just need to take the first step and trust yourself to figure it out.", by: 'Sumedha, Analyst, Startup Ops' },
+      { text: 'Growth begins when we stop holding ourselves back, step out of our comfort zones, and become willing to take on what once felt impossible.', by: 'Suganya Gautam, Analyst, Ecosystem Relations' },
       { text: 'What you do when no one is watching determines how much you do when everyone is watching.', by: 'The line Ankit Kumar Suman, Founder, follows', credit: 'Words by Harsha Bhogle', top: true },
     ],
     journey: [
@@ -344,6 +349,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
           { title: 'One connected pipeline', text: 'Discovery, URL classification, extraction, mapping, validation and enrichment run as a single automated flow rather than separate chores.' },
           { title: 'Built to scale', text: 'An architecture meant to work through very large volumes of websites and entities without adding people.' },
         ],
+        today: ['News is live: each article is read once, matched to the right entities, and written through one gateway.', 'Every step of an item is logged under one trace id, so any value can be followed back to the article and the agent that wrote it.', 'Articles about the same event are grouped, so one event is recorded once with several sources.', 'Web URL, filings and association readers are being built on the same flow.'],
         vision: 'The long-term goal is our own language model, a small one trained on business intelligence and the shape of our own data: our entities, relationships and workflows. It would cut dependence on outside models and APIs, sharpen extraction, classification and mapping, and run faster and cheaper. In one line: a self-sufficient engine that carries the whole data lifecycle from discovery to enrichment.',
         href: undefined,
       },
@@ -358,6 +364,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
           { title: 'A task inbox for the human parts', text: 'Anything a person must decide becomes one clear task that says what, why, and what each action will do.' },
           { title: 'Feeds everything we sell', text: 'NestLens, Atlas, the reports and the scoring behind Sentinel all read from this single source.' },
         ],
+        today: ['More than 8.5 million field reviews logged, each saying who or what checked the value and when.', 'More than 7.4 million edits kept with their old value, so any change can be reverted.', 'Duplicate records are merged with their data and links carried across, then retired, never deleted.', 'People-decisions arrive as tasks in one inbox, each saying what the item is and what every action will write.'],
         vision: 'To be the one place where private market truth is stored, reviewed and explained, so that every product on top can say not just what is known but how we know it.',
       },
       {
@@ -369,6 +376,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
           { title: 'Grounded in the data', text: 'Contacts come from DataNest records that already carry a source, instead of lists pasted from elsewhere.' },
           { title: 'A mirror for the company', text: 'Entity counts and a registry of every table across our products give the team one honest view of what we hold.' },
         ],
+        today: ['Outbound campaigns, replies, bounces and suppressions tracked in one place.', 'Internal analytics on entity counts across the products.', 'Outreach lists drawn from DataNest records that already carry a source.'],
         vision: 'To let a small team reach the right people at the right time, and let what we learn from every reply make the data better.',
       },
     ],
@@ -393,7 +401,7 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { name: 'Srishti', role: 'Analyst, People and Culture', text: 'This has been a year of new beginnings. Joining LabelNest opened a new opportunity for me, and I have learned, explored and grown along the way, through challenges and some memorable moments. One of the things I am proudest of is working with and onboarding the students from TAPMI: it let me build relationships with a college, represent LabelNest and grow more confident in taking on responsibility. I have learned that I still have a lot to learn and that not everything goes right the first time. It is fine not to know everything, as long as I keep learning. Next year I hope we grow with more clients, investors and partnerships, and reach new milestones together as a team.' },
       { name: 'Shubham', role: 'Analyst', text: 'This year was a roller coaster of challenges, learning and new experiences. I worked across project management, marketing, content creation and go-to-market strategy, areas I had never touched before, and it pushed me well out of my comfort zone. I tried different approaches, often took the harder route and picked up tips and tricks to keep pace. I want LabelNest to become a stronger, more scalable brand with smarter solutions and a bigger presence in the market.' },
       { name: 'Sumedha', role: 'Analyst, Startup Ops', text: 'This year was full of new experiences. I never imagined stepping out of my domain into something completely different, but with the support and guidance at LabelNest the move felt natural, as if I was always meant to be part of this journey. I am proud of taking on responsibilities beyond my expertise, from HR processes to understanding products to contributing content and visuals, and of being able to handle today what once felt new. I learned that I do not need to be perfect or know everything from the start, and that learning from where you fall short helps more than trying to be flawless. I hope every LabelNest product creates real impact and recognition in its own area, and that we keep growing together as a team.' },
-      { name: 'Suganya Gautam', role: 'Analyst, Ecosystem Relations', text: 'This year I took on new challenges and greater responsibility, built meaningful relationships and contributed to new initiatives. I am proudest of how far I have stepped out of my comfort zone: with Ankit's guidance I have grown more confident starting conversations, building relationships, exploring partnerships and owning my work at NestLens. I am genuinely happy helping build the ecosystem and connecting with investors, mentors and partners. I learned that I sometimes held myself back by overthinking and doubting myself, and that not everything has to be perfect before taking the first step. Next year I would love to see LabelNest become a more connected ecosystem, where all its products and business units work together for startups, investors, mentors and partners, and turn more of today's opportunities into real outcomes.' },
+      { name: 'Suganya Gautam', role: 'Analyst, Ecosystem Relations', text: 'This year I took on new challenges and greater responsibility, built meaningful relationships and contributed to new initiatives. I am proudest of how far I have stepped out of my comfort zone: with Ankit’s guidance I have grown more confident starting conversations, building relationships, exploring partnerships and owning my work at NestLens. I am genuinely happy helping build the ecosystem and connecting with investors, mentors and partners. I learned that I sometimes held myself back by overthinking and doubting myself, and that not everything has to be perfect before taking the first step. Next year I would love to see LabelNest become a more connected ecosystem, where all its products and business units work together for startups, investors, mentors and partners, and turn more of the opportunities we are exploring today into real outcomes.' },
     ],
     lessons: [
       { title: 'The product you imagine first is not always the one to build', text: 'We started with assumptions, spoke to customers, built something, took it back to the same people, and sometimes they showed us a different problem. We changed direction, built new things, paused others and kept refining.' },

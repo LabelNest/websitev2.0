@@ -374,6 +374,14 @@ function Engines({ engines }: { engines: Engine[] }) {
                 </div>
               ))}
             </div>
+            {e.today && e.today.length > 0 && (
+              <div style={{ marginTop: 18 }}>
+                <div style={{ ...mono, fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: BRASS, marginBottom: 6 }}>Today</div>
+                <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}>
+                  {e.today.map((x) => <li key={x} style={{ fontSize: 14, lineHeight: 1.6, color: '#e8e3d6' }}>{x}</li>)}
+                </ul>
+              </div>
+            )}
             {e.vision && (
               <div style={{ marginTop: 18, borderLeft: `3px solid ${BRASS}`, paddingLeft: 16 }}>
                 <div style={{ ...mono, fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: BRASS, marginBottom: 4 }}>Where it is heading</div>
