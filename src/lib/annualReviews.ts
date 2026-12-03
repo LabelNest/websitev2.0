@@ -77,6 +77,7 @@ export interface JourneyStep { name: string; note: string; kind: JourneyKind }
 export interface ChapterInset { title: string; items: { name: string; note?: string; hard?: boolean }[]; foot?: string }
 export interface LetterChapter { heading: string; paragraphs: string[]; pull?: string; inset?: ChapterInset }
 export interface Product { name: string; status: ProductStatus; text: string; href?: string; parent?: string; icp?: string }
+export interface Engine { name: string; line: string; intro: string; goals: { title: string; text: string }[]; vision?: string; href?: string }
 export interface ReviewCharts {
   entities: { label: string; value: number }[]
   layers: { label: string; reach: number }[] // typical entity (median), cumulative
@@ -105,6 +106,8 @@ export interface AnnualReview {
   // what it takes to run the data and the products: DataNest, code, people. Optional.
   behind?: { value: string; label: string; note?: string }[]
   products: Product[]
+  // The internal engines behind the products (DataNest, NestIntel, GrowthOS). Optional.
+  engines?: Engine[]
   data: Item[]
   people: Item[]
   // The team's own words, shown inside "Team and people milestones" under the milestones.
@@ -319,6 +322,8 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { name: 'NestLens Command', href: '/nestlens/command', status: 'Live', text: 'Not just a fund CRM. Built for operations: fund operations, portfolio management and LP reporting, and connected to Ascent so the work that used to fall on the operations or admin team arrives already organised.', icp: 'Fund managers, and their operations and admin teams' },
       { name: 'NestLens Ascent', href: '/nestlens/capital', status: 'Live', text: 'Not an ordinary data room. A startup\'s story kept ready, an application you carry with you and use for anything, for anyone. It began as the answer to a problem Command exposed: portfolio updates arriving separately, in different formats.', icp: 'Startup founders raising capital, and the funds that collect their updates' },
       { name: 'NestLens Orbit', href: '/nestlens/orbit', status: 'Live', text: 'There were players already. We built it because incubation centres in India are building the next successful companies, and they deserve a connected layer behind that work.', icp: 'Incubation centres and accelerators across India' },
+      { name: 'NestLens Connect', href: '/nestlens/connect', status: 'Live', text: 'The place where the ecosystem meets: partners, mentors, funds and startups find each other, apply, get matched and work together. A listing is consent, deal flow is vetted, and every conversation starts from structured information instead of a cold introduction.', icp: 'Incubators, accelerators, mentors, funds and startups that want to connect through one trusted layer' },
+      { name: 'Sentinel', href: 'https://sentinel.labelnest.in', status: 'Live', text: 'The product that completes the private market ecosystem. Atlas shows what is happening, Command runs the fund, Ascent readies the startup, and Sentinel scores the risk across all of it: a clear number out of 100 for each fund or company, with the reasons beside it. It learns from Atlas benchmarks and, for funds that opt in, their own Command data, and it never hands raw Atlas rows to anyone.', icp: 'Investors and fund teams who need a plain, explained view of portfolio risk' },
       { name: 'Deal Discovery', href: 'https://atlas.labelnest.in/intelligence/discovery', status: 'Live', text: 'Part of Atlas. Helps investors find companies before the round, not after it. 7,199 discovery-ready companies, each with sector, description, country and website on file.', parent: 'NestLens Atlas', icp: 'Investors looking for companies before the round' },
       { name: 'Observatory', href: 'https://atlas.labelnest.in/observatory/india-aif-universe-vol-1', status: 'Live', parent: 'NestLens Atlas', text: 'Part of Atlas. Research from the same connected system: Volume 1 maps India\'s AIF universe: 2,036 registered funds, commitments 3.9 times their 2021 level, 82 percent of managers running a single fund. Volume 2 covers ecosystem builders, Volume 3 follows capital across the start-up chain, and entity reports go deeper on builders, capital managers and capital providers. Every figure traces to its source.', icp: 'Investors, policy teams, ecosystem builders and analysts who read research' },
       { name: 'NestLens Exchange', href: '/nestlens/exchange', status: 'Live', text: 'The original idea: a Datarade-style marketplace where anyone can buy or sell data, from private market intelligence to AI training data. Live today. We were early and met the buyer-and-seller chicken-and-egg problem; our effort on it has reduced.', icp: 'Data buyers and sellers: companies, AI teams and data owners' },
@@ -326,10 +331,55 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { name: 'Samaroh', href: 'https://samaroh.labelnest.in', status: 'Experimental', text: 'Born from Orbit and Command events. Incubation centres needed more than a column in a sheet to run theirs, so we built registration, organisation and management in one place. Two event organisers already run on it.', icp: 'Event organisers, starting with incubation centres' },
       { name: 'AnnoNest', status: 'Paused', text: 'Annotation infrastructure. Explored and developed, then paused. Kept in the record on purpose.' },
     ],
+    engines: [
+      {
+        name: 'NestIntel',
+        line: 'The engine that reads the world, so nobody has to type it in.',
+        intro: 'NestIntel is our AI engine for finding, reading and understanding the information private markets run on. It discovers the right websites and pages, pulls out what matters, and turns messy text into clean records ready for DataNest, using as little agent time and cost as it can.',
+        goals: [
+          { title: 'Extraction that finds its own way', text: 'It discovers relevant websites and URLs by itself, extracts the useful parts and turns unstructured pages into structured records.' },
+          { title: 'Mapping that gets the entity right', text: 'Each fact is matched to the right company, fund, manager, investor, service provider or person, without creating duplicates or wrong links.' },
+          { title: 'Agents used wisely', text: 'Tasks go to the right agent, unnecessary model and API calls are cut, and the cost of every run keeps falling.' },
+          { title: 'Quality before it lands', text: 'Values are checked for accuracy, consistency and format before they are allowed into DataNest.' },
+          { title: 'One connected pipeline', text: 'Discovery, URL classification, extraction, mapping, validation and enrichment run as a single automated flow rather than separate chores.' },
+          { title: 'Built to scale', text: 'An architecture meant to work through very large volumes of websites and entities without adding people.' },
+        ],
+        vision: 'The long-term goal is our own language model, a small one trained on business intelligence and the shape of our own data: our entities, relationships and workflows. It would cut dependence on outside models and APIs, sharpen extraction, classification and mapping, and run faster and cheaper. In one line: a self-sufficient engine that carries the whole data lifecycle from discovery to enrichment.',
+        href: undefined,
+      },
+      {
+        name: 'DataNest',
+        line: 'The system of record, where every fact keeps its receipt.',
+        intro: 'DataNest is where everything lands and is kept honest. Every company, fund, manager, capital provider and person lives here once, and every value carries where it came from, when it was last changed, when it was last reviewed, and who or what did each.',
+        goals: [
+          { title: 'One record per entity', text: 'Duplicates are merged, never deleted, and everything a duplicate knew is carried over before it is retired.' },
+          { title: 'Provenance on every field', text: 'Source, updated date, reviewed date and the name behind them are stored for each value, so a number can always be traced and an edit reverted.' },
+          { title: 'The writer never marks its own work reviewed', text: 'A separate review step, by a person or by NestAgent, decides whether a value is checked. Until then it is plainly unreviewed.' },
+          { title: 'A task inbox for the human parts', text: 'Anything a person must decide becomes one clear task that says what, why, and what each action will do.' },
+          { title: 'Feeds everything we sell', text: 'NestLens, Atlas, the reports and the scoring behind Sentinel all read from this single source.' },
+        ],
+        vision: 'To be the one place where private market truth is stored, reviewed and explained, so that every product on top can say not just what is known but how we know it.',
+      },
+      {
+        name: 'GrowthOS',
+        line: 'The engine that carries our voice out, and brings the answers back.',
+        intro: 'GrowthOS is our internal growth system. It runs outbound outreach to the people in our data, tracks replies, bounces and suppressions so nobody is contacted twice or against their wishes, and keeps the internal numbers on how large and how complete our data has become.',
+        goals: [
+          { title: 'Outreach with manners', text: 'Campaigns, bounces and opt-outs live in one place, so the list stays clean and respectful.' },
+          { title: 'Grounded in the data', text: 'Contacts come from DataNest records that already carry a source, instead of lists pasted from elsewhere.' },
+          { title: 'A mirror for the company', text: 'Entity counts and a registry of every table across our products give the team one honest view of what we hold.' },
+        ],
+        vision: 'To let a small team reach the right people at the right time, and let what we learn from every reply make the data better.',
+      },
+    ],
     data: [
       { title: 'Sourced, not just collected', figure: '7.4M+', figureLabel: 'sourced facts', text: 'More than 7.4 million facts carry their source, drawn from over 650,000 distinct pages. The largest share comes from regulator filings (SEC IAPD and EDGAR, SEBI), then news and company websites.' },
       { title: 'Relationships, not lists', figure: '1.1M+', figureLabel: 'relationships mapped', text: 'More than 1.1 million relationships connect funds, managers, capital providers, companies and people, so a question can follow the links instead of the tabs.' },
       { title: 'Grants and commitments', figure: '2.7M', figureLabel: 'grant lines', text: '2.7 million grant lines from US foundation filings, 33,927 capital-provider commitments to funds, and 55,016 portfolio investment-history rows.' },
+      { title: 'Agents that read, decide and write', text: 'Extraction now only reads. Every step after reading is agent work: decide who a fact is about, check that the record exists, name the field, and write the value with its source and the quote it came from. Each step is logged under one trace, and anything a person must decide becomes a task.' },
+      { title: 'News: live', text: 'Articles from news sources are read once, matched to the right entities and written through one gateway. Several articles about the same event are grouped so one event is not recorded four times.' },
+      { title: 'Web URLs, filings and associations: the same flow', text: 'Company websites, regulator filings and association member lists follow the same four steps as news, one source at a time, so each reader is built once instead of copied.' },
+      { title: 'Extraction, simplified', text: 'One reader per source, one entry check and one write gateway, with the older paths replaced first and then removed, each removal on its own.' },
       { title: 'An audit trail', figure: '7.4M', figureLabel: 'recorded field changes', text: '7.4 million recorded field changes, each keeping the old value, so any edit can be traced and reverted.' },
     ],
     people: [
@@ -338,7 +388,13 @@ export const ANNUAL_REVIEWS: AnnualReview[] = [
       { title: 'Quality checks as a habit', text: 'Workflows for collection, standardisation, verification and review were written down and repeated until they stopped depending on one person.' },
       { title: 'A rule for the whole company', text: 'Every researched fact is stored with its source, and the person or process that wrote it is never the one that reviews it.' },
     ],
-    team: [], // To be added: each teammate's own thoughts on the year.
+    team: [
+      { name: 'Suhas Bhat', role: 'AI/ML Engineer-I', text: 'This year gave me real-world AI and data engineering problems, complex systems to understand and meaningful projects to contribute to. It sharpened my technical skills, taught me to think more critically and made me more confident in owning my work. I am proudest of the automated workflows I helped build and improve for website URL discovery, data extraction, classification and mapping, because they showed me how AI can raise data quality and cut manual effort. The lesson: writing code is only one part of solving a problem. Understanding the architecture, finding the root cause and testing assumptions matter just as much, and a reliable solution beats a quick fix. Next year I would love to see LabelNest become a more intelligent, dependable and highly automated platform, with AI agents handling complex workflows with minimal manual intervention.' },
+      { name: 'Srishti', role: 'Analyst, People and Culture', text: 'This has been a year of new beginnings. Joining LabelNest opened a new opportunity for me, and I have learned, explored and grown along the way, through challenges and some memorable moments. One of the things I am proudest of is working with and onboarding the students from TAPMI: it let me build relationships with a college, represent LabelNest and grow more confident in taking on responsibility. I have learned that I still have a lot to learn and that not everything goes right the first time. It is fine not to know everything, as long as I keep learning. Next year I hope we grow with more clients, investors and partnerships, and reach new milestones together as a team.' },
+      { name: 'Shubham', role: 'Analyst', text: 'This year was a roller coaster of challenges, learning and new experiences. I worked across project management, marketing, content creation and go-to-market strategy, areas I had never touched before, and it pushed me well out of my comfort zone. I tried different approaches, often took the harder route and picked up tips and tricks to keep pace. I want LabelNest to become a stronger, more scalable brand with smarter solutions and a bigger presence in the market.' },
+      { name: 'Sumedha', role: 'Analyst, Startup Ops', text: 'This year was full of new experiences. I never imagined stepping out of my domain into something completely different, but with the support and guidance at LabelNest the move felt natural, as if I was always meant to be part of this journey. I am proud of taking on responsibilities beyond my expertise, from HR processes to understanding products to contributing content and visuals, and of being able to handle today what once felt new. I learned that I do not need to be perfect or know everything from the start, and that learning from where you fall short helps more than trying to be flawless. I hope every LabelNest product creates real impact and recognition in its own area, and that we keep growing together as a team.' },
+      { name: 'Suganya Gautam', role: 'Analyst, Ecosystem Relations', text: 'This year I took on new challenges and greater responsibility, built meaningful relationships and contributed to new initiatives. I am proudest of how far I have stepped out of my comfort zone: with Ankit's guidance I have grown more confident starting conversations, building relationships, exploring partnerships and owning my work at NestLens. I am genuinely happy helping build the ecosystem and connecting with investors, mentors and partners. I learned that I sometimes held myself back by overthinking and doubting myself, and that not everything has to be perfect before taking the first step. Next year I would love to see LabelNest become a more connected ecosystem, where all its products and business units work together for startups, investors, mentors and partners, and turn more of today's opportunities into real outcomes.' },
+    ],
     lessons: [
       { title: 'The product you imagine first is not always the one to build', text: 'We started with assumptions, spoke to customers, built something, took it back to the same people, and sometimes they showed us a different problem. We changed direction, built new things, paused others and kept refining.' },
       { title: 'One solution uncovered the next problem', text: 'Command organised fund operations, but the information still arrived from outside, separately and in different formats. The same problem existed on both sides of the table: funds struggled to collect structured information and founders struggled to maintain it. That is how Ascent began.' },
