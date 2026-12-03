@@ -441,10 +441,25 @@ function Products({ r }: { r: AnnualReview }) {
 
 // ---------- cards for the other sections ----------
 
-type Variant = 'figure' | 'numbered' | 'highlight' | 'path' | 'plain'
+type Variant = 'figure' | 'numbered' | 'highlight' | 'path' | 'plain' | 'row'
 
 function Items({ items, emptyText, variant = 'plain' }: { items: Item[]; emptyText: string; variant?: Variant }) {
   if (items.length === 0) return empty(emptyText)
+  if (variant === 'row') {
+    return (
+      <div style={{ display: 'grid', gap: 12 }}>
+        {items.map((c, i) => (
+          <section key={c.title} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '8px 28px', background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: `4px solid ${BRASS}`, borderRadius: 14, padding: '18px 24px' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, flex: '1 1 240px', maxWidth: 320 }}>
+              <span style={{ ...mono, fontSize: 12, letterSpacing: '.12em', color: BRASS }}>{String(i + 1).padStart(2, '0')}</span>
+              <h3 style={{ ...head, fontWeight: 800, fontSize: 17.5, lineHeight: 1.3, color: 'var(--text)', margin: 0 }}>{c.title}</h3>
+            </div>
+            <p style={{ flex: '3 1 340px', fontSize: 14.5, lineHeight: 1.65, color: 'var(--text2)', margin: 0 }}>{c.text}</p>
+          </section>
+        ))}
+      </div>
+    )
+  }
   const cols = variant === 'figure' ? 'repeat(auto-fit,minmax(190px,1fr))' : variant === 'path' ? 'repeat(auto-fit,minmax(220px,1fr))' : variant === 'numbered' ? 'repeat(auto-fit,minmax(300px,1fr))' : 'repeat(auto-fit,minmax(260px,1fr))'
   return (
     <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 14 }}>
@@ -504,15 +519,17 @@ export function SectionBody({ r, id }: { r: AnnualReview; id: SectionId }) {
             <p style={{ ...head, margin: 0, fontSize: 'clamp(18px,2.4vw,23px)', fontWeight: 800, letterSpacing: '-.01em', color: 'var(--text)', lineHeight: 1.3 }}>People we hired for potential, not pedigree.</p>
             <Link href="/team" style={{ fontSize: 14, fontWeight: 600, color: BRASS, textDecoration: 'none', whiteSpace: 'nowrap' }}>Meet the team →</Link>
           </div>
-          <Items items={r.people} emptyText={inProgress ? 'Who joined, teams formed and processes introduced.' : 'Not recorded this year.'} />
+          <Items items={r.people} variant="row" emptyText={inProgress ? 'Who joined, teams formed and processes introduced.' : 'Not recorded this year.'} />
           <h3 style={{ ...head, fontWeight: 800, fontSize: 21, color: 'var(--text)', margin: '34px 0 14px' }}>What the team says</h3>
           {r.team.length === 0 ? empty(inProgress ? 'In their own words: what the team thinks of the year.' : "The team's own words will be added before publication.") : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gap: 14 }}>
               {r.team.map((t) => (
-                <figure key={t.name} style={{ margin: 0, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: '22px 24px' }}>
-                  <span aria-hidden style={{ ...head, fontSize: 40, lineHeight: 0.6, color: BRASS, display: 'block', marginBottom: 6 }}>“</span>
-                  <blockquote style={{ margin: 0, fontSize: 15.5, lineHeight: 1.7, color: 'var(--text)' }}>{t.text}</blockquote>
-                  <figcaption style={{ marginTop: 12, fontSize: 13.5, color: 'var(--text3)' }}><strong style={{ color: 'var(--text)' }}>{t.name}</strong> · {t.role}</figcaption>
+                <figure key={t.name} style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: '10px 28px', alignItems: 'flex-start', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, padding: '20px 24px' }}>
+                  <figcaption style={{ flex: '1 1 200px', maxWidth: 260, fontSize: 13.5, color: 'var(--text3)' }}>
+                    <span aria-hidden style={{ ...head, fontSize: 40, lineHeight: 0.6, color: BRASS, display: 'block', marginBottom: 6 }}>“</span>
+                    <strong style={{ color: 'var(--text)', display: 'block', fontSize: 15 }}>{t.name}</strong>{t.role}
+                  </figcaption>
+                  <blockquote style={{ flex: '3 1 340px', margin: 0, fontSize: 15.5, lineHeight: 1.7, color: 'var(--text)' }}>{t.text}</blockquote>
                 </figure>
               ))}
             </div>
