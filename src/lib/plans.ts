@@ -45,7 +45,7 @@ const FALLBACK: PlanCatalog = {
   },
   cr: {
     founder_paid_solo: { name: 'Founder Data Room', billing: 'year', priceINR: 24999, priceUSD: '299', dataRoomsIncluded: 1, popular: true },
-    fund_bundle: { name: 'Command: India-domiciled fund', billing: 'month', priceINR: 500000, dataRoomsIncluded: 10 },
+    fund_bundle: { name: 'Command: India-domiciled fund', billing: 'year', priceINR: 500000, dataRoomsIncluded: 10 },
     fund_bundle_global: { name: 'Command: non-India fund', billing: 'month', priceUSD: '799', dataRoomsIncluded: 10 },
     orbit_launch: { name: 'Orbit Launch', billing: 'year', priceINR: 75000, dataRoomsIncluded: 2 },
     orbit_starter: { name: 'Orbit Starter', billing: 'year', priceINR: 99000, dataRoomsIncluded: 5 },
@@ -136,7 +136,7 @@ export function describePricing(plans: PlanCatalog): string {
     `   - Exchange: free to browse and post requirements; Seller ${inr(e.priority?.priceINR ?? 0)} a year (${usd(e.priority?.priceUSD ?? 0)}) for an active listing.`,
     `   - Orbit, billed yearly: ${orbit}. Every tier has every feature.`,
     `   - Ascent: every new account gets 30 days of full access, free. Founder Data Room ${inr(c.founder_paid_solo?.priceINR ?? 0)} a year (${usd(c.founder_paid_solo?.priceUSD ?? 0)}). A cohort or group of startups is quoted as one price.`,
-    `   - Command: one package per fund per month, ${inr(c.fund_bundle?.priceINR ?? 0)} for India-domiciled funds and ${usd(c.fund_bundle_global?.priceUSD ?? 0)} for funds outside India; every feature included, with ${c.fund_bundle?.dataRoomsIncluded ?? 10} Ascent data rooms for portfolio companies.`,
+    `   - Command: one package per fund, ${inr(c.fund_bundle?.priceINR ?? 0)} a ${c.fund_bundle?.billing === 'month' ? 'month' : 'year'} for India-domiciled funds and ${usd(c.fund_bundle_global?.priceUSD ?? 0)} a ${c.fund_bundle_global?.billing === 'year' ? 'year' : 'month'} for funds outside India; every feature included, with ${c.fund_bundle?.dataRoomsIncluded ?? 10} Ascent data rooms for portfolio companies.`,
     `   - Connect: included free with an active Ascent or Command plan; mentors and partners apply free.`,
   ].join('\n')
 }

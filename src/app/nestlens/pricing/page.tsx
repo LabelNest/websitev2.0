@@ -55,7 +55,7 @@ export default async function PricingPage() {
     ...intel.map(([, p]) => ({ '@type': 'Offer', name: `Atlas ${p.name}`, price: String(p.priceINR ?? 0), priceCurrency: 'INR', url: 'https://labelnest.in/nestlens/pricing', category: 'Atlas' })),
     seller ? { '@type': 'Offer', name: 'Exchange Seller', price: String(seller.priceINR ?? 0), priceCurrency: 'INR', url: 'https://labelnest.in/nestlens/pricing', category: 'Exchange' } : null,
     founder ? { '@type': 'Offer', name: 'Ascent Founder Data Room', price: String(founder.priceINR ?? 0), priceCurrency: 'INR', url: 'https://labelnest.in/nestlens/pricing', category: 'Ascent' } : null,
-    cmdIn ? { '@type': 'Offer', name: 'Command, India-domiciled fund, per month', price: String(cmdIn.priceINR ?? 0), priceCurrency: 'INR', url: 'https://labelnest.in/nestlens/pricing', category: 'Command' } : null,
+    cmdIn ? { '@type': 'Offer', name: `Command, India-domiciled fund, per ${cmdIn.billing === 'month' ? 'month' : 'year'}`, price: String(cmdIn.priceINR ?? 0), priceCurrency: 'INR', url: 'https://labelnest.in/nestlens/pricing', category: 'Command' } : null,
     ...orbit.map(([, p]) => ({ '@type': 'Offer', name: p.name, price: String(p.priceINR ?? 0), priceCurrency: 'INR', url: 'https://labelnest.in/nestlens/pricing', category: 'Orbit' })),
   ].filter(Boolean)
   const PRICING_SCHEMA = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', isPartOf: { '@id': 'https://labelnest.in/nestlens#software' }, name: 'NestLens', offers }
@@ -100,10 +100,10 @@ export default async function PricingPage() {
             </tbody></table>
           </Section>
 
-          <Section id="command" title="One package per fund." lead="Billed monthly. No per-LP fees and no multi-year contract.">
-            <table className="ln-tbl"><thead><tr><th>Fund domicile</th><th>Price per fund a month</th><th>Ascent data rooms</th></tr></thead><tbody>
-              {cmdIn && <tr><td className="nm">India</td><td className="p">{inr(cmdIn.priceINR ?? 0)}</td><td>{num(cmdIn.dataRoomsIncluded)}</td></tr>}
-              {cmdGl && <tr><td className="nm">Outside India</td><td className="p">{usd(cmdGl.priceUSD ?? 0)}</td><td>{num(cmdGl.dataRoomsIncluded)}</td></tr>}
+          <Section id="command" title="One package per fund." lead="Priced per fund: yearly for India-domiciled funds, monthly for funds outside India. No per-LP fees and no multi-year contract.">
+            <table className="ln-tbl"><thead><tr><th>Fund domicile</th><th>Price per fund</th><th>Ascent data rooms</th></tr></thead><tbody>
+              {cmdIn && <tr><td className="nm">India</td><td className="p">{inr(cmdIn.priceINR ?? 0)} {cmdIn.billing === 'month' ? 'a month' : 'a year'}</td><td>{num(cmdIn.dataRoomsIncluded)}</td></tr>}
+              {cmdGl && <tr><td className="nm">Outside India</td><td className="p">{usd(cmdGl.priceUSD ?? 0)} {cmdGl.billing === 'year' ? 'a year' : 'a month'}</td><td>{num(cmdGl.dataRoomsIncluded)}</td></tr>}
             </tbody></table>
             <p className="pp-note">{text(c, 'pricing.command.note')}</p>
           </Section>
