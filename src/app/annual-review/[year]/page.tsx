@@ -80,7 +80,7 @@ export default async function AnnualReviewPage({ params }: Props) {
             </nav>}
 
             {!inProgress && r.slug === 'year-1' && (
-              <video src="/videos/annual-review/year-1.webm" controls playsInline preload="metadata" aria-label="Year 1 in one minute"
+              <video src="/videos/annual-review/year-1.webm" autoPlay muted loop controls playsInline preload="auto" aria-label="Year 1 in one minute"
                 style={{ width: '100%', display: 'block', margin: '28px 0 8px', borderRadius: 16, border: '1px solid var(--border)', background: '#fff' }} />
             )}
 
