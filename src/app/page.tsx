@@ -5,6 +5,7 @@ import ProductShowcase from '@/components/ProductShowcase'
 import AudienceSwitcher, { type Audience } from '@/components/AudienceSwitcher'
 import Image from 'next/image'
 import Nav from '@/components/Nav'
+import AnnualReviewBanner from '@/components/AnnualReviewBanner'
 import Footer from '@/components/Footer'
 import VideoBlock from '@/components/VideoBlock'
 import { pageMetadata } from '@/lib/seo'
@@ -67,6 +68,7 @@ export default async function HomePage() {
     <>
       <Nav />
       <main className="ln-page">
+        <AnnualReviewBanner />
 
         {/* HERO */}
         <section style={{ position: 'relative', overflow: 'hidden' }}>
