@@ -91,6 +91,13 @@ export default async function ProductDetail({ id, name, path, schemaType, primar
           </div>
         </section>
 
+        {['command', 'ascent', 'atlas', 'orbit', 'connect'].includes(id) && <section style={{ paddingBottom: 72 }}>
+          <div className="ln-wrap">
+            <video src={`/videos/${id}/overview.webm`} autoPlay muted loop playsInline controls preload="metadata" aria-label={`${name} in 30 seconds`}
+              style={{ width: '100%', maxWidth: 1000, display: 'block', margin: '0 auto', borderRadius: 22, border: '1px solid var(--border)' }} />
+          </div>
+        </section>}
+
         {stats && stats.length > 0 && (
           <section style={{ borderTop: '1px solid var(--text)', borderBottom: '1px solid var(--border)' }}>
             <div className="ln-wrap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 24, padding: '36px 28px' }}>
