@@ -41,8 +41,8 @@ export default async function PlanSection({ module }: { module: Module }) {
   } else if (module === 'command') {
     title = 'One package per fund, billed monthly.'
     const i = plans.cr.fund_bundle, g = plans.cr.fund_bundle_global
-    if (i) cards.push(card('india', i, ['Every feature', `${num(i.dataRoomsIncluded)} Ascent data rooms for your portfolio`], { name: 'India-domiciled fund', unit: ' per fund a month' }))
-    if (g) cards.push(card('global', g, ['The same package, billed in USD', `${num(g.dataRoomsIncluded)} Ascent data rooms for your portfolio`], { name: 'Fund outside India', unit: ' per fund a month' }))
+    if (i) cards.push(card('india', i, ['Every feature', `${num(i.dataRoomsIncluded)} Ascent data rooms for your portfolio`], { name: 'India-domiciled fund', unit: i.billing === 'month' ? ' per fund a month' : ' per fund a year' }))
+    if (g) cards.push(card('global', g, ['The same package, billed in USD', `${num(g.dataRoomsIncluded)} Ascent data rooms for your portfolio`], { name: 'Fund outside India', unit: g.billing === 'year' ? ' per fund a year' : ' per fund a month' }))
     cards.push({ key: 'ent', name: 'Enterprise', main: 'Custom', lines: ['Several funds, custom room counts and an SLA'], custom: true })
   } else {
     title = 'Programmes, with data rooms included.'
