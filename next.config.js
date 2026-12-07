@@ -39,6 +39,16 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Links in NestLens emails sent before 2026-12-07 pointed at this site (a mail-sending service had no app address set, so it fell back to labelnest.in).
+      // None of these paths exist here; each is an app page, so people who click an old email land on the right place. Temporary, not permanent.
+      { source: '/subscription', destination: 'https://nestlens.labelnest.in/workspace/subscription', permanent: false },
+      { source: '/workspace/subscription', destination: 'https://nestlens.labelnest.in/workspace/subscription', permanent: false },
+      { source: '/cr', destination: 'https://ascent.labelnest.in/cr', permanent: false },
+      { source: '/cr/:path*', destination: 'https://ascent.labelnest.in/cr/:path*', permanent: false },
+      { source: '/intelligence', destination: 'https://nestlens.labelnest.in/intelligence', permanent: false },
+      { source: '/intelligence/:path*', destination: 'https://nestlens.labelnest.in/intelligence/:path*', permanent: false },
+      { source: '/dashboard', destination: 'https://nestlens.labelnest.in/dashboard', permanent: false },
+      { source: '/cohort', destination: 'https://ascent.labelnest.in/cohort', permanent: false },
       { source: '/annual-review/2025-26', destination: '/annual-review/year-1', permanent: true },
       { source: '/annual-review/2025-26/:section', destination: '/annual-review/year-1/:section', permanent: true },
       { source: '/annual-review/2026-27', destination: '/annual-review/year-2', permanent: true },
