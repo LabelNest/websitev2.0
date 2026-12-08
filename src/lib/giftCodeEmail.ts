@@ -22,12 +22,13 @@ export function giftCodeHtml(m: GiftCodeMail): string {
   <div style="font-size:14px;color:#a9b0e8;">Valid until ${esc(when(m.expiresAt))}. Works once.</div>
 </td></tr>
 <tr><td style="padding:14px 30px 8px;${F}color:#e6e9ff;font-size:15px;line-height:1.65;">
-  <b style="color:#ffd166;">How to use it</b><br>
-  <b>Ascent</b>: ${m.percent}% off your first year.${esc(bonus)}<br>Sign in to NestLens (or create your account), open <b>Plans &amp; Credits</b>, choose <b>Upgrade plan</b>, pick <b>Ascent</b>, and enter the code at checkout.<br>
-  NestHR, Orbit and Command: tell us the code when you book a call, and we will apply it.
+  <b style="color:#ffd166;">Two ways to use it, within 48 hours</b><br>
+  <b>1. In NestLens.</b> Sign in (or create your account), open <b>Plans &amp; Credits</b>, choose <b>Upgrade plan</b>, and enter the code at checkout. It gives you ${m.percent}% off your first year of <b>Ascent</b>.<br>
+  <b>2. Contact us right away.</b> For <b>NestHR</b>, <b>Orbit</b>, <b>Command</b> and your <b>Atlas</b> bonus${esc(m.atlasMonths > 0 ? ` (${m.atlasMonths} extra month${m.atlasMonths === 1 ? '' : 's'})` : '')}, send us a note on our contact form with your code, and we will apply it for you.
 </td></tr>
 <tr><td align="center" style="padding:18px 30px 30px;">
-  <a href="https://nestlens.labelnest.in/workspace/subscription" style="display:inline-block;background:#ffd166;color:#1a1340;${F}font-size:17px;font-weight:800;text-decoration:none;padding:14px 34px;border-radius:999px;">Open NestLens &rarr;</a>
+  <a href="https://nestlens.labelnest.in/workspace/subscription" style="display:inline-block;background:#ffd166;color:#1a1340;${F}font-size:17px;font-weight:800;text-decoration:none;padding:14px 30px;border-radius:999px;margin:4px 6px;">Open NestLens &rarr;</a>
+  <a href="https://labelnest.in/contact" style="display:inline-block;border:2px solid #ffd166;color:#ffd166;${F}font-size:17px;font-weight:800;text-decoration:none;padding:12px 30px;border-radius:999px;margin:4px 6px;">Contact us &rarr;</a>
 </td></tr>
 <tr><td align="center" style="background:#0f143c;padding:18px 24px;${F}font-size:12px;line-height:1.6;color:#8890d0;">
   You are getting this because this address was used to open a LabelNest gift. If that was not you, ignore this email.<br>This is an automated message from a no-reply address.
