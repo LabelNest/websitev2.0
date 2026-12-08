@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createHash, randomInt } from 'node:crypto'
 import { sql } from '@/lib/db'
+import { sendGiftCodeEmail } from '@/lib/giftCodeEmail'
 import { CAMPAIGN, cleanEmail, drawAtlasMonths, drawDiscount, expiryFrom, makeCode, offerState, orbitPercent } from '@/lib/gift'
 
 // Year-end gift. GET says whether the offer is open. POST takes an email, draws the discount ON THE SERVER, stores one claim per email
@@ -31,6 +32,20 @@ function shape(c: Claim) {
   }
 }
 
+// The code goes to the claimed address once (email_sent_at). A repeat claim shows the same code again and only re-sends if the first send failed,
+// so nobody can use this page to mail-bomb someone else's address. If the column is missing the send is skipped and the code stays on screen.
+async function emailCode(email: string, c: Claim): Promise<boolean> {
+  try {
+    const [row] = await sql`SELECT email_sent_at FROM website_gift_claims WHERE id = ${c.id}` as Array<{ email_sent_at: string | null }>
+    if (row?.email_sent_at) return true
+    const ok = await sendGiftCodeEmail(email, { code: c.coupon_code, percent: Number(c.discount_percent), atlasMonths: Number(c.atlas_months), expiresAt: new Date(c.expires_at) })
+    if (ok) await sql`UPDATE website_gift_claims SET email_sent_at = NOW() WHERE id = ${c.id}`
+    return ok
+  } catch {
+    return false
+  }
+}
+
 async function claimedCount(): Promise<number> {
   const [r] = await sql`SELECT count(*)::int AS n FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key}`
   return Number(r.n)
@@ -55,7 +70,7 @@ export async function POST(req: NextRequest) {
     const [existing] = await sql`
       SELECT id, discount_percent, atlas_months, coupon_code, expires_at FROM website_gift_claims
       WHERE campaign = ${CAMPAIGN.key} AND email = ${email} LIMIT 1` as Claim[]
-    if (existing) return NextResponse.json(shape(existing))
+    if (existing) return NextResponse.json({ ...shape(existing), emailed: await emailCode(email, existing) })
 
     const now = new Date()
     const count = await claimedCount()
@@ -90,7 +105,7 @@ export async function POST(req: NextRequest) {
       const [again] = await sql`
         SELECT id, discount_percent, atlas_months, coupon_code, expires_at FROM website_gift_claims
         WHERE campaign = ${CAMPAIGN.key} AND email = ${email} LIMIT 1` as Claim[]
-      return NextResponse.json(again ? shape(again) : { state: 'full' })
+      return NextResponse.json(again ? { ...shape(again), emailed: await emailCode(email, again) } : { state: 'full' })
     }
 
     try {
@@ -104,7 +119,7 @@ export async function POST(req: NextRequest) {
       console.error('[gift/claim] coupon insert failed', err instanceof Error ? err.message : err)
       return NextResponse.json({ state: 'error', error: 'Something went wrong. Please try again in a minute.' }, { status: 500 })
     }
-    return NextResponse.json(shape(claim))
+    return NextResponse.json({ ...shape(claim), emailed: await emailCode(email, claim) })
   } catch (e) {
     console.error('[gift/claim]', e instanceof Error ? e.message : e)
     return NextResponse.json({ state: 'error', error: 'Something went wrong. Please try again in a minute.' }, { status: 500 })
