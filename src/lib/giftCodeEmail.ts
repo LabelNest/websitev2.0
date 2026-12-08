@@ -36,7 +36,7 @@ export function giftCodeHtml(m: GiftCodeMail): string {
 </table></td></tr></table></body></html>`
 }
 
-  const bonus = m.atlasMonths > 0 ? ` Plus ${m.atlasMonths} extra month${m.atlasMonths === 1 ? '' : 's'} on Atlas.` : ''
+export function giftCodeText(m: GiftCodeMail): string {
   return `You got ${m.percent}% off.\n\nYour code: ${m.code}\nValid until ${when(m.expiresAt)}. Works once.\n\nTwo ways to use it:
 1. In NestLens: sign in (or create your account), open Plans & Credits, choose Upgrade plan and enter the code at checkout. ${m.percent}% off your first year of Ascent. https://nestlens.labelnest.in/workspace/subscription
 2. Contact us right away: for NestHR, Orbit, Command and your Atlas bonus, send us a note with your code and we will apply it. https://labelnest.in/contact
