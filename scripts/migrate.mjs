@@ -379,6 +379,22 @@ async function migrate() {
   await sql`CREATE INDEX IF NOT EXISTS idx_website_content_history_key ON website_content_history (key, changed_at DESC)`
   console.log('✓ editable site content')
 
+  await sql`
+    CREATE TABLE IF NOT EXISTS website_gift_claims (
+      id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      campaign         TEXT NOT NULL,
+      email            TEXT NOT NULL,
+      discount_percent INT  NOT NULL,
+      atlas_months     INT  NOT NULL,
+      coupon_code      TEXT NOT NULL UNIQUE,
+      expires_at       TIMESTAMPTZ NOT NULL,
+      ip_hash          TEXT,
+      created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (campaign, email)
+    )`
+  await sql`CREATE INDEX IF NOT EXISTS idx_website_gift_claims_ip ON website_gift_claims (campaign, ip_hash)`
+  console.log('✓ year-end gift claims')
+
   console.log('✓ All website_* tables created (or already existed)')
   console.log('')
   console.log('Next: seed an admin user by running:')
