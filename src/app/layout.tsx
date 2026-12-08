@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Newsreader, Hanken_Grotesk } from 'next/font/google'
 import ScrollToTop from '@/components/ScrollToTop'
 import KaiWidget from '@/components/KaiWidget'
+import Festive from '@/components/Festive'
 import './globals.css'
 import './ln.css'
 
@@ -127,7 +128,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
         />
       </head>
-      <body><ScrollToTop />{children}<KaiWidget /></body>
+      <body><ScrollToTop /><Festive />{children}<KaiWidget /></body>
     </html>
   )
 }
