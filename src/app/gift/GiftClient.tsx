@@ -201,7 +201,7 @@ export default function GiftClient() {
 }
 
 const CSS = `
-.g-root{position:relative;min-height:100vh;overflow:hidden;color:#f5f7ff;font-family:'Inter',system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#241a63 0%,#101440 45%,#070a22 100%)}
+.g-root{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f5f7ff;font-family:'Inter',system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#241a63 0%,#101440 45%,#070a22 100%)}
 .g-sky{position:absolute;inset:0;overflow:hidden}
 .g-aurora{position:absolute;width:70vw;height:46vh;border-radius:50%;filter:blur(70px);opacity:.38;mix-blend-mode:screen;animation:drift 16s ease-in-out infinite alternate}
 .a1{left:-10vw;top:-8vh;background:#3be8b0}.a2{right:-14vw;top:4vh;background:#8f5bff;animation-duration:21s}.a3{left:18vw;top:18vh;background:#ff6fb1;opacity:.22;animation-duration:26s}
@@ -213,15 +213,15 @@ const CSS = `
 .g-bulbs{position:absolute;left:0;top:0;width:100%;height:60px;z-index:3}
 .g-bulbs i{position:absolute;width:11px;height:15px;border-radius:50% 50% 55% 55%;transform:translateX(-50%);box-shadow:0 0 14px 4px currentColor;animation:bulb 1.8s ease-in-out infinite}
 @keyframes bulb{0%,100%{opacity:.35;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
-.g-nav{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:34px clamp(16px,4vw,48px) 0}
+.g-nav{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:clamp(12px,3vh,34px) clamp(16px,4vw,48px) 0;flex:none}
 .g-brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.03em;font-size:20px;color:#fff}
 .g-chip{font-size:12.5px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);animation:fadeUp .8s 2.4s both}
-.g-main{position:relative;z-index:6;max-width:600px;margin:0 auto;padding:6px 20px 230px;text-align:center}
+.g-main{position:relative;z-index:6;max-width:600px;width:100%;margin:0 auto;padding:6px 20px clamp(80px,13vh,150px);text-align:center;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}.g-main::-webkit-scrollbar{display:none}
 .g-line{margin:0;font-size:clamp(15px,2.2vw,19px);letter-spacing:.14em;text-transform:uppercase;color:#cbd2ff;opacity:0;animation:cine 1.6s ease both}
 .l1{animation-delay:.2s;margin-top:clamp(10px,3vh,34px)}.l2{animation-delay:1.3s;color:#ffd166;margin-bottom:6px}
 @keyframes cine{0%{opacity:0;filter:blur(12px);transform:translateY(14px) scale(1.06)}100%{opacity:1;filter:blur(0);transform:none}}
 @keyframes fadeUp{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
-.g-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,6.4vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1.06;margin:18px 0 14px;animation:fadeUp 1s 2.1s both}
+.g-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,min(6.4vw,7.2vh),58px);font-weight:800;letter-spacing:-.04em;line-height:1.06;margin:18px 0 14px;animation:fadeUp 1s 2.1s both}
 .g-title.big{animation:pop .8s cubic-bezier(.2,1.4,.4,1) both;margin-top:6px}
 .g-hot{background:linear-gradient(90deg,#ffd166,#ff6fb1,#8f5bff,#ffd166);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
@@ -269,6 +269,8 @@ const CSS = `
 .g-end{margin-top:12vh}
 .g-ground{position:absolute;left:0;bottom:0;width:100%;height:clamp(150px,22vw,230px);z-index:4;pointer-events:none}
 .tl{animation:bulb 1.6s ease-in-out infinite}
-@media(max-width:520px){.g-row{flex-direction:column}.g-main{padding-bottom:200px}}
+@media(max-width:520px){.g-row{flex-direction:column}}
+@media(max-height:780px){.g-gift{transform-origin:50% 0;margin:10px auto -30px;scale:.78}.g-title{margin:10px 0 8px}.g-sub{margin-bottom:14px;line-height:1.55}.g-fine{margin-top:12px}}
+@media(max-height:640px){.g-gift{scale:.6;margin:6px auto -52px}.g-sub{font-size:14px}.g-line{font-size:14px}.g-fine{display:none}}
 @media(prefers-reduced-motion:reduce){.g-root *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 `
