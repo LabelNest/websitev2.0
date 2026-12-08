@@ -22,7 +22,7 @@ export function giftCodeHtml(m: GiftCodeMail): string {
   <div style="font-size:14px;color:#a9b0e8;">Valid until ${esc(when(m.expiresAt))}. Works once.</div>
 </td></tr>
 <tr><td style="padding:14px 30px 8px;${F}color:#e6e9ff;font-size:15px;line-height:1.65;">
-  <b style="color:#ffd166;">Two ways to use it, within 48 hours</b><br>
+  <b style="color:#ffd166;">Two ways to use it</b><br>
   <b>1. In NestLens.</b> Sign in (or create your account), open <b>Plans &amp; Credits</b>, choose <b>Upgrade plan</b>, and enter the code at checkout. It gives you ${m.percent}% off your first year of <b>Ascent</b>.<br>
   <b>2. Contact us right away.</b> For <b>NestHR</b>, <b>Orbit</b>, <b>Command</b> and your <b>Atlas</b> bonus${esc(m.atlasMonths > 0 ? ` (${m.atlasMonths} extra month${m.atlasMonths === 1 ? '' : 's'})` : '')}, send us a note on our contact form with your code, and we will apply it for you.
 </td></tr>
@@ -36,9 +36,12 @@ export function giftCodeHtml(m: GiftCodeMail): string {
 </table></td></tr></table></body></html>`
 }
 
-export function giftCodeText(m: GiftCodeMail): string {
   const bonus = m.atlasMonths > 0 ? ` Plus ${m.atlasMonths} extra month${m.atlasMonths === 1 ? '' : 's'} on Atlas.` : ''
-  return `You got ${m.percent}% off.\n\nYour code: ${m.code}\nValid until ${when(m.expiresAt)}. Works once.\n\nAscent: ${m.percent}% off your first year.${bonus} Sign in to NestLens (or create your account), open Plans & Credits, choose Upgrade plan, pick Ascent, and enter the code at checkout: https://nestlens.labelnest.in/workspace/subscription\nNestHR, Orbit and Command: tell us the code when you book a call.\n\nIf this was not you, ignore this email. This is a no-reply address.`
+  return `You got ${m.percent}% off.\n\nYour code: ${m.code}\nValid until ${when(m.expiresAt)}. Works once.\n\nTwo ways to use it:
+1. In NestLens: sign in (or create your account), open Plans & Credits, choose Upgrade plan and enter the code at checkout. ${m.percent}% off your first year of Ascent. https://nestlens.labelnest.in/workspace/subscription
+2. Contact us right away: for NestHR, Orbit, Command and your Atlas bonus, send us a note with your code and we will apply it. https://labelnest.in/contact
+
+If this was not you, ignore this email. This is a no-reply address.`
 }
 
 /** Sends the code to the address that claimed it. Returns true only when the mail gateway accepted it. */

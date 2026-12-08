@@ -169,8 +169,8 @@ export default function GiftClient() {
                       </ul>
                     </div>
                     <div className="g-actions">
-                      <a className="g-btn" href="https://nestlens.labelnest.in/workspace/subscription">Use it on Ascent</a>
-                      <Link className="g-link" href="/contact">Book a call</Link>
+                      <a className="g-btn" href="https://nestlens.labelnest.in/workspace/subscription">Use it in NestLens</a>
+                      <Link className="g-link" href="/contact">Contact us with your code</Link>
                     </div>
                   </>
                 )}
