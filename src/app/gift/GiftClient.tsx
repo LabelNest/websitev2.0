@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import GiftScene, { type SceneHandle } from './GiftScene'
 
-interface Result { percent: number; orbitPercent: number; atlasMonths: number; code: string; expiresAt: string; expired: boolean }
+interface Result { emailed?: boolean; percent: number; orbitPercent: number; atlasMonths: number; code: string; expiresAt: string; expired: boolean }
 type View = 'checking' | 'ready' | 'working' | 'result' | 'ended' | 'full' | 'error'
 
 const IST: Intl.DateTimeFormatOptions = { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }
@@ -23,6 +23,7 @@ export default function GiftClient() {
   const [msg, setMsg] = useState<string | null>(null)
   const [shown, setShown] = useState<number | null>(null)
   const [res, setRes] = useState<Result | null>(null)
+  const [secs, setSecs] = useState(5)
   const [copied, setCopied] = useState(false)
   const [days, setDays] = useState<number | null>(null)
   const scene = useRef<SceneHandle>(null)
@@ -47,7 +48,7 @@ export default function GiftClient() {
       const d = await r.json()
       await new Promise(ok => setTimeout(ok, 1600))
       clearInterval(t)
-      if (d.state === 'ok') { setRes(d as Result); setShown(d.percent); setView('result'); scene.current?.celebrate() }
+      if (d.state === 'ok') { setSecs(5); setRes(d as Result); setShown(d.percent); setView('result'); scene.current?.celebrate() }
       else if (d.state === 'ended' || d.state === 'full') setView(d.state)
       else { setMsg(d.error ?? 'Something went wrong. Please try again.'); setView('ready') }
     } catch {
@@ -56,6 +57,13 @@ export default function GiftClient() {
       setView('ready')
     }
   }
+
+  // The code is shown for 5 seconds, then hidden: it is in the person's inbox (and a repeat claim shows it again the same way).
+  useEffect(() => {
+    if (view !== 'result' || !res?.emailed || res.expired) return
+    const t = setInterval(() => setSecs(s => (s > 0 ? s - 1 : 0)), 1000)
+    return () => clearInterval(t)
+  }, [view, res])
 
   async function copy() {
     if (!res) return
@@ -124,7 +132,7 @@ export default function GiftClient() {
                     {view === 'error' && <p className="g-err">We could not load the offer. Please try again in a minute.</p>}
                   </>
                 )}
-                <p className="g-fine">Your discount is random. One claim per email. Your code is valid for 48 hours from the moment you reveal it.</p>
+                <p className="g-fine">Your discount is random. One claim per email. We email your code to you. It is valid for 48 hours from the moment you reveal it.</p>
               </>
             )}
 
@@ -136,10 +144,20 @@ export default function GiftClient() {
                 ) : (
                   <>
                     <div className="g-card">
-                      <div className="g-label">Your code</div>
-                      <div className="g-code">{res.code}</div>
-                      <button className="g-btn small" onClick={copy}>{copied ? 'Copied' : 'Copy code'}</button>
-                      <div className="g-note">Valid for 48 hours, until {new Date(res.expiresAt).toLocaleString('en-IN', IST)} IST. Single use. Keep this page, we do not email it.</div>
+                      {res.emailed && secs === 0 ? (
+                        <>
+                          <div className="g-label">Check your email</div>
+                          <div className="g-code" style={{ fontSize: 22, letterSpacing: 0 }}>Your code is in your inbox</div>
+                          <div className="g-note">We sent it to {email.trim().toLowerCase()}. If you do not see it, look in spam. Lost it? Come back here with the same email to see the same code again.</div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="g-label">Your code{res.emailed ? ` · hides in ${secs}s` : ''}</div>
+                          <div className="g-code">{res.code}</div>
+                          <button className="g-btn small" onClick={copy}>{copied ? 'Copied' : 'Copy code'}</button>
+                          <div className="g-note">Valid for 48 hours, until {new Date(res.expiresAt).toLocaleString('en-IN', IST)} IST. Single use. {res.emailed ? 'We have also emailed it to you.' : 'We could not email it, so keep this page or copy it now.'}</div>
+                        </>
+                      )}
                     </div>
                     <div className="g-card plain">
                       <div className="g-label">What your gift covers</div>

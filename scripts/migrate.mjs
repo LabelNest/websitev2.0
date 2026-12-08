@@ -393,6 +393,7 @@ async function migrate() {
       UNIQUE (campaign, email)
     )`
   await sql`CREATE INDEX IF NOT EXISTS idx_website_gift_claims_ip ON website_gift_claims (campaign, ip_hash)`
+  await sql`ALTER TABLE website_gift_claims ADD COLUMN IF NOT EXISTS email_sent_at TIMESTAMPTZ`
   console.log('✓ year-end gift claims')
 
   console.log('✓ All website_* tables created (or already existed)')
