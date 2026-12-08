@@ -1,0 +1,22 @@
+name: Year-end gift email (daily batch)
+# Sends up to 200 emails a day through Access Admin (Microsoft 365 no-reply mailbox) from 10 Dec 2026, 2:00 pm IST, until everyone has had it.
+# Needs repository secrets: NEON_DATABASE_URL, JWT_SECRET, MAIL_GATEWAY_URL, MAIL_GATEWAY_KEY (same values as the website on Vercel).
+on:
+  schedule:
+    - cron: '30 8 10-31 12 *'   # 08:30 UTC = 14:00 IST, 10-31 December
+  workflow_dispatch: {}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: node scripts/send-gift-email-batch.mjs --apply
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          MAIL_GATEWAY_URL: ${{ secrets.MAIL_GATEWAY_URL }}
+          MAIL_GATEWAY_KEY: ${{ secrets.MAIL_GATEWAY_KEY }}

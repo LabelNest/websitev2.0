@@ -393,16 +393,14 @@ async function migrate() {
       UNIQUE (campaign, email)
     )`
   await sql`CREATE INDEX IF NOT EXISTS idx_website_gift_claims_ip ON website_gift_claims (campaign, ip_hash)`
-  // One row per (campaign, address) the year-end gift email was scheduled to: keeps the scheduling idempotent
-  // and records the Brevo ids so a scheduled message can be cancelled.
+  // One row per (campaign, address) the year-end gift email was sent to: stops anyone getting it twice and
+  // lets the daily sender count how many went out today.
   await sql`
     CREATE TABLE IF NOT EXISTS website_gift_mail_sends (
       id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       campaign      TEXT NOT NULL,
       email         TEXT NOT NULL,
-      scheduled_for TIMESTAMPTZ NOT NULL,
-      message_id    TEXT,
-      created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      sent_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE (campaign, email)
     )`
   console.log('✓ year-end gift claims')
