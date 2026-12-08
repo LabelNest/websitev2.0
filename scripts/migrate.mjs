@@ -393,6 +393,16 @@ async function migrate() {
       UNIQUE (campaign, email)
     )`
   await sql`CREATE INDEX IF NOT EXISTS idx_website_gift_claims_ip ON website_gift_claims (campaign, ip_hash)`
+  // One row per (campaign, address) the year-end gift email was sent to: stops anyone getting it twice and
+  // lets the daily sender count how many went out today.
+  await sql`
+    CREATE TABLE IF NOT EXISTS website_gift_mail_sends (
+      id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      campaign      TEXT NOT NULL,
+      email         TEXT NOT NULL,
+      sent_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (campaign, email)
+    )`
   await sql`ALTER TABLE website_gift_claims ADD COLUMN IF NOT EXISTS email_sent_at TIMESTAMPTZ`
   console.log('✓ year-end gift claims')
 
