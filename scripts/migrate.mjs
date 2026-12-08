@@ -403,6 +403,7 @@ async function migrate() {
       sent_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       UNIQUE (campaign, email)
     )`
+  await sql`ALTER TABLE website_gift_claims ADD COLUMN IF NOT EXISTS email_sent_at TIMESTAMPTZ`
   console.log('✓ year-end gift claims')
 
   console.log('✓ All website_* tables created (or already existed)')
