@@ -162,14 +162,14 @@ export default function GiftClient() {
                     <div className="g-card plain">
                       <div className="g-label">What your gift covers</div>
                       <ul className="g-list">
-                        <li><b>Ascent</b>, our data room and pitch deck analyser: {res.percent}% off your first year. Enter the code at checkout.</li>
+                        <li><b>Ascent</b>, our data room and pitch deck analyser: {res.percent}% off your first year. Sign in to NestLens, open Plans &amp; Credits, choose Upgrade plan and enter the code at checkout.</li>
                         <li><b>NestHR</b> and <b>Orbit</b> (programme management): NestHR {res.percent}% off, Orbit {res.orbitPercent}% off. Tell us the code when you book a call, and we will apply it.</li>
                         <li><b>Atlas</b>: no discount, but {res.atlasMonths} extra month{res.atlasMonths === 1 ? '' : 's'} on your plan. Mention the code on a call.</li>
                         <li><b>Command</b> (for funds): book a call and we will tell you what we can add.</li>
                       </ul>
                     </div>
                     <div className="g-actions">
-                      <a className="g-btn" href="https://nestlens.labelnest.in/pricing">Use it on Ascent</a>
+                      <a className="g-btn" href="https://nestlens.labelnest.in/workspace/subscription">Use it on Ascent</a>
                       <Link className="g-link" href="/contact">Book a call</Link>
                     </div>
                   </>

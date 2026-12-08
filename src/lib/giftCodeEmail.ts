@@ -23,11 +23,11 @@ export function giftCodeHtml(m: GiftCodeMail): string {
 </td></tr>
 <tr><td style="padding:14px 30px 8px;${F}color:#e6e9ff;font-size:15px;line-height:1.65;">
   <b style="color:#ffd166;">How to use it</b><br>
-  Ascent: ${m.percent}% off your first year. Enter the code at checkout.${esc(bonus)}<br>
+  <b>Ascent</b>: ${m.percent}% off your first year.${esc(bonus)}<br>Sign in to NestLens (or create your account), open <b>Plans &amp; Credits</b>, choose <b>Upgrade plan</b>, pick <b>Ascent</b>, and enter the code at checkout.<br>
   NestHR, Orbit and Command: tell us the code when you book a call, and we will apply it.
 </td></tr>
 <tr><td align="center" style="padding:18px 30px 30px;">
-  <a href="https://nestlens.labelnest.in/pricing" style="display:inline-block;background:#ffd166;color:#1a1340;${F}font-size:17px;font-weight:800;text-decoration:none;padding:14px 34px;border-radius:999px;">Use it on Ascent &rarr;</a>
+  <a href="https://nestlens.labelnest.in/workspace/subscription" style="display:inline-block;background:#ffd166;color:#1a1340;${F}font-size:17px;font-weight:800;text-decoration:none;padding:14px 34px;border-radius:999px;">Open NestLens &rarr;</a>
 </td></tr>
 <tr><td align="center" style="background:#0f143c;padding:18px 24px;${F}font-size:12px;line-height:1.6;color:#8890d0;">
   You are getting this because this address was used to open a LabelNest gift. If that was not you, ignore this email.<br>This is an automated message from a no-reply address.
@@ -37,7 +37,7 @@ export function giftCodeHtml(m: GiftCodeMail): string {
 
 export function giftCodeText(m: GiftCodeMail): string {
   const bonus = m.atlasMonths > 0 ? ` Plus ${m.atlasMonths} extra month${m.atlasMonths === 1 ? '' : 's'} on Atlas.` : ''
-  return `You got ${m.percent}% off.\n\nYour code: ${m.code}\nValid until ${when(m.expiresAt)}. Works once.\n\nAscent: ${m.percent}% off your first year. Enter the code at checkout: https://nestlens.labelnest.in/pricing${bonus}\nNestHR, Orbit and Command: tell us the code when you book a call.\n\nIf this was not you, ignore this email. This is a no-reply address.`
+  return `You got ${m.percent}% off.\n\nYour code: ${m.code}\nValid until ${when(m.expiresAt)}. Works once.\n\nAscent: ${m.percent}% off your first year.${bonus} Sign in to NestLens (or create your account), open Plans & Credits, choose Upgrade plan, pick Ascent, and enter the code at checkout: https://nestlens.labelnest.in/workspace/subscription\nNestHR, Orbit and Command: tell us the code when you book a call.\n\nIf this was not you, ignore this email. This is a no-reply address.`
 }
 
 /** Sends the code to the address that claimed it. Returns true only when the mail gateway accepted it. */
