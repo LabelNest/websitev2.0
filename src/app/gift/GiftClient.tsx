@@ -110,7 +110,7 @@ export default function GiftClient() {
             {!open && (
               <>
                 <h1 className="g-title">Your year-end gift is inside.</h1>
-                <p className="g-sub">Every founder who opens it gets a discount. It is a surprise, and it is random: somewhere between 25% and 50% off.</p>
+                <p className="g-sub">Every person who opens it gets a discount. It is a surprise, and it is random: somewhere between 25% and 50% off.</p>
                 {shaking && shown !== null ? (
                   <div className="g-roll">{shown}<small>%</small></div>
                 ) : (
@@ -188,7 +188,7 @@ const CSS = `
 .g-aurora{position:absolute;width:70vw;height:46vh;border-radius:50%;filter:blur(70px);opacity:.38;mix-blend-mode:screen;animation:drift 16s ease-in-out infinite alternate}
 .a1{left:-10vw;top:-8vh;background:#3be8b0}.a2{right:-14vw;top:4vh;background:#8f5bff;animation-duration:21s}.a3{left:18vw;top:18vh;background:#ff6fb1;opacity:.22;animation-duration:26s}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(8vw,6vh) scale(1.25)}}
-.g-moon{position:absolute;right:9vw;top:9vh;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f5e7a8 60%,#e9d27d);box-shadow:0 0 70px 24px rgba(255,244,190,.28)}
+.g-moon{position:absolute;right:9vw;top:16vh;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f5e7a8 60%,#e9d27d);box-shadow:0 0 70px 24px rgba(255,244,190,.28)}
 .g-star{position:absolute;border-radius:50%;background:#fff;opacity:.2;animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}
 .g-lights{position:absolute;left:0;top:0;width:100%;height:56px;z-index:2}
@@ -238,11 +238,10 @@ const CSS = `
 .g-gift.open .g-glow,.g-gift.open .g-rays{opacity:1}
 .g-box,.g-lid{position:absolute}
 .g-result{animation:fadeUp .9s .3s both}
-.g-card{position:relative;margin:16px 0 0;padding:22px 22px 18px;border-radius:18px;background:rgba(14,18,60,.72);backdrop-filter:blur(10px);text-align:center;border:1px solid transparent;background-clip:padding-box}
-.g-card::before{content:"";position:absolute;inset:-2px;border-radius:20px;z-index:-1;background:conic-gradient(from var(--a,0deg),#ffd166,#ff6fb1,#8f5bff,#3be8b0,#ffd166);animation:rot 4s linear infinite}
+.g-card{position:relative;margin:16px 0 0;padding:22px 22px 18px;border-radius:18px;text-align:center;border:2px solid transparent;background:linear-gradient(#0e123c,#0e123c) padding-box,conic-gradient(from var(--a,0deg),#ffd166,#ff6fb1,#8f5bff,#3be8b0,#ffd166) border-box;animation:rot 4s linear infinite}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes rot{to{--a:360deg}}
-.g-card.plain{text-align:left;background:rgba(14,18,60,.6)}.g-card.plain::before{display:none}.g-card.plain{border:1px solid rgba(255,255,255,.16)}
+.g-card.plain{text-align:left;animation:none;border:1px solid rgba(255,255,255,.16);background:rgba(14,18,60,.72)}
 .g-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#aab2e8;margin-bottom:8px}
 .g-code{font-family:'JetBrains Mono',monospace;font-size:clamp(24px,5vw,32px);font-weight:700;letter-spacing:.08em;color:#ffd166;user-select:all;text-shadow:0 0 22px rgba(255,209,102,.6)}
 .g-note{font-size:13.5px;color:#cbd2ff;margin-top:12px;line-height:1.6}
