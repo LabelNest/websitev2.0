@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAdminFromCookies } from '@/lib/auth'
 import { sql } from '@/lib/db'
-import { loadGiftRows, type GiftStatus } from '@/lib/gift-audience'
+import { loadGiftRows, GIFT_CAMPAIGN, validGiftAddress, type GiftStatus } from '@/lib/gift-audience'
 
 const PAGE = 200
 const DAILY_LIMIT = 500 // keep in step with scripts/send-gift-email-batch.mjs
@@ -50,4 +50,29 @@ export async function GET(req: NextRequest) {
   let list = all.filter((r) => (!wanted || wanted.includes(r.status)) && (!q || r.email.includes(q)))
   list = list.sort((a, b) => (a.at && b.at ? (a.at < b.at ? 1 : -1) : a.at ? -1 : b.at ? 1 : a.email.localeCompare(b.email)))
   return NextResponse.json({ summary, total: list.length, offset, rows: list.slice(offset, offset + PAGE) })
+}
+
+// POST /api/admin/gift-email  { action: 'unsubscribe' | 'retry', email }
+// unsubscribe: same effect as the person's own unsubscribe link (every later website send skips them).
+// retry: clears a refused address's failure record so the next daily run tries it again.
+export async function POST(req: NextRequest) {
+  const admin = await getAdminFromCookies()
+  if (!admin) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const b = (await req.json().catch(() => ({}))) as { action?: string; email?: string }
+  const email = String(b.email || '').trim().toLowerCase()
+  if (!email || !email.includes('@')) return NextResponse.json({ error: 'email required' }, { status: 400 })
+
+  if (b.action === 'unsubscribe') {
+    await sql`
+      INSERT INTO website_newsletter_subscribers (email, source, status, unsubscribed_at)
+      VALUES (${email}, 'admin-gift-tab', 'unsubscribed', NOW())
+      ON CONFLICT (email) DO UPDATE SET status = 'unsubscribed', unsubscribed_at = NOW(), updated_at = NOW()`
+    return NextResponse.json({ ok: true, status: 'unsubscribed' })
+  }
+  if (b.action === 'retry') {
+    if (!validGiftAddress(email)) return NextResponse.json({ error: 'Not a valid address, nothing to retry' }, { status: 400 })
+    await sql`DELETE FROM website_gift_mail_failures WHERE campaign = ${GIFT_CAMPAIGN} AND lower(email) = ${email}`
+    return NextResponse.json({ ok: true, status: 'pending' })
+  }
+  return NextResponse.json({ error: 'Unknown action' }, { status: 400 })
 }
