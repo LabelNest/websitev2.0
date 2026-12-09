@@ -1,6 +1,6 @@
 // Sends today's share of the year-end gift email through the Access Admin mail gateway (Microsoft 365, no-reply mailbox).
 //   node --env-file=.env scripts/send-gift-email-batch.mjs              (dry run: counts only)
-//   node --env-file=.env scripts/send-gift-email-batch.mjs --apply      (sends up to 200 not yet sent today)
+//   node --env-file=.env scripts/send-gift-email-batch.mjs --apply      (sends up to 500 not yet sent today)
 // Run once a day (see .github/workflows/gift-email.yml). Audience: active newsletter subscribers + NestLens users (not test accounts),
 // never @labelnest.in, never unsubscribed. One row per address in website_gift_mail_sends, so nobody gets it twice and re-runs are safe.
 import { neon } from '@neondatabase/serverless'
@@ -8,9 +8,9 @@ import { createHmac } from 'crypto'
 import { html, text, SUBJECT } from './gift-email.mjs'
 
 const CAMPAIGN = 'year-end-2026-email'
-const DAILY_LIMIT = 200
+const DAILY_LIMIT = 500
 const PAUSE_MS = 2200 // about 27 a minute, under Microsoft 365's 30 a minute
-const NOT_BEFORE = Date.parse('2026-12-10T00:00:00+05:30')
+const NOT_BEFORE = Date.parse('2026-12-09T00:00:00+05:30')
 const apply = process.argv.includes('--apply')
 const sql = neon(process.env.NEON_DATABASE_URL || process.env.DATABASE_URL)
 const base = 'https://labelnest.in'
@@ -18,7 +18,7 @@ const token = (e) => createHmac('sha256', process.env.JWT_SECRET).update(`unsub:
 const ok = (e) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(e) && !e.endsWith('@labelnest.in')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-if (apply && Date.now() < NOT_BEFORE) { console.log('Before 10 Dec 2026 IST: nothing to send yet.'); process.exit(0) }
+if (apply && Date.now() < NOT_BEFORE) { console.log('Before 9 Dec 2026 IST: nothing to send yet.'); process.exit(0) }
 const url = process.env.MAIL_GATEWAY_URL, key = process.env.MAIL_GATEWAY_KEY
 if (apply && (!url || !key)) { console.error('MAIL_GATEWAY_URL and MAIL_GATEWAY_KEY are required.'); process.exit(1) }
 
