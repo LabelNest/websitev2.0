@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef, Fragment } from 'react'
 import { useRouter } from 'next/navigation'
 import { ImagePositioner } from '@/components/admin/ImagePositioner'
 import { imgFrameStyle } from '@/lib/image'
@@ -1309,6 +1309,22 @@ function GiftEmailSection() {
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [open, setOpen] = useState<string|null>(null)
+  const [confirm, setConfirm] = useState<string|null>(null)
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const [tick, setTick] = useState(0)
+
+  async function act(action:'unsubscribe'|'retry', email:string) {
+    setBusy(true); setMsg('')
+    try {
+      const r = await fetch('/api/admin/gift-email',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action, email }) })
+      const d = await r.json()
+      if (!r.ok) setMsg(d.error || 'Could not do that')
+      else { setMsg(action==='unsubscribe' ? `${email} is unsubscribed. No further mail goes to them.` : `${email} will be tried again in the next daily run.`); setConfirm(null); setOpen(null); setTick(t=>t+1) }
+    } catch { setMsg('Could not do that') }
+    setBusy(false)
+  }
 
   useEffect(()=>{
     let live = true
@@ -1323,14 +1339,14 @@ function GiftEmailSection() {
       } catch { if (live) { setError('Could not load'); setLoading(false) } }
     }, q ? 250 : 0)
     return ()=>{ live = false; clearTimeout(t) }
-  },[view,q,offset])
+  },[view,q,offset,tick])
 
   const fmtTime = (iso:string|null)=> iso ? new Date(iso).toLocaleString('en-IN',{ timeZone:'Asia/Kolkata', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) + ' IST' : ''
   const LABEL: Record<string,string> = { sent:'Sent', pending:'Not yet sent', refused:'Refused', unsubscribed:'Unsubscribed', invalid:'Invalid address' }
   const COLOR: Record<string,string> = { sent:S.green, pending:S.blue, refused:S.orange, unsubscribed:S.text3, invalid:S.text3 }
-  const tiles: [string,string|number,string][] = summary ? [
-    ['Sent', summary.sent, S.green], ['Today', `${summary.sentToday} / ${summary.dailyLimit}`, S.blue], ['Waiting', summary.pending, S.blue],
-    ['Refused', summary.refused, S.orange], ['Skipped', summary.unsubscribed + summary.invalid, S.text3], ['Days left', summary.daysLeft, S.text],
+  const tiles: [string,string|number,string,string|null][] = summary ? [
+    ['Sent', summary.sent, S.green, 'sent'], ['Today', `${summary.sentToday} / ${summary.dailyLimit}`, S.blue, null], ['Waiting', summary.pending, S.blue, 'pending'],
+    ['Refused', summary.refused, S.orange, 'refused'], ['Skipped', summary.unsubscribed + summary.invalid, S.text3, 'skipped'], ['Days left', summary.daysLeft, S.text, null],
   ] : []
   const VIEWS: [string,string][] = [['all','Everyone'],['sent','Sent'],['pending','Not yet sent'],['refused','Refused'],['skipped','Skipped']]
 
@@ -1338,9 +1354,10 @@ function GiftEmailSection() {
     <>
       <SectionHeader title="Gift email" desc={summary ? `${summary.audience} people in the audience · last sent ${fmtTime(summary.lastSentAt) || 'not yet'} · ${summary.claims.emailed} of ${summary.claims.total} gift-code claims emailed` : 'Year-end gift announcement: who it went to'} />
       {error && <div style={{ color:'#9B2C2C', fontSize:13, marginBottom:12 }}>{error}</div>}
+      {msg && <div style={{ color:S.text, background:S.bg3, borderRadius:8, padding:'8px 12px', fontSize:13, marginBottom:12 }}>{msg}</div>}
       <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginBottom:16 }}>
-        {tiles.map(([label,val,color])=>(
-          <div key={label} style={{ background:S.surface, border:`1px solid ${S.border}`, borderRadius:12, padding:'12px 16px', minWidth:110 }}>
+        {tiles.map(([label,val,color,target])=>(
+          <div key={label} onClick={target ? ()=>{ setView(target); setOffset(0) } : undefined} title={target ? `Show ${label.toLowerCase()}` : undefined} style={{ background:S.surface, border:`1px solid ${target && view===target ? color : S.border}`, borderRadius:12, padding:'12px 16px', minWidth:110, cursor:target?'pointer':'default' }}>
             <div style={{ fontFamily:'JetBrains Mono,monospace', fontSize:9.5, letterSpacing:'.1em', textTransform:'uppercase', color:S.text3 }}>{label}</div>
             <div style={{ fontFamily:'Bricolage Grotesque,sans-serif', fontWeight:800, fontSize:22, color, marginTop:4 }}>{val}</div>
           </div>
@@ -1358,18 +1375,36 @@ function GiftEmailSection() {
       <div style={{ background:S.surface, border:`1px solid ${S.border}`, borderRadius:14, overflow:'hidden' }}>
         <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
           <thead><tr style={{ textAlign:'left', color:S.text3, fontSize:11, textTransform:'uppercase', letterSpacing:'.06em' }}>
-            <th style={{ padding:'10px 14px' }}>Email</th><th style={{ padding:'10px 14px' }}>Status</th><th style={{ padding:'10px 14px' }}>When</th><th style={{ padding:'10px 14px' }}>Note</th>
+            <th style={{ padding:'10px 14px' }}>Email</th><th style={{ padding:'10px 14px' }}>Status</th><th style={{ padding:'10px 14px' }}>When</th><th style={{ padding:'10px 14px' }}>Note</th><th style={{ padding:'10px 14px' }}>Actions</th>
           </tr></thead>
           <tbody>
             {rows.map(r=>(
-              <tr key={r.email} style={{ borderTop:`1px solid ${S.border}` }}>
+              <Fragment key={r.email}>
+              <tr onClick={()=>{ setOpen(open===r.email?null:r.email); setConfirm(null) }} style={{ borderTop:`1px solid ${S.border}`, cursor:'pointer', background:open===r.email?S.bg2:'transparent' }}>
                 <td style={{ padding:'9px 14px', color:S.text, wordBreak:'break-all' }}>{r.email}</td>
                 <td style={{ padding:'9px 14px' }}><span style={{ color:COLOR[r.status], fontWeight:600 }}>{LABEL[r.status]}</span></td>
                 <td style={{ padding:'9px 14px', color:S.text2, whiteSpace:'nowrap' }}>{fmtTime(r.at)}</td>
                 <td style={{ padding:'9px 14px', color:S.text3 }}>{r.note || ''}</td>
+                <td style={{ padding:'9px 14px', whiteSpace:'nowrap' }} onClick={e=>e.stopPropagation()}>
+                  {r.status==='refused' && <Btn label="Retry" small outline color={S.blue} onClick={()=>act('retry', r.email)} />}{' '}
+                  {r.status!=='unsubscribed' && r.status!=='invalid' && (confirm===r.email
+                    ? <Btn label={busy?'Working…':'Confirm unsubscribe'} small color={S.orange} onClick={()=>act('unsubscribe', r.email)} />
+                    : <Btn label="Unsubscribe" small outline color={S.orange} onClick={()=>setConfirm(r.email)} />)}
+                </td>
               </tr>
+              {open===r.email && (
+                <tr><td colSpan={5} style={{ padding:'10px 14px 14px', color:S.text2, fontSize:12.5, background:S.bg2 }}>
+                  {r.status==='sent' && `The gift email was sent to ${r.email} on ${fmtTime(r.at)}. It is never sent twice.`}
+                  {r.status==='pending' && 'Not sent yet. Goes out in an upcoming daily run (500 a day, 2:00 pm IST).'}
+                  {r.status==='refused' && `The mail server refused this address${r.note ? `: ${r.note}` : ''}. Retry clears the record so the next daily run tries again.`}
+                  {r.status==='unsubscribed' && 'This person unsubscribed (or was unsubscribed here). No website mail goes to them.'}
+                  {r.status==='invalid' && 'Not a valid address, so it is skipped.'}
+                  {r.status!=='unsubscribed' && r.status!=='invalid' && ' Unsubscribe stops all website mail to this address, the same as the link in the email.'}
+                </td></tr>
+              )}
+              </Fragment>
             ))}
-            {!loading && rows.length===0 && <tr><td colSpan={4} style={{ padding:'18px 14px', color:S.text3 }}>No one in this view.</td></tr>}
+            {!loading && rows.length===0 && <tr><td colSpan={5} style={{ padding:'18px 14px', color:S.text3 }}>No one in this view.</td></tr>}
           </tbody>
         </table>
       </div>
