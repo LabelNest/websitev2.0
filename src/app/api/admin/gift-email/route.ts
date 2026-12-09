@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
     dailyLimit: DAILY_LIMIT,
     pending: count('pending'),
     refused: count('refused'),
-    unsubscribed: count('unsubscribed'),
+    unsubscribed: all.filter((r) => r.status === 'unsubscribed' || (r.note || '').startsWith('Unsubscribed')).length,
     invalid: count('invalid'),
     daysLeft: Math.ceil(pending / DAILY_LIMIT),
     lastSentAt,
@@ -47,7 +47,8 @@ export async function GET(req: NextRequest) {
   const wanted: GiftStatus[] | null =
     status === 'sent' ? ['sent'] : status === 'pending' ? ['pending'] : status === 'refused' ? ['refused']
     : status === 'skipped' ? ['unsubscribed', 'invalid'] : null
-  let list = all.filter((r) => (!wanted || wanted.includes(r.status)) && (!q || r.email.includes(q)))
+  const offOnly = status === 'unsubscribed'
+  let list = all.filter((r) => (offOnly ? r.status === 'unsubscribed' || (r.note || '').startsWith('Unsubscribed') : !wanted || wanted.includes(r.status)) && (!q || r.email.includes(q)))
   list = list.sort((a, b) => (a.at && b.at ? (a.at < b.at ? 1 : -1) : a.at ? -1 : b.at ? 1 : a.email.localeCompare(b.email)))
   return NextResponse.json({ summary, total: list.length, offset, rows: list.slice(offset, offset + PAGE) })
 }

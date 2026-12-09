@@ -1346,9 +1346,9 @@ function GiftEmailSection() {
   const COLOR: Record<string,string> = { sent:S.green, pending:S.blue, refused:S.orange, unsubscribed:S.text3, invalid:S.text3 }
   const tiles: [string,string|number,string,string|null][] = summary ? [
     ['Sent', summary.sent, S.green, 'sent'], ['Today', `${summary.sentToday} / ${summary.dailyLimit}`, S.blue, null], ['Waiting', summary.pending, S.blue, 'pending'],
-    ['Refused', summary.refused, S.orange, 'refused'], ['Skipped', summary.unsubscribed + summary.invalid, S.text3, 'skipped'], ['Days left', summary.daysLeft, S.text, null],
+    ['Refused', summary.refused, S.orange, 'refused'], ['Unsubscribed', summary.unsubscribed, S.text3, 'unsubscribed'], ['Invalid', summary.invalid, S.text3, 'skipped'], ['Days left', summary.daysLeft, S.text, null],
   ] : []
-  const VIEWS: [string,string][] = [['all','Everyone'],['sent','Sent'],['pending','Not yet sent'],['refused','Refused'],['skipped','Skipped']]
+  const VIEWS: [string,string][] = [['all','Everyone'],['sent','Sent'],['pending','Not yet sent'],['refused','Refused'],['unsubscribed','Unsubscribed'],['skipped','Skipped']]
 
   return (
     <>
