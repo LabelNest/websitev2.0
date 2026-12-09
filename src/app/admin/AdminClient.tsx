@@ -8,7 +8,7 @@ import ContentEditor from './ContentEditor'
 import PricingPreview from './PricingPreview'
 
 // ── Types ──────────────────────────────────────────────────────────────────
-type Section = 'overview'|'content'|'pricing'|'briefings'|'team'|'legal'|'jobs'|'departments'|'upload'|'newsletter'|'submissions'|'seo'|'settings'
+type Section = 'overview'|'content'|'pricing'|'briefings'|'team'|'legal'|'jobs'|'departments'|'upload'|'newsletter'|'giftemail'|'submissions'|'seo'|'settings'
 
 interface Briefing { id:string; slug:string; title:string; author_name:string; scope:string; date:string; read_time:string; is_featured:boolean; cover_image:string|null; hero_image:string|null; cover_image_position:string; cover_image_zoom:number; hero_image_position:string; hero_image_zoom:number }
 interface TeamMember { id:string; name:string; role:string; department:string; bio:string|null; linkedin_url:string|null; image_url:string|null; image_position:string; image_zoom:number; sort_order:number; is_active:boolean; slug:string|null; email:string|null; expertise:string[]|null; quote:string|null }
@@ -1288,10 +1288,99 @@ const NAV = [
   { id:'departments',  icon:'🏢', label:'Departments',  group:'Content'  },
   { id:'upload',       icon:'⬆️', label:'Upload to R2', group:'Media'    },
   { id:'newsletter',   icon:'📬', label:'Newsletter',   group:'Outreach' },
+  { id:'giftemail',    icon:'🎁', label:'Gift email',   group:'Outreach' },
   { id:'submissions',  icon:'📩', label:'Submissions',  group:'System'   },
   { id:'seo',          icon:'🔍', label:'SEO',           group:'System'   },
   { id:'settings',     icon:'⚙️', label:'Settings',     group:'System'   },
 ]
+
+// ── GIFT EMAIL SECTION ─────────────────────────────────────────────────────
+// Read-only: who the year-end gift email has gone to, who is still waiting, and who was skipped or refused.
+// Data: website_gift_mail_sends (+ website_gift_mail_failures), audience rules in src/lib/gift-audience.ts.
+interface GiftSummary { audience:number; sent:number; sentToday:number; dailyLimit:number; pending:number; refused:number; unsubscribed:number; invalid:number; daysLeft:number; lastSentAt:string|null; claims:{ total:number; emailed:number } }
+interface GiftRowT { email:string; status:'sent'|'pending'|'refused'|'unsubscribed'|'invalid'; at:string|null; note:string|null }
+
+function GiftEmailSection() {
+  const [view, setView] = useState('all')
+  const [q, setQ] = useState('')
+  const [offset, setOffset] = useState(0)
+  const [summary, setSummary] = useState<GiftSummary|null>(null)
+  const [rows, setRows] = useState<GiftRowT[]>([])
+  const [total, setTotal] = useState(0)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(()=>{
+    let live = true
+    setLoading(true); setError('')
+    const t = setTimeout(async()=>{
+      try {
+        const r = await fetch(`/api/admin/gift-email?status=${view}&q=${encodeURIComponent(q)}&offset=${offset}`)
+        const d = await r.json()
+        if (!live) return
+        if (!r.ok) { setError(d.error || 'Could not load'); setLoading(false); return }
+        setSummary(d.summary); setRows(d.rows||[]); setTotal(d.total||0); setLoading(false)
+      } catch { if (live) { setError('Could not load'); setLoading(false) } }
+    }, q ? 250 : 0)
+    return ()=>{ live = false; clearTimeout(t) }
+  },[view,q,offset])
+
+  const fmtTime = (iso:string|null)=> iso ? new Date(iso).toLocaleString('en-IN',{ timeZone:'Asia/Kolkata', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) + ' IST' : ''
+  const LABEL: Record<string,string> = { sent:'Sent', pending:'Not yet sent', refused:'Refused', unsubscribed:'Unsubscribed', invalid:'Invalid address' }
+  const COLOR: Record<string,string> = { sent:S.green, pending:S.blue, refused:S.orange, unsubscribed:S.text3, invalid:S.text3 }
+  const tiles: [string,string|number,string][] = summary ? [
+    ['Sent', summary.sent, S.green], ['Today', `${summary.sentToday} / ${summary.dailyLimit}`, S.blue], ['Waiting', summary.pending, S.blue],
+    ['Refused', summary.refused, S.orange], ['Skipped', summary.unsubscribed + summary.invalid, S.text3], ['Days left', summary.daysLeft, S.text],
+  ] : []
+  const VIEWS: [string,string][] = [['all','Everyone'],['sent','Sent'],['pending','Not yet sent'],['refused','Refused'],['skipped','Skipped']]
+
+  return (
+    <>
+      <SectionHeader title="Gift email" desc={summary ? `${summary.audience} people in the audience · last sent ${fmtTime(summary.lastSentAt) || 'not yet'} · ${summary.claims.emailed} of ${summary.claims.total} gift-code claims emailed` : 'Year-end gift announcement: who it went to'} />
+      {error && <div style={{ color:'#9B2C2C', fontSize:13, marginBottom:12 }}>{error}</div>}
+      <div style={{ display:'flex', gap:10, flexWrap:'wrap', marginBottom:16 }}>
+        {tiles.map(([label,val,color])=>(
+          <div key={label} style={{ background:S.surface, border:`1px solid ${S.border}`, borderRadius:12, padding:'12px 16px', minWidth:110 }}>
+            <div style={{ fontFamily:'JetBrains Mono,monospace', fontSize:9.5, letterSpacing:'.1em', textTransform:'uppercase', color:S.text3 }}>{label}</div>
+            <div style={{ fontFamily:'Bricolage Grotesque,sans-serif', fontWeight:800, fontSize:22, color, marginTop:4 }}>{val}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display:'flex', gap:10, flexWrap:'wrap', alignItems:'center', marginBottom:12 }}>
+        <div style={{ display:'flex', gap:4, background:S.bg3, padding:4, borderRadius:9 }}>
+          {VIEWS.map(([id,label])=>(
+            <div key={id} onClick={()=>{ setView(id); setOffset(0) }} style={{ padding:'7px 14px', borderRadius:6, cursor:'pointer', fontSize:12.5, fontWeight:500, color:view===id?S.text:S.text2, background:view===id?S.surface:'transparent' }}>{label}</div>
+          ))}
+        </div>
+        <input value={q} onChange={e=>{ setQ(e.target.value); setOffset(0) }} placeholder="Search an email address" type="search"
+          style={{ flex:1, minWidth:200, background:S.bg2, border:`1px solid ${S.bord2}`, borderRadius:8, padding:'8px 11px', fontSize:13, color:S.text, outline:'none', boxSizing:'border-box' as const }} />
+      </div>
+      <div style={{ background:S.surface, border:`1px solid ${S.border}`, borderRadius:14, overflow:'hidden' }}>
+        <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
+          <thead><tr style={{ textAlign:'left', color:S.text3, fontSize:11, textTransform:'uppercase', letterSpacing:'.06em' }}>
+            <th style={{ padding:'10px 14px' }}>Email</th><th style={{ padding:'10px 14px' }}>Status</th><th style={{ padding:'10px 14px' }}>When</th><th style={{ padding:'10px 14px' }}>Note</th>
+          </tr></thead>
+          <tbody>
+            {rows.map(r=>(
+              <tr key={r.email} style={{ borderTop:`1px solid ${S.border}` }}>
+                <td style={{ padding:'9px 14px', color:S.text, wordBreak:'break-all' }}>{r.email}</td>
+                <td style={{ padding:'9px 14px' }}><span style={{ color:COLOR[r.status], fontWeight:600 }}>{LABEL[r.status]}</span></td>
+                <td style={{ padding:'9px 14px', color:S.text2, whiteSpace:'nowrap' }}>{fmtTime(r.at)}</td>
+                <td style={{ padding:'9px 14px', color:S.text3 }}>{r.note || ''}</td>
+              </tr>
+            ))}
+            {!loading && rows.length===0 && <tr><td colSpan={4} style={{ padding:'18px 14px', color:S.text3 }}>No one in this view.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div style={{ display:'flex', gap:10, alignItems:'center', marginTop:12, fontSize:12.5, color:S.text2 }}>
+        <span>{loading ? 'Loading…' : `${total === 0 ? 0 : offset+1}–${Math.min(offset+rows.length, total)} of ${total}`}</span>
+        <Btn label="Previous" small outline color={S.blue} onClick={()=>setOffset(o=>Math.max(0,o-200))} />
+        <Btn label="Next" small outline color={S.blue} onClick={()=>setOffset(o=>(o+200<total?o+200:o))} />
+      </div>
+    </>
+  )
+}
 
 // ── SUBMISSIONS SECTION ────────────────────────────────────────────────────
 const CAT_COLOR: Record<string,string> = { career:S.green, contact:S.blue, fellowship:S.purple, newsletter:S.orange, 'fellowship-cohort-3':S.purple }
@@ -1558,6 +1647,7 @@ export default function AdminClient() {
           {section==='departments' && <DepartmentsSection showToast={showToast} />}
           {section==='upload' && <UploadSection showToast={showToast} />}
           {section==='newsletter' && <NewsletterSection showToast={showToast} />}
+          {section==='giftemail' && <GiftEmailSection />}
 
           {section==='submissions' && <SubmissionsSection showToast={showToast} />}
           {section==='seo' && <SeoSection showToast={showToast} />}
