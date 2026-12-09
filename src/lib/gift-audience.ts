@@ -14,13 +14,14 @@ export interface GiftRow { email: string; status: GiftStatus; at: string | null;
 
 export async function loadGiftRows(): Promise<GiftRow[]> {
   const subs = await sql`SELECT lower(email) AS e FROM website_newsletter_subscribers WHERE status = 'active'`
-  const offRows = await sql`SELECT lower(email) AS e FROM website_newsletter_subscribers WHERE status <> 'active'`
+  const offRows = await sql`SELECT lower(email) AS e, unsubscribed_at AS at FROM website_newsletter_subscribers WHERE status <> 'active'`
   const users = await sql`SELECT lower(email) AS e FROM nl_users WHERE email IS NOT NULL AND NOT COALESCE(is_test_account, false)`
   const sent = await sql`SELECT lower(email) AS e, sent_at FROM website_gift_mail_sends WHERE campaign = ${GIFT_CAMPAIGN}`
   let failed: { e: string; at: string; error: string | null }[] = []
   try { failed = (await sql`SELECT lower(email) AS e, last_attempt_at AS at, error FROM website_gift_mail_failures WHERE campaign = ${GIFT_CAMPAIGN}`) as typeof failed } catch { /* the sender creates this table on its first run */ }
 
   const off = new Set(offRows.map((r) => r.e as string))
+  const offAt = new Map(offRows.map((r) => [r.e as string, r.at ? new Date(r.at as string).toISOString() : null]))
   const sentAt = new Map(sent.map((r) => [r.e as string, new Date(r.sent_at as string).toISOString()]))
   const refusedBy = new Map(failed.map((r) => [r.e, r]))
   const everyone = new Set<string>([...subs, ...users].map((r) => r.e as string).filter(Boolean))
@@ -29,7 +30,7 @@ export async function loadGiftRows(): Promise<GiftRow[]> {
   const rows: GiftRow[] = []
   for (const email of everyone) {
     if (email.endsWith('@labelnest.in')) continue
-    if (sentAt.has(email)) { rows.push({ email, status: 'sent', at: sentAt.get(email)!, note: null }); continue }
+    if (sentAt.has(email)) { rows.push({ email, status: 'sent', at: sentAt.get(email)!, note: off.has(email) ? 'Unsubscribed' + (offAt.get(email) ? ' on ' + offAt.get(email)!.slice(0, 10) : '') : null }); continue }
     if (off.has(email)) { rows.push({ email, status: 'unsubscribed', at: null, note: 'Unsubscribed: never mailed' }); continue }
     if (!validGiftAddress(email)) { rows.push({ email, status: 'invalid', at: null, note: 'Not a valid address: skipped' }); continue }
     const f = refusedBy.get(email)
