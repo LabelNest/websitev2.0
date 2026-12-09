@@ -15,7 +15,8 @@ const apply = process.argv.includes('--apply')
 const sql = neon(process.env.NEON_DATABASE_URL || process.env.DATABASE_URL)
 const base = 'https://labelnest.in'
 const token = (e) => createHmac('sha256', process.env.JWT_SECRET).update(`unsub:${e}`).digest('hex').slice(0, 32)
-const ok = (e) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(e) && !e.endsWith('@labelnest.in')
+// Strict enough for Microsoft 365: no leading, trailing or doubled dot in the part before the @ (it answers 400 to those).
+const ok = (e) => /^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(e) && !e.endsWith('@labelnest.in')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 if (apply && Date.now() < NOT_BEFORE) { console.log('Before 9 Dec 2026 IST: nothing to send yet.'); process.exit(0) }
@@ -39,7 +40,7 @@ const today_batch = todo.slice(0, room)
 console.log({ audience: all.size, unsubscribedSkipped: [...all].filter((e) => off.has(e)).length, alreadySent: done.size, sentToday, remaining: todo.length, sendingNow: today_batch.length, daysLeft: Math.ceil(todo.length / DAILY_LIMIT) })
 if (!apply) { console.log('Dry run only. Add --apply to send.'); process.exit(0) }
 
-let n = 0
+let n = 0, failed = 0, inARow = 0
 for (const e of today_batch) {
   const unsub = `${base}/unsubscribe?e=${encodeURIComponent(e)}&t=${token(e)}`
   const res = await fetch(`${url.replace(/\/$/, '')}/api/mail/bulk`, {
@@ -48,10 +49,19 @@ for (const e of today_batch) {
     body: JSON.stringify({ app: 'website_admin', to: e, subject: SUBJECT, html: html().replaceAll('{{ params.unsub }}', unsub), text: text().replaceAll('{{ params.unsub }}', unsub) }),
     signal: AbortSignal.timeout(20000),
   }).catch((err) => ({ ok: false, status: 0, text: async () => String(err) }))
-  if (!res.ok) { console.error('Gateway refused', res.status, (await res.text()).slice(0, 200), '- stopping; re-run later to continue.'); break }
+  if (!res.ok) {
+    // One refused address (the gateway answers 502 for any refusal) must not block everyone behind it: skip it, try again tomorrow,
+    // and stop only when several in a row fail (the gateway or mailbox itself is down, or a limit is reached).
+    failed++; inARow++
+    console.error('Refused one message', res.status, (await res.text()).slice(0, 120))
+    if (inARow >= 5) { console.error('5 refusals in a row - stopping; re-run later to continue.'); break }
+    await sleep(PAUSE_MS)
+    continue
+  }
+  inARow = 0
   await sql`INSERT INTO website_gift_mail_sends (campaign, email) VALUES (${CAMPAIGN}, ${e}) ON CONFLICT DO NOTHING`
   n++
   if (n % 25 === 0) console.log(`${n}/${today_batch.length} sent`)
   await sleep(PAUSE_MS)
 }
-console.log('sent today', n, 'remaining', todo.length - n)
+console.log('sent today', n, 'skipped', failed, 'remaining', todo.length - n)
