@@ -40,6 +40,8 @@ const today_batch = todo.slice(0, room)
 console.log({ audience: all.size, unsubscribedSkipped: [...all].filter((e) => off.has(e)).length, alreadySent: done.size, sentToday, remaining: todo.length, sendingNow: today_batch.length, daysLeft: Math.ceil(todo.length / DAILY_LIMIT) })
 if (!apply) { console.log('Dry run only. Add --apply to send.'); process.exit(0) }
 
+// Refused addresses are remembered (the admin Gift email tab lists them). Created here so no separate migration step is needed.
+if (apply) await sql`CREATE TABLE IF NOT EXISTS website_gift_mail_failures (campaign text NOT NULL, email text NOT NULL, error text, attempts int NOT NULL DEFAULT 1, last_attempt_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (campaign, email))`
 let n = 0, failed = 0, inARow = 0
 for (const e of today_batch) {
   const unsub = `${base}/unsubscribe?e=${encodeURIComponent(e)}&t=${token(e)}`
@@ -53,7 +55,10 @@ for (const e of today_batch) {
     // One refused address (the gateway answers 502 for any refusal) must not block everyone behind it: skip it, try again tomorrow,
     // and stop only when several in a row fail (the gateway or mailbox itself is down, or a limit is reached).
     failed++; inARow++
-    console.error('Refused one message', res.status, (await res.text()).slice(0, 120))
+    const why = (await res.text()).slice(0, 120)
+    console.error('Refused one message', res.status, why)
+    await sql`INSERT INTO website_gift_mail_failures (campaign, email, error) VALUES (${CAMPAIGN}, ${e}, ${`Refused (${res.status}): ${why}`})
+              ON CONFLICT (campaign, email) DO UPDATE SET attempts = website_gift_mail_failures.attempts + 1, last_attempt_at = now(), error = EXCLUDED.error`.catch(() => {})
     if (inARow >= 5) { console.error('5 refusals in a row - stopping; re-run later to continue.'); break }
     await sleep(PAUSE_MS)
     continue
