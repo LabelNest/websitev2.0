@@ -12,6 +12,8 @@ export const CAMPAIGN = {
   perIpCap: 3,
   /** [percent off, chance in %]. Weighted to the low end; chances add up to 100. */
   odds: [[25, 40], [30, 25], [35, 15], [40, 10], [45, 6], [50, 4]] as ReadonlyArray<readonly [number, number]>,
+  /** All the rare prizes below are handed out within the first this-many claims of the campaign (claims after that are ordinary draws). */
+  prizeWindow: 200,
   /** Rare prizes: [percent off, how many people in the whole campaign get it]. Hard limits, enforced in the database insert. They are spread
    *  at random across the remaining claims (see drawPrizeOrNull), so all of them are handed out by the time the cap is reached. */
   prizes: [[90, 1], [80, 5], [75, 5], [60, 5]] as ReadonlyArray<readonly [number, number]>,
@@ -35,17 +37,8 @@ export function drawDiscount(r: number, odds: ReadonlyArray<readonly [number, nu
 }
 
 /**
- * How many more claims to expect before the offer ends: the last 24 hours' pace carried to the end date, but never fewer than
- * 10 per prize still unclaimed, so one quiet day cannot burn the prizes at once (a claim is a prize at most 1 time in 10).
- */
-export function expectedClaimsLeft(claimsLast24h: number, now: Date, prizesLeft: number, endsAt: string = CAMPAIGN.endsAt): number {
-  const hoursLeft = Math.max(0, (new Date(endsAt).getTime() - now.getTime()) / 3_600_000)
-  return Math.max(prizesLeft * 10, (claimsLast24h / 24) * hoursLeft)
-}
-
-/**
- * Rare-prize draw. `awarded` is how many of each prize percent are already taken, `slotsLeft` is how many more claims are expected before the end date.
- * Each claim is a prize with chance (prizes left / claims still expected), so the prizes spread out at random across the whole period.
+ * Rare-prize draw. `awarded` is how many of each prize percent are already taken, `slotsLeft` is how many claims remain in the prize window (prizeWindow minus claims so far).
+ * Each claim is a prize with chance (prizes left / claims still expected), so the prizes spread out at random and, once the window is used up, none is left over.
  * Returns the prize percent, or null for an ordinary draw. r1 decides prize or not, r2 picks which prize (weighted by how many are left).
  */
 export function drawPrizeOrNull(r1: number, r2: number, awarded: Readonly<Record<number, number>>, slotsLeft: number, prizes: ReadonlyArray<readonly [number, number]> = CAMPAIGN.prizes): number | null {

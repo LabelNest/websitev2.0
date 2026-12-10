@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { CAMPAIGN, drawPrizeOrNull, expectedClaimsLeft, prizeLimit, drawDiscount, drawAtlasMonths, orbitPercent, offerState, expiryFrom, makeCode, cleanEmail } from './gift.ts'
+import { CAMPAIGN, drawPrizeOrNull, prizeLimit, drawDiscount, drawAtlasMonths, orbitPercent, offerState, expiryFrom, makeCode, cleanEmail } from './gift.ts'
 
 test('odds add up to 100 and the average discount stays near a third', () => {
   assert.equal(CAMPAIGN.odds.reduce((s, o) => s + o[1], 0), 100)
@@ -67,29 +67,18 @@ test('rare prizes: 1x90, 5x80, 5x75, 5x60 and never more, whatever the dice say'
   assert.equal(prizeLimit(40), 0)
 })
 
-test('prizes spread over the days, at a steady pace, never beyond their limit', () => {
-  // 3 steady days of 200 claims/day against the real end date: every prize goes, none twice, and not all on day one
-  for (let run = 0; run < 100; run++) {
+test('all 16 prizes go out within the first 200 claims, exactly their numbers, even with 11 ordinary claims already made', () => {
+  for (let run = 0; run < 300; run++) {
     const awarded: Record<number, number> = {}
     let seed = run + 1
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
-    const start = new Date('2026-12-28T00:00:00+05:30').getTime()
-    const perDay: number[] = [0, 0, 0, 0]
-    for (let i = 0; i < 800; i++) {
-      const now = new Date(start + (i / 800) * 4 * 86_400_000)
-      const left = 16 - Object.values(awarded).reduce((a, b) => a + b, 0)
-      const p = drawPrizeOrNull(rnd(), rnd(), awarded, expectedClaimsLeft(200, now, left))
-      if (p !== null) { awarded[p] = (awarded[p] ?? 0) + 1; perDay[Math.floor(i / 200)]++ }
+    let total = 11 // claims already drawn with no prize
+    for (let i = 0; i < 400; i++, total++) {
+      const p = drawPrizeOrNull(rnd(), rnd(), awarded, CAMPAIGN.prizeWindow - total)
+      if (p !== null) { awarded[p] = (awarded[p] ?? 0) + 1; assert.ok(total < CAMPAIGN.prizeWindow, `run ${run}: prize after the window`) }
     }
-    for (const [percent, n] of CAMPAIGN.prizes) assert.ok((awarded[percent] ?? 0) <= n, `run ${run}: ${percent}% over`)
-    assert.ok(perDay[0] < 16, `run ${run}: all prizes on day one`)
+    for (const [percent, n] of CAMPAIGN.prizes) assert.equal(awarded[percent], n, `run ${run}: ${percent}%`)
   }
-})
-
-test('a quiet day cannot burn the prizes: a claim is a prize at most 1 time in 10', () => {
-  const now = new Date('2026-12-20T10:00:00+05:30')
-  assert.equal(expectedClaimsLeft(0, now, 16), 160)
-  assert.ok(expectedClaimsLeft(300, now, 16) > 160)
 })
 
 test('no prize once all are given out or no claims are expected', () => {
