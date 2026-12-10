@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createHash, randomInt } from 'node:crypto'
 import { sql } from '@/lib/db'
 import { sendGiftCodeEmail } from '@/lib/giftCodeEmail'
-import { CAMPAIGN, cleanEmail, drawAtlasMonths, drawDiscount, drawPrizeOrNull, expectedClaimsLeft, expiryFrom, makeCode, offerState, orbitPercent, prizeLimit } from '@/lib/gift'
+import { CAMPAIGN, cleanEmail, drawAtlasMonths, drawDiscount, drawPrizeOrNull, expiryFrom, makeCode, offerState, orbitPercent, prizeLimit } from '@/lib/gift'
 
 // Year-end gift. GET says whether the offer is open. POST takes an email, draws the discount ON THE SERVER, stores one claim per email
 // and issues a single-use NestLens coupon (nl_coupons, the same row shape NestLens's own Field Notes reward uses) that works for
@@ -97,9 +97,8 @@ export async function POST(req: NextRequest) {
       const given = await sql`SELECT discount_percent::int AS p, count(*)::int AS n FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key} GROUP BY 1` as Array<{ p: number; n: number }>
       const awarded: Record<number, number> = {}
       for (const g of given) { awarded[g.p] = Number(g.n) }
-      const prizesLeft = CAMPAIGN.prizes.reduce((sum, [p, n]) => sum + Math.max(0, n - (awarded[p] ?? 0)), 0)
-      const [{ n: last24 }] = await sql`SELECT count(*)::int AS n FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key} AND created_at > NOW() - INTERVAL '24 hours'`
-      percent = drawPrizeOrNull(rand(), rand(), awarded, expectedClaimsLeft(Number(last24), now, prizesLeft)) ?? drawDiscount(rand())
+      const total = given.reduce((n, g) => n + Number(g.n), 0)
+      percent = drawPrizeOrNull(rand(), rand(), awarded, CAMPAIGN.prizeWindow - total) ?? drawDiscount(rand())
       const limit = prizeLimit(percent)
       const [row] = await sql`
         INSERT INTO website_gift_claims (campaign, email, discount_percent, atlas_months, coupon_code, expires_at, ip_hash)
