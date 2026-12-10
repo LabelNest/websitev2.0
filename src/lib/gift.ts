@@ -6,8 +6,6 @@ export const CAMPAIGN = {
   key: 'year-end-2026',
   /** Codes can be generated until this moment; the link itself stays live and then says the offer has ended. */
   endsAt: '2026-12-31T23:59:59+05:30',
-  /** Total claims for the whole campaign. */
-  cap: 50,
   /** Each code is valid this long from the moment it is generated. */
   codeHours: 48,
   /** Claims allowed from one network address (stops one person using many emails). */
@@ -37,8 +35,17 @@ export function drawDiscount(r: number, odds: ReadonlyArray<readonly [number, nu
 }
 
 /**
- * Rare-prize draw. `awarded` is how many of each prize percent are already taken, `slotsLeft` is how many claims remain before the cap.
- * Each claim is a prize with chance (prizes left / claims left), so the prizes land evenly at random and none is left over at the end.
+ * How many more claims to expect before the offer ends: the last 24 hours' pace carried to the end date, but never fewer than
+ * 10 per prize still unclaimed, so one quiet day cannot burn the prizes at once (a claim is a prize at most 1 time in 10).
+ */
+export function expectedClaimsLeft(claimsLast24h: number, now: Date, prizesLeft: number, endsAt: string = CAMPAIGN.endsAt): number {
+  const hoursLeft = Math.max(0, (new Date(endsAt).getTime() - now.getTime()) / 3_600_000)
+  return Math.max(prizesLeft * 10, (claimsLast24h / 24) * hoursLeft)
+}
+
+/**
+ * Rare-prize draw. `awarded` is how many of each prize percent are already taken, `slotsLeft` is how many more claims are expected before the end date.
+ * Each claim is a prize with chance (prizes left / claims still expected), so the prizes spread out at random across the whole period.
  * Returns the prize percent, or null for an ordinary draw. r1 decides prize or not, r2 picks which prize (weighted by how many are left).
  */
 export function drawPrizeOrNull(r1: number, r2: number, awarded: Readonly<Record<number, number>>, slotsLeft: number, prizes: ReadonlyArray<readonly [number, number]> = CAMPAIGN.prizes): number | null {
@@ -70,9 +77,8 @@ export function orbitPercent(percent: number): number {
 
 export type OfferState = 'open' | 'ended' | 'full'
 
-export function offerState(now: Date, claimed: number): OfferState {
+export function offerState(now: Date): OfferState {
   if (now.getTime() > new Date(CAMPAIGN.endsAt).getTime()) return 'ended'
-  if (claimed >= CAMPAIGN.cap) return 'full'
   return 'open'
 }
 

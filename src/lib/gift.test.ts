@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { CAMPAIGN, drawPrizeOrNull, prizeLimit, drawDiscount, drawAtlasMonths, orbitPercent, offerState, expiryFrom, makeCode, cleanEmail } from './gift.ts'
+import { CAMPAIGN, drawPrizeOrNull, expectedClaimsLeft, prizeLimit, drawDiscount, drawAtlasMonths, orbitPercent, offerState, expiryFrom, makeCode, cleanEmail } from './gift.ts'
 
 test('odds add up to 100 and the average discount stays near a third', () => {
   assert.equal(CAMPAIGN.odds.reduce((s, o) => s + o[1], 0), 100)
@@ -38,12 +38,10 @@ test('Orbit Launch is capped at 30%', () => {
   assert.equal(orbitPercent(50), 30)
 })
 
-test('offer state: open until the end date or the cap, then says so', () => {
-  assert.equal(offerState(new Date('2026-12-08T10:00:00Z'), 0), 'open')
-  assert.equal(offerState(new Date('2026-12-08T10:00:00Z'), 49), 'open')
-  assert.equal(offerState(new Date('2026-12-08T10:00:00Z'), 50), 'full')
-  assert.equal(offerState(new Date('2026-12-31T18:29:59Z'), 3), 'open') // 23:59:59 IST
-  assert.equal(offerState(new Date('2026-12-31T18:30:01Z'), 3), 'ended')
+test('offer state: open until the end date, then says so (no cap on the number of claims)', () => {
+  assert.equal(offerState(new Date('2026-12-08T10:00:00Z')), 'open')
+  assert.equal(offerState(new Date('2026-12-31T18:29:59Z')), 'open') // 23:59:59 IST
+  assert.equal(offerState(new Date('2026-12-31T18:30:01Z')), 'ended')
 })
 
 test('a code lasts 48 hours from generation', () => {
@@ -67,22 +65,36 @@ test('rare prizes: 1x90, 5x80, 5x75, 5x60 and never more, whatever the dice say'
   assert.deepEqual(CAMPAIGN.prizes, [[90, 1], [80, 5], [75, 5], [60, 5]])
   assert.equal(prizeLimit(90), 1)
   assert.equal(prizeLimit(40), 0)
-  // simulate whole campaigns: the cap is 50 claims, every prize must be handed out exactly its number of times
-  for (let run = 0; run < 200; run++) {
+})
+
+test('prizes spread over the days, at a steady pace, never beyond their limit', () => {
+  // 3 steady days of 200 claims/day against the real end date: every prize goes, none twice, and not all on day one
+  for (let run = 0; run < 100; run++) {
     const awarded: Record<number, number> = {}
     let seed = run + 1
     const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
-    for (let claimed = 0; claimed < CAMPAIGN.cap; claimed++) {
-      const p = drawPrizeOrNull(rnd(), rnd(), awarded, CAMPAIGN.cap - claimed)
-      if (p !== null) awarded[p] = (awarded[p] ?? 0) + 1
+    const start = new Date('2026-12-28T00:00:00+05:30').getTime()
+    const perDay: number[] = [0, 0, 0, 0]
+    for (let i = 0; i < 800; i++) {
+      const now = new Date(start + (i / 800) * 4 * 86_400_000)
+      const left = 16 - Object.values(awarded).reduce((a, b) => a + b, 0)
+      const p = drawPrizeOrNull(rnd(), rnd(), awarded, expectedClaimsLeft(200, now, left))
+      if (p !== null) { awarded[p] = (awarded[p] ?? 0) + 1; perDay[Math.floor(i / 200)]++ }
     }
-    for (const [percent, n] of CAMPAIGN.prizes) assert.equal(awarded[percent], n, `run ${run}: ${percent}%`)
+    for (const [percent, n] of CAMPAIGN.prizes) assert.ok((awarded[percent] ?? 0) <= n, `run ${run}: ${percent}% over`)
+    assert.ok(perDay[0] < 16, `run ${run}: all prizes on day one`)
   }
 })
 
-test('no prize once all are given out or no claims are left', () => {
+test('a quiet day cannot burn the prizes: a claim is a prize at most 1 time in 10', () => {
+  const now = new Date('2026-12-20T10:00:00+05:30')
+  assert.equal(expectedClaimsLeft(0, now, 16), 160)
+  assert.ok(expectedClaimsLeft(300, now, 16) > 160)
+})
+
+test('no prize once all are given out or no claims are expected', () => {
   assert.equal(drawPrizeOrNull(0, 0, { 90: 1, 80: 5, 75: 5, 60: 5 }, 10), null)
   assert.equal(drawPrizeOrNull(0, 0, {}, 0), null)
-  assert.equal(drawPrizeOrNull(0, 0, {}, 16), 90) // as many prizes left as claims left: every claim is a prize, the first tier in the list
+  assert.equal(drawPrizeOrNull(0, 0, {}, 16), 90)
   assert.equal(drawPrizeOrNull(0.99, 0, {}, 400), null)
 })
