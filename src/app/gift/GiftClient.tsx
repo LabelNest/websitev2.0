@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import GiftScene, { type SceneHandle } from './GiftScene'
 
-interface Result { emailed?: boolean; percent: number; orbitPercent: number; atlasMonths: number; code: string; expiresAt: string; expired: boolean }
+interface Result { emailed?: boolean; rare?: number; percent: number; orbitPercent: number; atlasMonths: number; code: string; expiresAt: string; expired: boolean }
 type View = 'checking' | 'ready' | 'working' | 'result' | 'ended' | 'full' | 'error'
 
 const IST: Intl.DateTimeFormatOptions = { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }
@@ -118,7 +118,7 @@ export default function GiftClient() {
             {!open && (
               <>
                 <h1 className="g-title">Your year-end gift is inside.</h1>
-                <p className="g-sub">Every person who opens it gets a discount. It is a surprise, and it is random: somewhere between 25% and 50% off.</p>
+                <p className="g-sub">Every person who opens it gets a discount. It is a surprise, and it is random: most gifts are 25% to 50% off, and a very few people win something far bigger.</p>
                 {shaking && shown !== null ? (
                   <div className="g-roll">{shown}<small>%</small></div>
                 ) : (
@@ -138,6 +138,16 @@ export default function GiftClient() {
 
             {open && res && (
               <div className="g-result">
+                {res.rare ? (
+                  <div className="g-rare" role="status">
+                    <div className="g-rare-tag">{res.rare === 1 ? 'One winner. Only you.' : `Only ${res.rare} people get this`}</div>
+                    <div className="g-rare-txt">
+                      {res.rare === 1
+                        ? 'Out of everyone who opens this gift, exactly one person gets 90% off. You are that person. Nobody else will see this number.'
+                        : `Out of everyone who opens this gift, only ${res.rare} people get ${res.percent}% off. You are one of them. Most people get 25% to 50%.`}
+                    </div>
+                  </div>
+                ) : null}
                 <h1 className="g-title big">You got <span className="g-hot">{res.percent}% off</span>.</h1>
                 {res.expired ? (
                   <p className="g-sub">This code ({res.code}) has expired. Each code lasts 48 hours. <Link className="g-link" href="/contact">Get in touch</Link> if you would like to talk.</p>
@@ -255,6 +265,9 @@ const CSS = `
 @keyframes spin{to{transform:rotate(360deg)}}
 .g-gift.open .g-glow,.g-gift.open .g-rays{opacity:1}
 .g-box,.g-lid{position:absolute}
+.g-rare{margin:6px auto 4px;max-width:480px;padding:14px 18px;border-radius:16px;border:2px solid #ffd166;background:linear-gradient(135deg,rgba(255,209,102,.22),rgba(255,111,177,.18));box-shadow:0 0 38px rgba(255,209,102,.45);animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.g-rare-tag{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(18px,3.4vw,24px);letter-spacing:.04em;text-transform:uppercase;color:#ffd166}
+.g-rare-txt{font-size:14.5px;line-height:1.6;color:#fff;margin-top:6px}
 .g-result{animation:fadeUp .9s .3s both}
 .g-card{position:relative;margin:16px 0 0;padding:22px 22px 18px;border-radius:18px;text-align:center;border:2px solid transparent;background:linear-gradient(#0e123c,#0e123c) padding-box,conic-gradient(from var(--a,0deg),#ffd166,#ff6fb1,#8f5bff,#3be8b0,#ffd166) border-box;animation:rot 4s linear infinite}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}

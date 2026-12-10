@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { CAMPAIGN, drawDiscount, drawAtlasMonths, orbitPercent, offerState, expiryFrom, makeCode, cleanEmail } from './gift.ts'
+import { CAMPAIGN, drawPrizeOrNull, prizeLimit, drawDiscount, drawAtlasMonths, orbitPercent, offerState, expiryFrom, makeCode, cleanEmail } from './gift.ts'
 
 test('odds add up to 100 and the average discount stays near a third', () => {
   assert.equal(CAMPAIGN.odds.reduce((s, o) => s + o[1], 0), 100)
@@ -61,4 +61,28 @@ test('email cleaning', () => {
   assert.equal(cleanEmail('  Founder@Example.COM '), 'founder@example.com')
   assert.equal(cleanEmail('nope'), null)
   assert.equal(cleanEmail(42), null)
+})
+
+test('rare prizes: 1x90, 5x80, 5x75, 5x60 and never more, whatever the dice say', () => {
+  assert.deepEqual(CAMPAIGN.prizes, [[90, 1], [80, 5], [75, 5], [60, 5]])
+  assert.equal(prizeLimit(90), 1)
+  assert.equal(prizeLimit(40), 0)
+  // simulate whole campaigns: the cap is 50 claims, every prize must be handed out exactly its number of times
+  for (let run = 0; run < 200; run++) {
+    const awarded: Record<number, number> = {}
+    let seed = run + 1
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
+    for (let claimed = 0; claimed < CAMPAIGN.cap; claimed++) {
+      const p = drawPrizeOrNull(rnd(), rnd(), awarded, CAMPAIGN.cap - claimed)
+      if (p !== null) awarded[p] = (awarded[p] ?? 0) + 1
+    }
+    for (const [percent, n] of CAMPAIGN.prizes) assert.equal(awarded[percent], n, `run ${run}: ${percent}%`)
+  }
+})
+
+test('no prize once all are given out or no claims are left', () => {
+  assert.equal(drawPrizeOrNull(0, 0, { 90: 1, 80: 5, 75: 5, 60: 5 }, 10), null)
+  assert.equal(drawPrizeOrNull(0, 0, {}, 0), null)
+  assert.equal(drawPrizeOrNull(0, 0, {}, 16), 90) // as many prizes left as claims left: every claim is a prize, the first tier in the list
+  assert.equal(drawPrizeOrNull(0.99, 0, {}, 400), null)
 })

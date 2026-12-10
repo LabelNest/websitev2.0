@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createHash, randomInt } from 'node:crypto'
 import { sql } from '@/lib/db'
 import { sendGiftCodeEmail } from '@/lib/giftCodeEmail'
-import { CAMPAIGN, cleanEmail, drawAtlasMonths, drawDiscount, expiryFrom, makeCode, offerState, orbitPercent } from '@/lib/gift'
+import { CAMPAIGN, cleanEmail, drawAtlasMonths, drawDiscount, drawPrizeOrNull, expiryFrom, makeCode, offerState, orbitPercent, prizeLimit } from '@/lib/gift'
 
 // Year-end gift. GET says whether the offer is open. POST takes an email, draws the discount ON THE SERVER, stores one claim per email
 // and issues a single-use NestLens coupon (nl_coupons, the same row shape NestLens's own Field Notes reward uses) that works for
@@ -25,6 +25,8 @@ function shape(c: Claim) {
     state: 'ok' as const,
     percent,
     orbitPercent: orbitPercent(percent),
+    /** Set only for the rare prizes: how many people in the whole round get this exact discount. Drives the "only N" banner. */
+    rare: prizeLimit(percent) > 0 ? prizeLimit(percent) : undefined,
     atlasMonths: Number(c.atlas_months),
     code: c.coupon_code,
     expiresAt: new Date(c.expires_at).toISOString(),
@@ -38,7 +40,7 @@ async function emailCode(email: string, c: Claim): Promise<boolean> {
   try {
     const [row] = await sql`SELECT email_sent_at FROM website_gift_claims WHERE id = ${c.id}` as Array<{ email_sent_at: string | null }>
     if (row?.email_sent_at) return true
-    const ok = await sendGiftCodeEmail(email, { code: c.coupon_code, percent: Number(c.discount_percent), atlasMonths: Number(c.atlas_months), expiresAt: new Date(c.expires_at) })
+    const ok = await sendGiftCodeEmail(email, { code: c.coupon_code, percent: Number(c.discount_percent), atlasMonths: Number(c.atlas_months), expiresAt: new Date(c.expires_at), rare: prizeLimit(Number(c.discount_percent)) || undefined })
     if (ok) await sql`UPDATE website_gift_claims SET email_sent_at = NOW() WHERE id = ${c.id}`
     return ok
   } catch {
@@ -84,7 +86,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ state: 'limit', error: 'Too many claims from this connection. Please try again from another network, or write to us.' }, { status: 429 })
     }
 
-    const percent = drawDiscount(rand())
     const atlasMonths = drawAtlasMonths(rand())
     const expires = expiryFrom(now)
     let code = makeCode(Array.from({ length: 6 }, rand))
@@ -94,13 +95,30 @@ export async function POST(req: NextRequest) {
       code = makeCode(Array.from({ length: 6 }, rand))
     }
 
-    // The cap is checked inside the insert itself, so two people arriving at once cannot both take the last place.
-    const [claim] = await sql`
-      INSERT INTO website_gift_claims (campaign, email, discount_percent, atlas_months, coupon_code, expires_at, ip_hash)
-      SELECT ${CAMPAIGN.key}, ${email}, ${percent}::int, ${atlasMonths}::int, ${code}, ${expires.toISOString()}::timestamptz, ${ipHash}
-      WHERE (SELECT count(*) FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key}) < ${CAMPAIGN.cap}
-      ON CONFLICT (campaign, email) DO NOTHING
-      RETURNING id, discount_percent, atlas_months, coupon_code, expires_at` as Claim[]
+    // The rare prizes (90/80/75/60%) are drawn against what has already been given out. The cap AND each prize's limit are checked inside the
+    // insert itself, so two people arriving at once cannot both take the last place or the only 90%. If the insert loses such a race the draw is redone.
+    let claim: Claim | undefined
+    let percent = 0
+    for (let attempt = 0; attempt < 4 && !claim; attempt++) {
+      const given = await sql`SELECT discount_percent::int AS p, count(*)::int AS n FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key} GROUP BY 1` as Array<{ p: number; n: number }>
+      const awarded: Record<number, number> = {}
+      let total = 0
+      for (const g of given) { awarded[g.p] = Number(g.n); total += Number(g.n) }
+      percent = drawPrizeOrNull(rand(), rand(), awarded, CAMPAIGN.cap - total) ?? drawDiscount(rand())
+      const limit = prizeLimit(percent)
+      const [row] = await sql`
+        INSERT INTO website_gift_claims (campaign, email, discount_percent, atlas_months, coupon_code, expires_at, ip_hash)
+        SELECT ${CAMPAIGN.key}, ${email}, ${percent}::int, ${atlasMonths}::int, ${code}, ${expires.toISOString()}::timestamptz, ${ipHash}
+        WHERE (SELECT count(*) FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key}) < ${CAMPAIGN.cap}
+          AND (${limit}::int = 0 OR (SELECT count(*) FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key} AND discount_percent = ${percent}::int) < ${limit}::int)
+        ON CONFLICT (campaign, email) DO NOTHING
+        RETURNING id, discount_percent, atlas_months, coupon_code, expires_at` as Claim[]
+      claim = row
+      if (!claim) {
+        const [again] = await sql`SELECT 1 AS x FROM website_gift_claims WHERE campaign = ${CAMPAIGN.key} AND email = ${email} LIMIT 1`
+        if (again || (await claimedCount()) >= CAMPAIGN.cap) break
+      }
+    }
     if (!claim) {
       const [again] = await sql`
         SELECT id, discount_percent, atlas_months, coupon_code, expires_at FROM website_gift_claims
