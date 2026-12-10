@@ -1,5 +1,5 @@
 // The email that carries a person's gift code. Sent from the no-reply mailbox through Access Admin's bulk mail route (Microsoft 365).
-export interface GiftCodeMail { code: string; percent: number; atlasMonths: number; expiresAt: Date }
+export interface GiftCodeMail { code: string; percent: number; atlasMonths: number; expiresAt: Date; rare?: number }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string)
 const when = (d: Date) => d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) + ' IST'
@@ -8,6 +8,9 @@ export const GIFT_CODE_SUBJECT = 'Your LabelNest gift code'
 
 export function giftCodeHtml(m: GiftCodeMail): string {
   const F = "font-family:'Segoe UI',Helvetica,Arial,sans-serif;"
+  const rareLine = m.rare ? (m.rare === 1
+    ? 'One winner. Only you. Out of everyone who opens this gift, exactly one person gets 90% off, and it is you.'
+    : `Only ${m.rare} people get ${m.percent}% off. You are one of them. Most people get 25% to 50%.`) : ''
   const bonus = m.atlasMonths > 0 ? ` Plus ${m.atlasMonths} extra month${m.atlasMonths === 1 ? '' : 's'} on Atlas.` : ''
   return `<!doctype html><html><body style="margin:0;padding:0;background:#0b1030;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b1030;"><tr><td align="center" style="padding:28px 14px;">
@@ -16,6 +19,7 @@ export function giftCodeHtml(m: GiftCodeMail): string {
   <div style="${F}font-size:13px;letter-spacing:3px;color:#ffd166;text-transform:uppercase;">LabelNest &nbsp;·&nbsp; Year-end gift</div>
   <div style="${F}font-size:30px;font-weight:800;color:#ffffff;margin-top:14px;">You got ${m.percent}% off.</div>
 </td></tr>
+${rareLine ? `<tr><td align="center" style="background:#ffd166;padding:14px 26px;${F}font-size:16px;font-weight:800;color:#1a1340;line-height:1.5;">${esc(rareLine)}</td></tr>` : ''}
 <tr><td align="center" style="padding:30px 30px 8px;${F}color:#e6e9ff;font-size:16px;line-height:1.6;">
   Here is your code. Keep this email, it is the only place we send it.
   <div style="margin:22px 0 10px;background:#1c2360;border:2px dashed #ffd166;border-radius:14px;padding:18px;${F}font-size:30px;font-weight:800;letter-spacing:3px;color:#ffd166;">${esc(m.code)}</div>

@@ -14,6 +14,9 @@ export const CAMPAIGN = {
   perIpCap: 3,
   /** [percent off, chance in %]. Weighted to the low end; chances add up to 100. */
   odds: [[25, 40], [30, 25], [35, 15], [40, 10], [45, 6], [50, 4]] as ReadonlyArray<readonly [number, number]>,
+  /** Rare prizes: [percent off, how many people in the whole campaign get it]. Hard limits, enforced in the database insert. They are spread
+   *  at random across the remaining claims (see drawPrizeOrNull), so all of them are handed out by the time the cap is reached. */
+  prizes: [[90, 1], [80, 5], [75, 5], [60, 5]] as ReadonlyArray<readonly [number, number]>,
   /** The Ascent plan key the coupon works on in NestLens checkout. */
   planKeys: ['founder_paid_solo'] as readonly string[],
   /** Orbit Launch never gets more than this. */
@@ -31,6 +34,29 @@ export function drawDiscount(r: number, odds: ReadonlyArray<readonly [number, nu
     x -= chance
   }
   return odds[odds.length - 1][0]
+}
+
+/**
+ * Rare-prize draw. `awarded` is how many of each prize percent are already taken, `slotsLeft` is how many claims remain before the cap.
+ * Each claim is a prize with chance (prizes left / claims left), so the prizes land evenly at random and none is left over at the end.
+ * Returns the prize percent, or null for an ordinary draw. r1 decides prize or not, r2 picks which prize (weighted by how many are left).
+ */
+export function drawPrizeOrNull(r1: number, r2: number, awarded: Readonly<Record<number, number>>, slotsLeft: number, prizes: ReadonlyArray<readonly [number, number]> = CAMPAIGN.prizes): number | null {
+  const left = prizes.map(([percent, n]) => [percent, Math.max(0, n - (awarded[percent] ?? 0))] as const)
+  const totalLeft = left.reduce((s, p) => s + p[1], 0)
+  if (totalLeft <= 0 || slotsLeft <= 0) return null
+  if (Math.min(Math.max(r1, 0), 0.999999999) * slotsLeft >= totalLeft) return null
+  let x = Math.min(Math.max(r2, 0), 0.999999999) * totalLeft
+  for (const [percent, n] of left) {
+    if (x < n) return percent
+    x -= n
+  }
+  return null
+}
+
+/** How many people in the whole campaign get this prize percent (0 for an ordinary discount). */
+export function prizeLimit(percent: number): number {
+  return CAMPAIGN.prizes.find(([p]) => p === percent)?.[1] ?? 0
 }
 
 export function drawAtlasMonths(r: number, range: readonly [number, number] = CAMPAIGN.atlasMonths): number {
