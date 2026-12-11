@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { getBriefings, getLegalDocuments, getTeamMembers } from '@/lib/db'
 import { ANNOUNCEMENTS } from '@/lib/announcements'
 import { publicReviews, SECTIONS } from '@/lib/annualReviews'
-import { HAS_CLIENTS } from '@/lib/clients'
+import { PARTNERS } from '@/lib/partners'
 import { DEMOS } from '@/lib/demos'
 import { getTeamData } from '@/lib/team-feed'
 
@@ -50,7 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/demo/guide`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
     ...DEMOS.map((d) => ({ url: `${baseUrl}/demo/${d.slug}`, lastModified: new Date(d.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${baseUrl}/partners`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    ...(HAS_CLIENTS ? [{ url: `${baseUrl}/clients`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 }] : []),
+    { url: `${baseUrl}/partners-and-clients`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    ...PARTNERS.map((p) => ({ url: `${baseUrl}/partners-and-clients/${p.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/about/ankit`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/team`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
