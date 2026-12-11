@@ -110,7 +110,7 @@ const FAQ: [string, string][] = [
   ['Does it give out people’s contact details?', 'Never. People search returns names, firms, titles and locations, not emails or phone numbers. Bank details in Orbit finance are never shown either.'],
   ['What does NestLens keep?', 'That you connected an assistant, a hashed sign-in token, and a call log of which tool ran, when and whether it worked. We do not store your questions or the answers. Your assistant’s provider handles the conversation under its own terms.'],
   ['How do I remove it?', 'In NestLens, open Settings, then Security, then Connected assistants, and press Remove. It stops working at once. You can also remove it inside the assistant.'],
-  ['Which assistants work?', 'Claude and ChatGPT work today. Gemini works too and is in beta. Each assistant changes its connector menus often, so the setup page walks through the current steps.'],
+  ['Which assistants work?', 'We have tested Claude, ChatGPT and Gemini. Claude and ChatGPT work today, and Gemini works and is in beta. NestLens uses MCP, the open standard, so other assistants that support remote connectors may work too, but we have not tested them. Menus change often, so the setup page walks through the current steps.'],
 ]
 
 export default function NestLensConnectLaunch() {
@@ -142,7 +142,7 @@ export default function NestLensConnectLaunch() {
           <div className="ln-wrap">
             <div className="cn-count">
               <div><div className="n">47 → 92</div><div className="l">tools, from the first release to today</div></div>
-              <div><div className="n">3</div><div className="l">assistants: Claude, ChatGPT and Gemini</div></div>
+              <div><div className="n">3</div><div className="l">assistants tested: Claude, ChatGPT and Gemini</div></div>
               <div><div className="n">6</div><div className="l">NestLens products inside your assistant</div></div>
               <div><div className="n">0</div><div className="l">contact details shared, and nothing it can change</div></div>
               <div><div className="n">120+</div><div className="l">automated checks on every change</div></div>
@@ -228,7 +228,7 @@ export default function NestLensConnectLaunch() {
               <CopyLink text={ENDPOINT} label="Copy address" copiedLabel="Address copied" />
               <a className="ln-btn" href={CONNECT_URL} target="_blank" rel="noopener noreferrer">Step-by-step for each assistant</a>
             </div>
-            <p style={{ fontSize: 13.5, color: 'var(--text3)', marginTop: 16, maxWidth: '46em' }}>Assistants change their connector menus often, and some plans do not offer custom connectors. The setup page keeps the current steps for Claude, ChatGPT and Gemini. Gemini is in beta.</p>
+            <p style={{ fontSize: 13.5, color: 'var(--text3)', marginTop: 16, maxWidth: '46em' }}>Built on MCP, the open standard for connecting assistants to data. If your assistant supports remote connectors, you can try the same address. We have tested Claude, ChatGPT and Gemini (beta). Assistants change their connector menus often, and some plans do not offer custom connectors, so the setup page keeps the current steps.</p>
           </div>
         </section>
 
