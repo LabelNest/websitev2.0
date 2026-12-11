@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 // The menu bar. Two large dropdowns (Products, Who it is for) say what each product works with,
 // because how they connect is the point of NestLens. Fixed 64px high, so page content keeps its 64px top padding.
 
-type Menu = 'products' | 'who' | 'research' | 'company' | null
+type Menu = 'products' | 'who' | 'company' | null
 
 const PRODUCTS = [
   { name: 'Atlas', text: 'Reviewed data on funds, companies and people.', works: 'Feeds Command, Ascent, Orbit', href: '/nestlens/intelligence' },
@@ -35,17 +35,15 @@ const WHO = [
   { name: 'I buy or sell data', text: 'Verified sellers, escrow, quality scores.', uses: 'Exchange', href: '/who-we-serve/exchange' },
 ]
 
-const RESEARCH = [
-  { name: 'Announcements', href: '/announcements' },
-  { name: 'Briefings and newsletters', href: '/briefings' },
-  { name: 'Research reports', href: '/reports' },
-  { name: 'Observatory', href: '/nestlens/intelligence/observatory' },
-]
-
 const COMPANY = [
   { name: 'About', href: '/about' },
   { name: 'Team', href: '/team' },
   { name: 'Careers', href: '/careers' },
+  { name: 'Pricing', href: '/nestlens/pricing' },
+  { name: 'Announcements', href: '/announcements' },
+  { name: 'Briefings and newsletters', href: '/briefings' },
+  { name: 'Research reports', href: '/reports' },
+  { name: 'Observatory', href: '/nestlens/intelligence/observatory' },
 ]
 
 const CSS = `
@@ -131,14 +129,9 @@ export default function Nav() {
             <li><button className={`nv-btn ${open === 'products' || is('/nestlens') ? 'nv-on' : ''}`} onClick={() => toggle('products')} aria-expanded={open === 'products'}>Products {chev}</button></li>
             <li><button className={`nv-btn ${open === 'who' || is('/who-we-serve') ? 'nv-on' : ''}`} onClick={() => toggle('who')} aria-expanded={open === 'who'}>Who it is for {chev}</button></li>
             <li><Link href="/ecosystem" className={`nv-link ${is('/ecosystem') ? 'nv-on' : ''}`}>How it connects</Link></li>
-            <li><Link href="/nestlens/pricing" className={`nv-link ${is('/nestlens/pricing') ? 'nv-on' : ''}`}>Pricing</Link></li>
-            <li style={{ position: 'relative' }}>
-              <button className={`nv-btn ${open === 'research' || is('/briefings') || is('/reports') ? 'nv-on' : ''}`} onClick={() => toggle('research')} aria-expanded={open === 'research'}>Research {chev}</button>
-              {open === 'research' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{RESEARCH.map((r) => <Link key={r.href} href={r.href}>{r.name}</Link>)}</div>}
-            </li>
             <li><Link href="/partners-and-clients" className={`nv-link ${is('/partners-and-clients') || is('/partners') ? 'nv-on' : ''}`}>Partners &amp; Clients</Link></li>
             <li style={{ position: 'relative' }}>
-              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
+              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/nestlens/pricing') || is('/announcements') || is('/briefings') || is('/reports') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
               {open === 'company' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{COMPANY.map((r) => <Link key={r.href} href={r.href}>{r.name}</Link>)}</div>}
             </li>
           </ul>

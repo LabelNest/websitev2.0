@@ -32,6 +32,90 @@ export interface Announcement {
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    slug: 'labelnest-sst-strategic-partnership',
+    title: 'LabelNest and Soft Skill Technology partner to help founders build and get investor ready',
+    summary:
+      'LabelNest and Soft Skill Technology sign a strategic partnership: technology roadmaps, MVPs and Fractional CTO advice with investor-ready data rooms and readiness support for startups.',
+    date: '2026-12-11',
+    tag: 'Strategic Partnership',
+    readTime: '3 min read',
+    social: `LabelNest and Soft Skill Technology (SST) have signed a strategic partnership to help founders build and get investor ready.
+
+SST brings technology: roadmaps, MVP development and Fractional CTO advisory.
+LabelNest brings investment readiness: investor-ready data rooms, readiness scoring and ecosystem connections through NestLens.
+
+Together we will introduce founders and incubators to the right help at the right stage, from building the product to preparing for investors. Introductions happen only with the consent of the person being introduced.
+
+Read more: ${SITE_URL}/announcements/labelnest-sst-strategic-partnership
+
+#StrategicPartnership #LabelNest #SST #StartupEcosystem #VentureTechnology #StartupGrowth`,
+    body: [
+      { t: 'lead', text: 'Bengaluru and Nagpur, 11 December 2026. LabelNest India Private Limited and Soft Skill Technology (OPC) Private Limited (SST) have signed a strategic partnership to support startups, founders, incubators and the wider entrepreneurial ecosystem.' },
+      { t: 'p', text: 'SST brings technology: roadmaps, MVP development and Fractional CTO advisory. LabelNest brings investment readiness: investor-ready data rooms, readiness scoring and ecosystem connections through its NestLens platform. Together, the two companies will introduce founders and incubators to the right help at the right stage, from building the product to preparing for investors.' },
+      { t: 'h2', text: 'About Soft Skill Technology (SST)' },
+      { t: 'p', text: 'SST bridges the gap between ambitious startup vision and scalable technology execution. As a dedicated Venture Technology Partner for founders, incubators and venture networks, SST delivers strategic technology roadmaps, architecture validation, MVP-to-scale engineering and Fractional CTO advisory. It helps turn early-stage concepts into market-ready, fundable ventures. SST is based in Nagpur, Maharashtra.' },
+      { t: 'h2', text: 'About LabelNest and NestLens' },
+      { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform brings together:' },
+      {
+        t: 'cards',
+        items: [
+          { title: 'Ascent', text: 'Investment-readiness support for startups, with an investor-ready data room and a readiness score.' },
+          { title: 'Connect', text: 'A way for startups to reach relevant investors and ecosystem stakeholders.' },
+          { title: 'Atlas', text: 'A database of funds, limited partners and ecosystem builders.' },
+          { title: 'Orbit', text: 'Cohort management for incubators and programmes.' },
+        ],
+      },
+      { t: 'p', text: 'LabelNest works with incubators and their portfolio startups, and with fund managers and investors.' },
+      { t: 'h2', text: 'What the partnership covers' },
+      { t: 'p', text: "Each company supports the other's startup network, subject to service terms and availability." },
+      {
+        t: 'compare',
+        left: {
+          title: 'SST supports with',
+          bullets: [
+            'Technical due diligence and technology assessments',
+            'Product development and technology consulting',
+            'Technology roadmap planning and execution support',
+            'Fractional CTO services and technical advisory',
+            'Technical workshops and mentoring sessions for startups and incubators',
+          ],
+        },
+        right: {
+          title: 'LabelNest supports with',
+          bullets: [
+            'Access to relevant NestLens solutions: Ascent, Connect, Atlas and Orbit',
+            'Fundraising-readiness support and investor-ready data rooms',
+            'Connections with relevant investors and ecosystem stakeholders, where appropriate',
+            'Ecosystem networking, partnership opportunities and programme participation',
+          ],
+        },
+      },
+      { t: 'h2', text: 'How it works' },
+      { t: 'p', text: 'The partnership runs on introductions, not obligations.' },
+      {
+        t: 'ul',
+        items: [
+          'Introductions. Each company introduces startups, founders, incubators and other organisations to the other where there is a fit.',
+          'Consent first. Introductions go ahead only with the consent of the person or company being introduced.',
+          'Direct engagements. Scope, pricing and delivery for any project are agreed directly between the service provider and the startup or incubator.',
+          'No guarantees. Neither company guarantees that an introduction leads to a sale, engagement or investment.',
+        ],
+      },
+      { t: 'h2', text: 'Who it is for' },
+      {
+        t: 'ul',
+        items: [
+          'Founders who need help building a product or getting ready for investors.',
+          'Incubators and programmes that want technology support and readiness tools for their startups.',
+          'Investors and venture networks who want to see startups that are prepared and well documented.',
+        ],
+      },
+      { t: 'h2', text: 'Get in touch' },
+      { t: 'p', text: 'Founders, incubators and investors who want to know how this works can write to LabelNest at ankit@labelnest.in.' },
+    ],
+    cta: { title: 'Meet our partners', text: 'See SST and the other organisations LabelNest builds with.', label: 'Partners and clients', href: '/partners-and-clients/soft-skill-technology' },
+  },
+  {
     slug: 'atlas-what-you-can-do',
     title: 'Atlas is open for business: private markets intelligence, built around the job you need done',
     summary:
@@ -60,13 +144,13 @@ What it offers, the screens and the plans: ${SITE_URL}/announcements/atlas-what-
   },
   {
     slug: 'strategic-technology-product-growth-partnership',
-    title: 'LabelNest announces a Strategic Technology, Product & Growth Partnership with an emerging multi-sector venture',
+    title: 'LabelNest announces a Strategic Partnership with a Stealth Company',
     summary:
       'LabelNest is partnering with an emerging venture building across Education, Healthcare and Financial Services, with a longer-term ambition to expand into Investment Banking and Private Markets. LabelNest contributes product development, technology infrastructure, sales execution and channel distribution.',
     date: '2026-11-08',
     tag: 'Partnership',
     readTime: '7 min read',
-    social: `LabelNest announces a Strategic Partnership with an Emerging Multi-Sector Venture
+    social: `LabelNest announces a Strategic Partnership with a Stealth Company
 
 LabelNest is entering a strategic partnership with an emerging venture building across Education, Healthcare and Financial Services, with a longer-term ambition to expand into Investment Banking and Private Markets.
 
