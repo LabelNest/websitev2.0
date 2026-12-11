@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { HAS_CLIENTS } from '@/lib/clients'
 
 // The menu bar. Two large dropdowns (Products, Who it is for) say what each product works with,
 // because how they connect is the point of NestLens. Fixed 64px high, so page content keeps its 64px top padding.
@@ -46,13 +45,7 @@ const RESEARCH = [
 const COMPANY = [
   { name: 'About', href: '/about' },
   { name: 'Team', href: '/team' },
-  { name: 'Founder', href: '/about/ankit' },
   { name: 'Careers', href: '/careers' },
-  { name: 'Managed services', href: '/services' },
-  { name: 'Partner with us', href: '/partners' },
-  { name: 'Demo and Guides', href: '/demo' },
-  ...(HAS_CLIENTS ? [{ name: 'Trusted by', href: '/clients' }] : []),
-  { name: 'Contact', href: '/contact' },
 ]
 
 const CSS = `
@@ -143,15 +136,15 @@ export default function Nav() {
               <button className={`nv-btn ${open === 'research' || is('/briefings') || is('/reports') ? 'nv-on' : ''}`} onClick={() => toggle('research')} aria-expanded={open === 'research'}>Research {chev}</button>
               {open === 'research' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{RESEARCH.map((r) => <Link key={r.href} href={r.href}>{r.name}</Link>)}</div>}
             </li>
+            <li><Link href="/partners-and-clients" className={`nv-link ${is('/partners-and-clients') || is('/partners') ? 'nv-on' : ''}`}>Partners &amp; Clients</Link></li>
             <li style={{ position: 'relative' }}>
-              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/demo') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
+              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
               {open === 'company' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{COMPANY.map((r) => <Link key={r.href} href={r.href}>{r.name}</Link>)}</div>}
             </li>
           </ul>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
             <a className="nv-link nv-desk" href="https://nestlens.labelnest.in" style={{ fontSize: 14.5 }}>NestLens</a>
-            <Link className="nv-link nv-desk" href="/partners#register" style={{ fontSize: 14.5 }}>Become a partner</Link>
             <Link className="nv-cta nv-desk" href="/contact">Talk to us</Link>
             <button className="nv-btn nv-m" onClick={() => setMobile((m) => !m)} aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} style={{ width: 44, height: 44, justifyContent: 'center', marginRight: -10 }}>
               {mobile
@@ -213,11 +206,10 @@ export default function Nav() {
             <Link href="/briefings" className="row">Research</Link>
             <Link href="/about" className="row">Company</Link>
             <Link href="/careers" className="row">Careers</Link>
-            <Link href="/demo" className="row">Demo and Guides</Link>
+            <Link href="/partners-and-clients" className="row">Partners &amp; Clients</Link>
             <div style={{ display: 'grid', gap: 12, marginTop: 28 }}>
               <Link href="/contact" className="nv-cta" style={{ justifyContent: 'center' }}>Talk to us</Link>
               <a href="https://nestlens.labelnest.in" className="nv-cta" style={{ justifyContent: 'center', background: 'transparent', color: 'var(--text)', border: '1px solid var(--text)' }}>NestLens</a>
-              <Link href="/partners#register" className="nv-cta" style={{ justifyContent: 'center', background: 'transparent', color: 'var(--text)', border: '1px solid var(--text)' }}>Become a partner</Link>
             </div>
           </div>
         )}

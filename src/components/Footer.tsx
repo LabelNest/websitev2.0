@@ -3,7 +3,6 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { submitSignup } from '@/lib/signupContext'
-import { HAS_CLIENTS } from '@/lib/clients'
 
 const LOGO_URL = 'https://pub-a36a86a8b72a466f95980705b327476f.r2.dev/brand/labelnest-logo.png'
 
@@ -39,12 +38,10 @@ const COLUMNS = [
     links: [
       { label: 'About', href: '/about' },
       { label: 'Team', href: '/team' },
-      { label: 'Founder', href: '/about/ankit' },
       { label: 'Careers', href: '/careers' },
+      { label: 'Partners & Clients', href: '/partners-and-clients' },
       { label: 'Managed services', href: '/services' },
-      { label: 'Partner with us', href: '/partners' },
       { label: 'Demo and Guides', href: '/demo' },
-      ...(HAS_CLIENTS ? [{ label: 'Trusted by', href: '/clients' }] : []),
       { label: 'Contact', href: '/contact' },
     ],
   },
