@@ -32,6 +32,35 @@ export interface Announcement {
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    slug: 'nestlens-connect-ai',
+    title: 'NestLens now lives inside Claude, ChatGPT and Gemini: 92 tools, read only, shaped by your plan',
+    summary:
+      'Ask your assistant about your fund, programmes, data room and the Atlas market data in plain English, and get the answer from NestLens. We started with 47 tools, tested them against real questions in three assistants, and now offer 92. Read only, no contact details, removable any time.',
+    date: '2026-12-11',
+    tag: 'Product',
+    readTime: '5 min read',
+    social: `We started with 47 tools. We tested them hard. Today there are 92.
+
+NestLens now works inside Claude, ChatGPT and Gemini. Connect once, sign in with your NestLens login, and ask in plain English:
+
+• "Summarise my fund and tell me what needs attention." (Command)
+• "Find seed funds in India and compare three side by side." (Atlas)
+• "What will investors ask us, and what is still missing?" (Ascent)
+• "Which startup milestones are overdue?" (Orbit)
+
+Read only: it cannot change anything. It follows your plan and your role, never shares contact details, and asks before anything that costs credits.
+
+See it work and connect your assistant: ${SITE_URL}/announcements/nestlens-connect-ai
+Setup for each assistant: https://nestlens.labelnest.in/connect-ai
+
+#NestLens #Claude #ChatGPT #Gemini #PrivateMarkets #VentureCapital #FundManagers #Founders #AI #MCP`,
+    // The page itself is a designed layout (src/components/NestLensConnectLaunch.tsx); this body is the plain-text version for search and previews.
+    body: [
+      { t: 'lead', text: 'NestLens now works inside Claude, ChatGPT and Gemini. Connect it once, sign in with your NestLens login, and ask about your fund, programmes, data room and the Atlas market data in plain English. 92 tools, read only, shaped by your plan.' },
+    ],
+    cta: { title: 'Connect your assistant', text: 'Add NestLens to Claude, ChatGPT or Gemini in about three minutes.', label: 'Open the setup page', href: 'https://nestlens.labelnest.in/connect-ai' },
+  },
+  {
     slug: 'labelnest-sst-strategic-partnership',
     title: 'LabelNest and Soft Skill Technology partner to help founders build and get investor ready',
     summary:

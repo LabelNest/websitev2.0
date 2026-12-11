@@ -5,6 +5,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CopyLink from '@/components/CopyLink'
 import AtlasLaunch from '@/components/AtlasLaunch'
+import NestLensConnectLaunch from '@/components/NestLensConnectLaunch'
 import { pageMetadata } from '@/lib/seo'
 import { ANNOUNCEMENTS, SITE_URL, announcementUrl, formatDate, getAnnouncement } from '@/lib/announcements'
 
@@ -33,6 +34,7 @@ export default async function AnnouncementPage({ params }: Props) {
   if (!a) notFound()
   // The Atlas launch is a designed page (screens, carousels, live plans), not text blocks.
   if (slug === 'atlas-what-you-can-do') return <AtlasLaunch />
+  if (slug === 'nestlens-connect-ai') return <NestLensConnectLaunch />
   const url = announcementUrl(a.slug)
   const others = ANNOUNCEMENTS.filter((x) => x.slug !== a.slug).slice(0, 3)
   const cta = a.cta ?? {
