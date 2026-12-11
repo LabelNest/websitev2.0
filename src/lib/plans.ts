@@ -62,7 +62,7 @@ export interface PlansResult {
 
 export async function getPlans(): Promise<PlansResult> {
   try {
-    const res = await fetch('https://nestlens.labelnest.in/api/public/plans', { next: { revalidate: 300 } })
+    const res = await fetch('https://nestlens.labelnest.in/api/public/plans', { next: { revalidate: 300 }, signal: AbortSignal.timeout(8000) })
     if (!res.ok) throw new Error(String(res.status))
     const json = (await res.json()) as Partial<PlanCatalog>
     if (!json.cr || !json.intelligence || !json.exchange) throw new Error('shape')
@@ -102,7 +102,7 @@ const floorK = (n: number): string => `${Math.floor(n / 1000).toLocaleString('en
 
 export async function getAtlasStats(): Promise<AtlasStats> {
   try {
-    const res = await fetch('https://nestlens.labelnest.in/api/public/stats', { next: { revalidate: 3600 } })
+    const res = await fetch('https://nestlens.labelnest.in/api/public/stats', { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) })
     if (!res.ok) throw new Error(String(res.status))
     const j = (await res.json()) as { gpCount?: number; lpCount?: number; spCount?: number; pcCount?: number; fundCount?: number; vsCount?: number; contactCount?: number }
     if (!j.fundCount || !j.pcCount || !j.contactCount) throw new Error('shape')
