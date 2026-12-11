@@ -127,7 +127,7 @@ export default function NestLensConnectLaunch() {
             <div style={{ paddingBottom: 70 }}>
               <p className="ln-eyebrow ln-rise">Announcement · 11 December 2026 · NestLens for AI assistants</p>
               <h1 className="ln-h1 ln-rise" style={{ ['--d' as string]: '.1s' }}>Ask your assistant. The answer comes from NestLens.</h1>
-              <p className="ln-lead ln-rise" style={{ margin: '24px 0 26px', maxWidth: '30em', ['--d' as string]: '.2s' }}>Your fund, your programmes, your data room and the Atlas market data, inside Claude, ChatGPT and Gemini. 92 tools, read only, shaped by your plan.</p>
+              <p className="ln-lead ln-rise" style={{ margin: '24px 0 26px', maxWidth: '30em', ['--d' as string]: '.2s' }}>Your fund, your programmes, your data room and the Atlas market data, inside the AI assistants you already use. Built on MCP, the open standard, and tested in Claude, ChatGPT and Gemini. 92 tools, read only, shaped by your plan.</p>
               <div className="cn-pills ln-rise" style={{ ['--d' as string]: '.25s' }}><span>Claude</span><span>ChatGPT</span><span>Gemini</span></div>
               <div className="ln-rise" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, ['--d' as string]: '.3s' }}>
                 <a className="ln-btn light" href={CONNECT_URL} target="_blank" rel="noopener noreferrer">Connect your assistant</a>
