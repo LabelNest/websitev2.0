@@ -33,7 +33,7 @@ export interface Announcement {
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     slug: 'nestlens-connect-ai',
-    title: 'NestLens now lives inside Claude, ChatGPT and Gemini: 92 tools, read only, shaped by your plan',
+    title: 'NestLens now works inside your AI assistant: 92 tools, read only, shaped by your plan',
     summary:
       'Ask your assistant about your fund, programmes, data room and the Atlas market data in plain English, and get the answer from NestLens. We started with 47 tools, tested them against real questions in three assistants, and now offer 92. Read only, no contact details, removable any time.',
     date: '2026-12-11',
@@ -41,7 +41,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
     readTime: '5 min read',
     social: `We started with 47 tools. We tested them hard. Today there are 92.
 
-NestLens now works inside Claude, ChatGPT and Gemini. Connect once, sign in with your NestLens login, and ask in plain English:
+NestLens now works with the AI assistants you already use, built on MCP, the open standard, and tested in Claude, ChatGPT and Gemini. Connect once, sign in with your NestLens login, and ask in plain English:
 
 • "Summarise my fund and tell me what needs attention." (Command)
 • "Find seed funds in India and compare three side by side." (Atlas)
@@ -56,7 +56,7 @@ Setup for each assistant: https://nestlens.labelnest.in/connect-ai
 #NestLens #Claude #ChatGPT #Gemini #PrivateMarkets #VentureCapital #FundManagers #Founders #AI #MCP`,
     // The page itself is a designed layout (src/components/NestLensConnectLaunch.tsx); this body is the plain-text version for search and previews.
     body: [
-      { t: 'lead', text: 'NestLens now works inside Claude, ChatGPT and Gemini. Connect it once, sign in with your NestLens login, and ask about your fund, programmes, data room and the Atlas market data in plain English. 92 tools, read only, shaped by your plan.' },
+      { t: 'lead', text: 'NestLens now works with the AI assistants you already use, tested in Claude, ChatGPT and Gemini. Connect it once, sign in with your NestLens login, and ask about your fund, programmes, data room and the Atlas market data in plain English. 92 tools, read only, shaped by your plan.' },
     ],
     cta: { title: 'Connect your assistant', text: 'Add NestLens to Claude, ChatGPT or Gemini in about three minutes.', label: 'Open the setup page', href: 'https://nestlens.labelnest.in/connect-ai' },
   },
