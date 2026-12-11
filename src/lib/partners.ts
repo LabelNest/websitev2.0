@@ -23,7 +23,31 @@ export interface Partner {
   announcementSlug?: string // slug in src/lib/announcements.ts
 }
 
-export const PARTNERS: Partner[] = []
+export const PARTNERS: Partner[] = [
+  {
+    slug: 'soft-skill-technology',
+    name: 'Soft Skill Technology',
+    group: 'strategic',
+    logo: '/logos/sst.jpg',
+    summary: 'Venture technology partner for founders and incubators: roadmaps, MVPs and Fractional CTO advisory.',
+    about: [
+      'Soft Skill Technology (SST) bridges the gap between ambitious startup vision and scalable technology execution. As a dedicated Venture Technology Partner for founders, incubators and venture networks, SST delivers strategic technology roadmaps, architecture validation, MVP-to-scale engineering and Fractional CTO advisory.',
+      'Together with LabelNest, SST helps founders build the product and then get ready for investors: SST on technology, LabelNest on investor-ready data rooms, readiness scoring and ecosystem connections through NestLens. SST is based in Nagpur, Maharashtra.',
+    ],
+    announcementSlug: 'labelnest-sst-strategic-partnership',
+  },
+  {
+    slug: 'stealth-company',
+    name: 'Stealth Company',
+    group: 'strategic',
+    summary: 'An emerging multi-sector venture across Education, Healthcare and Financial Services. LabelNest is its Technology, Product & Growth Partner.',
+    about: [
+      'LabelNest is the Strategic Technology, Product & Growth Partner of a stealth-mode venture building across Education, Healthcare and Financial Services, with a longer-term ambition to reach investment banking and private markets.',
+      'LabelNest contributes product development, technology infrastructure, sales execution and channel distribution, and the two teams share in the growth through a revenue-sharing partnership. The venture will be named once it exits stealth.',
+    ],
+    announcementSlug: 'strategic-technology-product-growth-partnership',
+  },
+]
 
 export function getPartner(slug: string): Partner | undefined {
   return PARTNERS.find((p) => p.slug === slug)
