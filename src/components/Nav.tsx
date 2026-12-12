@@ -39,6 +39,7 @@ const COMPANY = [
   { name: 'About', href: '/about' },
   { name: 'Team', href: '/team' },
   { name: 'Careers', href: '/careers' },
+  { name: 'Samaroh', href: '/samaroh' },
   { name: 'Pricing', href: '/nestlens/pricing' },
   { name: 'Announcements', href: '/announcements' },
   { name: 'Briefings and newsletters', href: '/briefings' },
@@ -131,7 +132,7 @@ export default function Nav() {
             <li><Link href="/ecosystem" className={`nv-link ${is('/ecosystem') ? 'nv-on' : ''}`}>How it connects</Link></li>
             <li><Link href="/partners-and-clients" className={`nv-link ${is('/partners-and-clients') || is('/partners') ? 'nv-on' : ''}`}>Partners &amp; Clients</Link></li>
             <li style={{ position: 'relative' }}>
-              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/nestlens/pricing') || is('/announcements') || is('/briefings') || is('/reports') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
+              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/samaroh') || is('/nestlens/pricing') || is('/announcements') || is('/briefings') || is('/reports') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
               {open === 'company' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{COMPANY.map((r) => <Link key={r.href} href={r.href}>{r.name}</Link>)}</div>}
             </li>
           </ul>

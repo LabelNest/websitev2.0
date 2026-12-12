@@ -40,6 +40,7 @@ const COLUMNS = [
       { label: 'Team', href: '/team' },
       { label: 'Careers', href: '/careers' },
       { label: 'Partners & Clients', href: '/partners-and-clients' },
+      { label: 'Samaroh', href: '/samaroh' },
       { label: 'Managed services', href: '/services' },
       { label: 'Demo and Guides', href: '/demo' },
       { label: 'Contact', href: '/contact' },
