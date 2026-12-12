@@ -94,8 +94,8 @@ const CSS = `
 .sm-ed p{margin:0;font-size:15.5px}
 .sm-for{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .sm-for span{border:1px solid var(--bord2);border-radius:999px;padding:9px 18px;font-size:15px;color:var(--text)}
-.sm-name{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:clamp(24px,4vw,56px);align-items:center}
-.sm-name .dev{font-family:var(--font-serif),serif;font-size:clamp(64px,9vw,112px);line-height:1.1;background:linear-gradient(90deg,#ff8a1f,#f0386b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sm-name{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.sm-name .dev{font-family:var(--font-serif),serif;font-size:clamp(64px,8vw,104px);line-height:1.6;padding:.18em .1em .1em 0;overflow:visible;background:linear-gradient(90deg,#ff8a1f,#f0386b);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:640px){.sm-name{grid-template-columns:1fr}}
 .sm-faq details{border-top:1px solid var(--border);padding:18px 0}
 .sm-faq details:last-child{border-bottom:1px solid var(--border)}
