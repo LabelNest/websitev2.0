@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import NestLensModuleNav from '@/components/NestLensModuleNav'
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 import { getContent, text, items } from '@/lib/siteContent'
-import { getPlans, inr, usd, num, unlimited, unlockPrice, type ApiPlan } from '@/lib/plans'
+import { getPlans, inr, usd, num, unlimited, planBullets, unlockPrice, type ApiPlan } from '@/lib/plans'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/pricing', {
@@ -115,10 +115,10 @@ export default async function PricingPage() {
             </tbody></table>
           </Section>
 
-          <Section id="orbit" title="Programmes, with data rooms included." lead="Each plan includes Ascent data rooms for your startups. A room is used when a founder joins one of your cohorts.">
-            <table className="ln-tbl"><thead><tr><th>Plan</th><th>Price per year</th><th>Ascent rooms included</th>{hasExtra && <th>Also includes</th>}</tr></thead><tbody>
+          <Section id="orbit" title="Programmes, with data rooms included." lead="Every plan has every Orbit feature. What changes is how many people, startups, programmes, mentors and Ascent data rooms it includes. A room is used when a founder joins one of your cohorts.">
+            <table className="ln-tbl"><thead><tr><th>Plan</th><th>Price per year</th><th>What is included</th>{hasExtra && <th>Also includes</th>}</tr></thead><tbody>
               {orbit.map(([k, p]) => (
-                <tr key={k} className={p.popular ? 'hl' : undefined}><td className="nm">{p.name.replace(/^Orbit\s*/, '')}</td><td className="p">{inr(p.priceINR ?? 0)}</td><td>{unlimited(p.dataRoomsIncluded) ? 'Unlimited' : p.dataRoomsIncluded}</td>{hasExtra && <td>{extraFor(p.name)}</td>}</tr>
+                <tr key={k} className={p.popular ? 'hl' : undefined}><td className="nm">{p.name.replace(/^Orbit\s*/, '')}</td><td className="p">{inr(p.priceINR ?? 0)}</td><td>{planBullets(p).length ? <ul style={{ margin: 0, paddingLeft: 18 }}>{planBullets(p).map((b) => <li key={b}>{b}</li>)}</ul> : (unlimited(p.dataRoomsIncluded) ? 'Unlimited' : p.dataRoomsIncluded)}</td>{hasExtra && <td>{extraFor(p.name)}</td>}</tr>
               ))}
             </tbody></table>
             <p className="pp-note">{text(c, 'pricing.orbit.note')}</p>

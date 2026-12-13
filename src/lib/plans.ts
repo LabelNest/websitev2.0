@@ -90,6 +90,10 @@ export function unlockPrice(p: ApiPlan | undefined): string {
 }
 
 export const unlimited = (n: number | undefined): boolean => (n ?? 0) >= 999999
+
+// A plan's description in NestLens is its bullet list, joined with ' · '. The site shows those bullets as they are, so the limits on the pricing page
+// are always the ones NestLens enforces (nothing hand-typed here).
+export const planBullets = (p: ApiPlan): string[] => (p.description ?? '').split('·').map((s) => s.trim()).filter(Boolean)
 export const num = (n: number | undefined): string => (unlimited(n) ? 'Unlimited' : (n ?? 0).toLocaleString('en-IN'))
 
 // Headline counts, read live from NestLens (the same source as its own homepage). Floored to the thousand so the

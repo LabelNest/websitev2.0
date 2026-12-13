@@ -4,7 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 import { getContent, text, items } from '@/lib/siteContent'
-import { getPlans, inr, unlimited } from '@/lib/plans'
+import { getPlans, inr, unlimited, planBullets } from '@/lib/plans'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/who-we-serve/incubator', {
@@ -120,9 +120,9 @@ export default async function IncubatorPage() {
             <h2 className="ln-h2" style={{ maxWidth: '15em' }}>{text(c, 'incubator.pricing.title')}</h2>
             <p className="ln-lead" style={{ margin: '20px 0 40px', maxWidth: '36em' }}>{text(c, 'incubator.pricing.lead')}</p>
             <div className="ln-scroll">
-              <table className="ln-tbl"><thead><tr><th>Plan</th><th>Price per year</th><th>Data rooms included</th><th>Suited to</th></tr></thead><tbody>
+              <table className="ln-tbl"><thead><tr><th>Plan</th><th>Price per year</th><th>What is included</th><th>Suited to</th></tr></thead><tbody>
                 {orbit.map((p) => (
-                  <tr key={p.name} className={p.popular ? 'hl' : undefined}><td className="nm">{p.name.replace(/^Orbit\s*/, '')}</td><td className="p">{inr(p.priceINR ?? 0)}</td><td>{unlimited(p.dataRoomsIncluded) ? 'Unlimited' : p.dataRoomsIncluded}</td><td>{suitedFor(p.name)}</td></tr>
+                  <tr key={p.name} className={p.popular ? 'hl' : undefined}><td className="nm">{p.name.replace(/^Orbit\s*/, '')}</td><td className="p">{inr(p.priceINR ?? 0)}</td><td>{planBullets(p).length ? <ul style={{ margin: 0, paddingLeft: 18 }}>{planBullets(p).map((x) => <li key={x}>{x}</li>)}</ul> : (unlimited(p.dataRoomsIncluded) ? 'Unlimited' : p.dataRoomsIncluded)}</td><td>{suitedFor(p.name)}</td></tr>
                 ))}
               </tbody></table>
             </div>

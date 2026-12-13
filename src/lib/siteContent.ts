@@ -215,7 +215,7 @@ export const CONTENT_FIELDS: ContentField[] = [
   L(P_PRICE, 'Ascent', 'pricing.ascent.note', 'Note', 'Thirty days of full access, free. Then the room turns read-only unless you subscribe.'),
   L(P_PRICE, 'Ascent', 'pricing.ascent.includes', 'What the founder plan includes', 'Every section, investor sharing links and analytics, unlimited readiness audits, a free mentor introduction call.'),
   L(P_PRICE, 'Ascent', 'pricing.ascent.group', 'Group of startups', 'One price for a cohort, a network or a portfolio.'),
-  L(P_PRICE, 'Orbit', 'pricing.orbit.note', 'Note under the table', 'Need more data rooms than your plan includes? Ask us and we will quote them. Without Orbit, a data room is priced per startup on the Ascent plan. For many startups, ask for a group quote.'),
+  L(P_PRICE, 'Orbit', 'pricing.orbit.note', 'Note under the table', 'Need more Ascent data rooms than your plan includes? Add them any time at the listed price, or the price agreed with us on Enterprise. Without Orbit, a data room is priced per startup on the Ascent plan. For many startups, ask for a group quote.'),
   I(P_PRICE, 'Orbit', 'pricing.orbit.features', 'What each plan adds (optional)', [{ key: 'plan', label: 'Plan name' }, { key: 'text', label: 'Text', long: true }], [], 'Only add text you can stand behind. The price and data rooms come from NestLens.', 'Add a line'),
   L(P_PRICE, 'Connect', 'pricing.connect.founders', 'Founders and funds', 'Mentor requests and verified audits come with an active Ascent or Command plan.'),
   L(P_PRICE, 'Connect', 'pricing.connect.partners', 'Mentors and audit partners', 'Free to apply. Vetted before your dashboard goes live.'),
