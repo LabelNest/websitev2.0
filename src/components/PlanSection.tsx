@@ -48,7 +48,7 @@ export default async function PlanSection({ module }: { module: Module }) {
     title = 'Programmes, with data rooms included.'
     cards = ['orbit_launch', 'orbit_starter', 'orbit_growth', 'orbit_scale', 'orbit_enterprise']
       .filter((k) => plans.cr[k])
-      .map((k) => { const p = plans.cr[k]; return card(k, p, planBullets(p).length ? planBullets(p) : [`${unlimited(p.dataRoomsIncluded) ? 'Unlimited' : num(p.dataRoomsIncluded)} Ascent data rooms for your startups`], { name: p.name.replace(/^Orbit\s*/, ''), unit: ' a year' }) })
+      .map((k) => { const p = plans.cr[k]; return card(k, p, planBullets(p).filter((x) => !/^every orbit feature$/i.test(x)).slice(0, 7).length ? planBullets(p).filter((x) => !/^every orbit feature$/i.test(x)).slice(0, 7) : [`${unlimited(p.dataRoomsIncluded) ? 'Unlimited' : num(p.dataRoomsIncluded)} Ascent data rooms for your startups`], { name: p.name.replace(/^Orbit\s*/, ''), unit: ' a year' }) })
   }
 
   return (

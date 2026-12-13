@@ -4,6 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 import { getContent, text, items } from '@/lib/siteContent'
+import OrbitCompare from '@/components/OrbitCompare'
 import { getPlans, inr, unlimited, planBullets } from '@/lib/plans'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -119,13 +120,7 @@ export default async function IncubatorPage() {
             <p className="ln-eyebrow">Pricing</p>
             <h2 className="ln-h2" style={{ maxWidth: '15em' }}>{text(c, 'incubator.pricing.title')}</h2>
             <p className="ln-lead" style={{ margin: '20px 0 40px', maxWidth: '36em' }}>{text(c, 'incubator.pricing.lead')}</p>
-            <div className="ln-scroll">
-              <table className="ln-tbl"><thead><tr><th>Plan</th><th>Price per year</th><th>What is included</th><th>Suited to</th></tr></thead><tbody>
-                {orbit.map((p) => (
-                  <tr key={p.name} className={p.popular ? 'hl' : undefined}><td className="nm">{p.name.replace(/^Orbit\s*/, '')}</td><td className="p">{inr(p.priceINR ?? 0)}</td><td>{planBullets(p).length ? <ul style={{ margin: 0, paddingLeft: 18 }}>{planBullets(p).map((x) => <li key={x}>{x}</li>)}</ul> : (unlimited(p.dataRoomsIncluded) ? 'Unlimited' : p.dataRoomsIncluded)}</td><td>{suitedFor(p.name)}</td></tr>
-                ))}
-              </tbody></table>
-            </div>
+            <OrbitCompare plans={orbit.map((p) => [p.name, p] as const)} suited={suitedFor} />
             <div style={{ marginTop: 36, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: 40, borderTop: '1px solid var(--border)', paddingTop: 28 }}>
               <div><h3 className="ln-h3" style={{ fontSize: 26 }}>Without Orbit</h3><p style={{ margin: '8px 0 0' }}>{text(c, 'incubator.pricing.without')} {plans.cr.founder_paid_solo && <>It is <b style={{ color: 'var(--text)' }}>{inr(plans.cr.founder_paid_solo.priceINR ?? 0)}</b> a year.</>}</p></div>
               <div><h3 className="ln-h3" style={{ fontSize: 26 }}>A group of startups</h3><p style={{ margin: '8px 0 0' }}>{text(c, 'incubator.pricing.group')} <Link className="ln-tlink" href="/contact">Talk to us</Link>.</p></div>
