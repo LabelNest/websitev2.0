@@ -210,6 +210,12 @@ export default async function BriefingsPage() {
               <a href="https://nestlens.labelnest.in/observatory" target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', background: '#1F3A5F', color: '#fff', fontSize: 13, fontWeight: 600, padding: 10, borderRadius: 8 }}>Explore Observatory ↗</a>
             </div>
 
+            {/* Playbooks (quiet entry) */}
+            <Link href="/briefings/playbooks" style={{ display: 'block', background: 'var(--surface)', border: '1px solid rgba(14,27,46,.07)', borderRadius: 14, padding: 16, textDecoration: 'none' }}>
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9.5, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 6 }}>Playbooks</div>
+              <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)', lineHeight: 1.45 }}>Do it from your AI assistant: short prompt guides</div>
+            </Link>
+
             {/* Press */}
             <div style={{ background: 'var(--surface)', border: '1px solid rgba(14,27,46,.07)', borderRadius: 14, padding: 20 }}>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9.5, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 14 }}>Press</div>
