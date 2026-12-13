@@ -21,6 +21,7 @@ const BREADCRUMB_SCHEMA = breadcrumbSchema([{ name: 'NestLens', path: '/nestlens
 
 const CSS = `
 .pp-sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px;padding:72px 0;border-top:1px solid var(--border)}
+.pp-wide{grid-template-columns:1fr;gap:28px}
 .pp-note{font-size:14.5px;color:var(--text3);margin:14px 0 0;max-width:46em}
 .pp-jump{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;font-weight:600;margin-top:40px}
 `
@@ -30,9 +31,9 @@ const Alt = ({ p }: { p: ApiPlan }) => {
   return p.priceINR && u > 0 ? <small>{usd(u)}</small> : null
 }
 
-function Section({ id, title, lead, children }: { id: string; title: string; lead?: string; children: React.ReactNode }) {
+function Section({ id, title, lead, wide, children }: { id: string; title: string; lead?: string; wide?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} className="pp-sec" style={{ scrollMarginTop: 120 }}>
+    <section id={id} className={wide ? 'pp-sec pp-wide' : 'pp-sec'} style={{ scrollMarginTop: 120 }}>
       <div><p className="ln-eyebrow" style={{ margin: '0 0 14px' }}>{id.charAt(0).toUpperCase() + id.slice(1)}</p><h2 className="ln-h2" style={{ fontSize: 'clamp(28px,3vw,40px)' }}>{title}</h2>{lead && <p style={{ margin: '16px 0 0' }}>{lead}</p>}</div>
       <div className="ln-scroll">{children}</div>
     </section>
@@ -116,7 +117,7 @@ export default async function PricingPage() {
             </tbody></table>
           </Section>
 
-          <Section id="orbit" title="Programmes, with data rooms included." lead="Every plan has every Orbit feature. What changes is how many people, startups, programmes, mentors and Ascent data rooms it includes. A room is used when a founder joins one of your cohorts.">
+          <Section id="orbit" wide title="Programmes, with data rooms included." lead="Every plan has every Orbit feature. What changes is how many people, startups, programmes, mentors and Ascent data rooms it includes. A room is used when a founder joins one of your cohorts.">
             <OrbitCompare plans={orbit} extra={hasExtra ? extraFor : undefined} />
             <p className="pp-note">{text(c, 'pricing.orbit.note')}</p>
           </Section>
