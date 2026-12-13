@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getPlans, inr, usd, num, unlimited, type ApiPlan } from '@/lib/plans'
+import { getPlans, inr, usd, num, unlimited, planBullets, type ApiPlan } from '@/lib/plans'
 
 // The pricing block on each product page. Every number is read from the NestLens plan catalog, so a product page
 // can never disagree with /nestlens/pricing or with NestLens itself.
@@ -48,7 +48,7 @@ export default async function PlanSection({ module }: { module: Module }) {
     title = 'Programmes, with data rooms included.'
     cards = ['orbit_launch', 'orbit_starter', 'orbit_growth', 'orbit_scale', 'orbit_enterprise']
       .filter((k) => plans.cr[k])
-      .map((k) => { const p = plans.cr[k]; return card(k, p, [`${unlimited(p.dataRoomsIncluded) ? 'Unlimited' : num(p.dataRoomsIncluded)} Ascent data rooms for your startups`], { name: p.name.replace(/^Orbit\s*/, ''), unit: ' a year' }) })
+      .map((k) => { const p = plans.cr[k]; return card(k, p, planBullets(p).length ? planBullets(p) : [`${unlimited(p.dataRoomsIncluded) ? 'Unlimited' : num(p.dataRoomsIncluded)} Ascent data rooms for your startups`], { name: p.name.replace(/^Orbit\s*/, ''), unit: ' a year' }) })
   }
 
   return (
