@@ -65,7 +65,7 @@ Setup for each assistant: https://nestlens.labelnest.in/connect-ai
     title: 'LabelNest and Soft Skill Technology partner to help founders build and get investor ready',
     summary:
       'LabelNest and Soft Skill Technology sign a strategic partnership: technology roadmaps, MVPs and Fractional CTO advice with investor-ready data rooms and readiness support for startups.',
-    date: '2026-12-11',
+    date: '2026-12-14',
     tag: 'Strategic Partnership',
     readTime: '3 min read',
     social: `LabelNest and Soft Skill Technology (SST) have signed a strategic partnership to help founders build and get investor ready.
@@ -79,7 +79,7 @@ Read more: ${SITE_URL}/announcements/labelnest-sst-strategic-partnership
 
 #StrategicPartnership #LabelNest #SST #StartupEcosystem #VentureTechnology #StartupGrowth`,
     body: [
-      { t: 'lead', text: 'Bengaluru and Nagpur, 11 December 2026. LabelNest India Private Limited and Soft Skill Technology (OPC) Private Limited (SST) have signed a strategic partnership to support startups, founders, incubators and the wider entrepreneurial ecosystem.' },
+      { t: 'lead', text: 'Bengaluru and Nagpur, 14 December 2026. LabelNest India Private Limited and Soft Skill Technology (OPC) Private Limited (SST) have signed a strategic partnership to support startups, founders, incubators and the wider entrepreneurial ecosystem.' },
       { t: 'p', text: 'SST brings technology: roadmaps, MVP development and Fractional CTO advisory. LabelNest brings investment readiness: investor-ready data rooms, readiness scoring and ecosystem connections through its NestLens platform. Together, the two companies will introduce founders and incubators to the right help at the right stage, from building the product to preparing for investors.' },
       { t: 'h2', text: 'About Soft Skill Technology (SST)' },
       { t: 'p', text: 'SST bridges the gap between ambitious startup vision and scalable technology execution. As a dedicated Venture Technology Partner for founders, incubators and venture networks, SST delivers strategic technology roadmaps, architecture validation, MVP-to-scale engineering and Fractional CTO advisory. It helps turn early-stage concepts into market-ready, fundable ventures. SST is based in Nagpur, Maharashtra.' },
