@@ -29,9 +29,9 @@ export const PARTNERS: Partner[] = [
     name: 'LaunchPadX',
     group: 'ecosystem',
     logo: '/logos/launchpadx.jpg',
-    summary: 'The startup acceleration programme of VetriaAI Innovation: incubation, technology development and business support, with Ascent for investment readiness.',
+    summary: 'A 12-month startup acceleration programme from VetriaAI Innovation: incubation, MVP development and investor-mentors, with Ascent for investment readiness.',
     about: [
-      'LaunchPadX is the Startup Acceleration Programme of VetriaAI Innovation Private Limited, based in Hyderabad. It supports startups with incubation, technology development and business support.',
+      'LaunchPadX is an initiative of VetriaAI Innovation Private Limited, a DPIIT-recognised and MSME-registered AI and HR tech company in Hyderabad. Its 12-month Startup Acceleration Programme gives students and early-stage founders incubation, full technology development of their MVP, investor-mentors and an investor track.',
       'Together with LabelNest, LaunchPadX introduces structured profiling and investment-readiness preparation early in the startup journey: LaunchPadX evaluates and supports its startups, and LabelNest provides Ascent, access to mentors through Connect and, where a founder consents, introductions to suitable investors. NestLens Ascent users can in turn step into LaunchPadX to become market ready.',
     ],
     url: 'https://launchpadxv.in/',

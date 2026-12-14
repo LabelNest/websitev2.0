@@ -75,7 +75,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
         left: {
           title: 'For NestLens Ascent users',
           bullets: [
-            'Startups already building their data room and readiness score on Ascent can now take the next step with LaunchPadX: incubation, technology development and business support',
+            'Startups already building their data room and readiness score on Ascent can now take the next step with LaunchPadX: 12 months of incubation, full technology development of their MVP and investor-mentors',
             'Readiness work done on Ascent carries into the LaunchPadX evaluation, so founders do not start again',
             'A clearer route from investor ready to market ready, with a programme behind the product',
           ],
@@ -136,8 +136,23 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
         ],
       },
       { t: 'h2', text: 'About LaunchPadX' },
-      { t: 'p', text: 'LaunchPadX is the Startup Acceleration Programme of VetriaAI Innovation Private Limited, based in Hyderabad, Telangana. It supports startups with incubation, technology development and business support.' },
-      { t: 'facts', items: [{ label: 'LaunchPadX', value: 'launchpadxv.in' }, { label: 'Parent company', value: 'vetriaai.com' }] },
+      { t: 'p', text: 'LaunchPadX is an initiative of VetriaAI Innovation Private Limited, a DPIIT-recognised and MSME-registered AI and HR tech company in Hyderabad. Its Startup Acceleration Programme runs for 12 months for students and early-stage founders with a business idea.' },
+      {
+        t: 'cards',
+        items: [
+          {
+            title: 'What LaunchPadX startups receive',
+            bullets: [
+              'Incubation: a structured 12-month programme to build, test and grow the idea',
+              'Full technology development: the VetriaAI team designs, builds, tests and launches the startup\u2019s product (MVP)',
+              'Investor-mentors: investors onboarded with VetriaAI guide founders as mentors, and review each startup with the team at key milestones',
+              'An investor track: pitch deck, financial model and valuation support, investor introductions, and help with term sheets, legal documents and post-funding filings',
+              'A funding route through SEBI-registered angel funds, alongside some private investors',
+            ],
+          },
+        ],
+      },
+      { t: 'facts', items: [{ label: 'LaunchPadX', value: 'launchpadxv.in' }, { label: 'Parent company', value: 'vetriaai.com' }, { label: 'LaunchPadX contact', value: 'aditya@vetriaai.com' }] },
       { t: 'h2', text: 'About LabelNest' },
       { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform includes Ascent for investment readiness, Connect for reaching investors and mentors, Atlas for funds, limited partners and ecosystem builders, and Orbit for cohort management.' },
       { t: 'h2', text: 'Get in touch' },
