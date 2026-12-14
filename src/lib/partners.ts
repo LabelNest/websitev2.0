@@ -25,6 +25,18 @@ export interface Partner {
 
 export const PARTNERS: Partner[] = [
   {
+    slug: 'launchpadx',
+    name: 'LaunchPadX',
+    group: 'ecosystem',
+    logo: '/logos/launchpadx.jpg',
+    summary: 'The startup acceleration programme of VetriaAI Innovation: incubation, technology development and business support, with Ascent for investment readiness.',
+    about: [
+      'LaunchPadX is the Startup Acceleration Programme of VetriaAI Innovation Private Limited, based in Hyderabad. It supports startups with incubation, technology development and business support.',
+      'Together with LabelNest, LaunchPadX introduces structured profiling and investment-readiness preparation early in the startup journey: LaunchPadX evaluates and supports its startups, and LabelNest provides Ascent, access to mentors through Connect and, where a founder consents, introductions to suitable investors.',
+    ],
+    announcementSlug: 'labelnest-launchpadx-startup-readiness-partnership',
+  },
+  {
     slug: 'soft-skill-technology',
     name: 'Soft Skill Technology',
     group: 'strategic',

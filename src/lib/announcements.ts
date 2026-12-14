@@ -32,6 +32,67 @@ export interface Announcement {
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    slug: 'labelnest-launchpadx-startup-readiness-partnership',
+    title: 'LabelNest and LaunchPadX partner to get startups evaluated, investor ready and connected',
+    summary:
+      'LabelNest and VetriaAI Innovation, through its LaunchPadX Startup Acceleration Programme, partner on startup evaluation, investment readiness with Ascent, and access to mentors and investors.',
+    date: '2026-12-14',
+    tag: 'Ecosystem Partnership',
+    readTime: '3 min read',
+    social: `LabelNest and LaunchPadX, the startup acceleration programme of VetriaAI Innovation, are partnering to help startups get evaluated, investor ready and connected.
+
+LaunchPadX brings incubation, technology development and business support.
+LabelNest brings Ascent: a structured data room, pitch deck analysis, a readiness score and progress view, plus access to mentors and investors through Connect.
+
+Introductions happen only with the founder's consent. We do not promise funding; we help founders prepare for it.
+
+Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-partnership
+
+#Partnership #LabelNest #LaunchPadX #StartupEcosystem #InvestmentReadiness #Startups`,
+    body: [
+      { t: 'lead', text: 'Bengaluru and Hyderabad, 14 December 2026. LabelNest India Private Limited and VetriaAI Innovation Private Limited, through its LaunchPadX Startup Acceleration Programme, are partnering to strengthen how startups are evaluated, prepared for investors and connected to the ecosystem.' },
+      { t: 'p', text: 'LaunchPadX brings incubation, technology development and business support. LabelNest brings startup-readiness infrastructure and an ecosystem network. Together they will introduce structured profiling and investment-readiness preparation early in the LaunchPadX journey, and make relevant mentors and investors reachable for suitable startups.' },
+      { t: 'h2', text: 'What the partnership covers' },
+      {
+        t: 'cards',
+        items: [
+          { title: 'Ascent for LaunchPadX startups', text: 'A structured workspace for company information and key documents.', bullets: ['A data room, pitch deck analysis and a readiness score with a progress view', 'A library of 116 document templates across 59 document types, including pitch decks, financial models, cap tables and term sheets', 'A dedicated LaunchPadX cohort with an administrator dashboard'] },
+          { title: 'Connect', text: 'Access to relevant mentors, domain experts and legal partners, and investor introductions coordinated with LabelNest\u2019s investor-mentors.' },
+          { title: 'Grants', text: 'Access to LabelNest\u2019s grants and competitions database for startups on Ascent.' },
+          { title: 'Two-way referrals', text: 'Each side refers suitable startups to the other, and shares relevant events and webinars.' },
+        ],
+      },
+      { t: 'h2', text: 'How it works' },
+      {
+        t: 'steps',
+        items: [
+          { label: '1', title: 'Referral and consent', bullets: ['LaunchPadX identifies a startup for evaluation and obtains the founder\u2019s consent to share the information needed.'] },
+          { label: '2', title: 'Evaluation', bullets: ['LaunchPadX evaluates the startup and issues its evaluation report.', 'Ascent insights, pitch deck analysis and the readiness assessment support that report.'] },
+          { label: '3', title: 'Readiness', bullets: ['Startups that join the programme use Ascent to complete their profile and documents, close gaps and track progress.'] },
+          { label: '4', title: 'Investor pathway', bullets: ['Startups that meet the readiness and fit criteria may be considered for introductions to suitable investors, with the founder\u2019s consent.'] },
+        ],
+      },
+      { t: 'note', text: 'Readiness scores and introductions are not guarantees. Neither company guarantees investment, grant approval or any other funding outcome. All investment decisions remain with the investors and funds concerned.' },
+      { t: 'h2', text: 'Founders stay in control' },
+      {
+        t: 'ul',
+        items: [
+          'Each startup keeps ownership and control of its data and documents.',
+          'LaunchPadX sees only the cohort and startup information the founder has authorised.',
+          'Investors, mentors and other third parties see only what the founder chooses to share.',
+          'Every startup is assessed against the same criteria. Taking part gives no special pass and no guaranteed score.',
+        ],
+      },
+      { t: 'h2', text: 'About LaunchPadX' },
+      { t: 'p', text: 'LaunchPadX is the Startup Acceleration Programme of VetriaAI Innovation Private Limited, based in Hyderabad, Telangana. It supports startups with incubation, technology development and business support.' },
+      { t: 'h2', text: 'About LabelNest' },
+      { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform includes Ascent for investment readiness, Connect for reaching investors and mentors, Atlas for funds, limited partners and ecosystem builders, and Orbit for cohort management.' },
+      { t: 'h2', text: 'Get in touch' },
+      { t: 'p', text: 'Startups, incubators and investors who want to know how this works can write to LabelNest at ankit@labelnest.in.' },
+    ],
+    cta: { title: 'Meet our partners', text: 'See LaunchPadX and the other organisations LabelNest works with.', label: 'Partners and clients', href: '/partners-and-clients/launchpadx' },
+  },
+  {
     slug: 'nestlens-connect-ai',
     title: 'NestLens now works inside your AI assistant: 92 tools, read only, shaped by your plan',
     summary:
