@@ -12,6 +12,8 @@ export type AnnouncementBlock =
   | { t: 'note'; text: string }
   | { t: 'lead'; text: string }
   | { t: 'facts'; items: { label: string; value: string }[] }
+  | { t: 'pillars'; items: { tag: string; title: string; text: string }[] }
+  | { t: 'contact'; title: string; items: { label: string; value: string; href?: string }[] }
   | { t: 'cards'; items: { title: string; text?: string; bullets?: string[] }[] }
   | { t: 'steps'; items: { label: string; title: string; bullets: string[] }[] }
   | { t: 'compare'; left: { title: string; bullets: string[] }; right: { title: string; bullets: string[] } }
@@ -52,22 +54,15 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
     body: [
       { t: 'lead', text: 'Bengaluru and Hyderabad, 14 December 2026. LabelNest India Private Limited and VetriaAI Innovation Private Limited, through its LaunchPadX Startup Acceleration Programme, are partnering to strengthen how startups are evaluated, prepared for investors and connected to the ecosystem.' },
       { t: 'p', text: 'LaunchPadX brings incubation, technology development and business support. LabelNest brings startup-readiness infrastructure and an ecosystem network. Together they will introduce structured profiling and investment-readiness preparation early in the LaunchPadX journey, and make relevant mentors and investors reachable for suitable startups.' },
+      { t: 'facts', items: [{ label: 'Partners', value: 'LabelNest and LaunchPadX (VetriaAI Innovation)' }, { label: 'Programme', value: '12-month startup acceleration' }, { label: 'For', value: 'Students and early-stage founders' }, { label: 'Principle', value: 'Founder consent first' }] },
       { t: 'h2', text: 'What the partnership covers' },
-      {
-        t: 'cards',
-        items: [
-          {
-            title: 'One partnership, four kinds of support for LaunchPadX startups',
-            bullets: [
-              'Ascent: a structured workspace for company information and key documents, with a data room, pitch deck analysis, a readiness score with a progress view, and a library of 116 document templates across 59 document types, including pitch decks, financial models, cap tables and term sheets',
-              'Connect: access to relevant mentors, domain experts and legal partners, and investor introductions coordinated with LabelNest\u2019s investor-mentors',
-              'Grants: access to LabelNest\u2019s grants and competitions database for startups on Ascent',
-              'Events and webinars: joint webinars and awareness sessions, on a mutually approved basis',
-              'A dedicated LaunchPadX cohort on Ascent, with an administrator dashboard for the programme team',
-            ],
-          },
-        ],
-      },
+      { t: 'pillars', items: [
+        { tag: 'Ascent', title: 'A structured workspace for readiness', text: 'Company information and key documents in one place, with a data room, pitch deck analysis, a readiness score and a progress view. A library of 116 document templates across 59 document types, including pitch decks, financial models, cap tables and term sheets.' },
+        { tag: 'Connect', title: 'Mentors and investors', text: 'Access to relevant mentors, domain experts and legal partners, and investor introductions coordinated with LabelNest\u2019s investor-mentors.' },
+        { tag: 'Grants', title: 'Grants and competitions', text: 'Access to LabelNest\u2019s grants and competitions database for startups on Ascent.' },
+        { tag: 'Events', title: 'Joint webinars and awareness sessions', text: 'Run on a mutually approved basis for LaunchPadX startups.' },
+        { tag: 'Cohort', title: 'A dedicated LaunchPadX cohort on Ascent', text: 'With an administrator dashboard for the programme team.' },
+      ] },
       { t: 'h2', text: 'Two audiences, one path to market ready' },
       { t: 'p', text: 'Each company puts the other\u2019s offer in front of its own startups, so founders meet the right help at the right moment.' },
       {
@@ -137,22 +132,14 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
       },
       { t: 'h2', text: 'About LaunchPadX' },
       { t: 'p', text: 'LaunchPadX is an initiative of VetriaAI Innovation Private Limited, a DPIIT-recognised and MSME-registered AI and HR tech company in Hyderabad. Its Startup Acceleration Programme runs for 12 months for students and early-stage founders with a business idea.' },
-      {
-        t: 'cards',
-        items: [
-          {
-            title: 'What LaunchPadX startups receive',
-            bullets: [
-              'Incubation: a structured 12-month programme to build, test and grow the idea',
-              'Full technology development: the VetriaAI team designs, builds, tests and launches the startup\u2019s product (MVP)',
-              'Investor-mentors: investors onboarded with VetriaAI guide founders as mentors, and review each startup with the team at key milestones',
-              'An investor track: pitch deck, financial model and valuation support, investor introductions, and help with term sheets, legal documents and post-funding filings',
-              'A funding route through SEBI-registered angel funds, alongside some private investors',
-            ],
-          },
-        ],
-      },
-      { t: 'facts', items: [{ label: 'LaunchPadX', value: 'launchpadxv.in' }, { label: 'Parent company', value: 'vetriaai.com' }, { label: 'LaunchPadX contact', value: 'aditya@vetriaai.com' }] },
+      { t: 'pillars', items: [
+        { tag: 'Incubation', title: 'A structured 12-month programme', text: 'To build, test and grow the idea.' },
+        { tag: 'Build', title: 'Full technology development', text: 'The VetriaAI team designs, builds, tests and launches the startup\u2019s product (MVP).' },
+        { tag: 'Mentors', title: 'Investor-mentors', text: 'Investors onboarded with VetriaAI guide founders as mentors and review each startup with the team at key milestones.' },
+        { tag: 'Investors', title: 'An investor track', text: 'Pitch deck, financial model and valuation support, investor introductions, and help with term sheets, legal documents and post-funding filings.' },
+        { tag: 'Funding', title: 'A funding route', text: 'Through SEBI-registered angel funds, alongside some private investors.' },
+      ] },
+      { t: 'contact', title: 'Find out more', items: [{ label: 'LaunchPadX', value: 'launchpadxv.in', href: 'https://launchpadxv.in/' }, { label: 'VetriaAI Innovation Private Limited', value: 'vetriaai.com', href: 'https://vetriaai.com/' }, { label: 'Challa Aditya, Director of Operations', value: 'aditya@vetriaai.com', href: 'mailto:aditya@vetriaai.com' }] },
       { t: 'h2', text: 'About LabelNest' },
       { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform includes Ascent for investment readiness, Connect for reaching investors and mentors, Atlas for funds, limited partners and ecosystem builders, and Orbit for cohort management.' },
       { t: 'h2', text: 'Get in touch' },
