@@ -39,6 +39,7 @@ export const LLMS_TEMPLATE = `# LabelNest
 - [Team](https://labelnest.in/team)
 - [Services](https://labelnest.in/services): managed data operations.
 - [Briefings](https://labelnest.in/briefings): blog and newsletter content.
+- [Prompt playbooks](https://labelnest.in/briefings/playbooks): short guides to doing one task from an AI assistant (Claude, ChatGPT, Gemini, Cursor) with the NestLens connector: finding funds and investors, grants and competitions, managing a fund, startup or incubator.
 - [Careers](https://labelnest.in/careers)
 - [Contact](https://labelnest.in/contact)
 `

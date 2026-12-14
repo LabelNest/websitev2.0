@@ -5,6 +5,7 @@ import { publicReviews, SECTIONS } from '@/lib/annualReviews'
 import { PARTNERS } from '@/lib/partners'
 import { DEMOS } from '@/lib/demos'
 import { getTeamData } from '@/lib/team-feed'
+import { PLAYBOOKS, CHECKED } from '@/lib/playbooks'
 
 const baseUrl = 'https://labelnest.in'
 
@@ -127,6 +128,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }))
 
+  const playbookPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/briefings/playbooks`, lastModified: new Date(CHECKED), changeFrequency: 'weekly' as const, priority: 0.7 },
+    ...PLAYBOOKS.map(p => ({ url: `${baseUrl}/briefings/playbooks/${p.slug}`, lastModified: new Date(CHECKED), changeFrequency: 'monthly' as const, priority: 0.6 })),
+  ]
+
   const legalPages: MetadataRoute.Sitemap = legalDocs.map(d => ({
     url: `${baseUrl}/legal/${d.slug}`,
     lastModified: d.last_updated ? new Date(d.last_updated) : new Date(),
@@ -145,5 +151,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }))
 
-  return [...staticPages, ...vsPages, ...briefingPages, ...legalPages, ...teamPages]
+  return [...staticPages, ...vsPages, ...briefingPages, ...playbookPages, ...legalPages, ...teamPages]
 }
