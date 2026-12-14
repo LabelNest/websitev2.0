@@ -99,6 +99,50 @@ export default async function AnnouncementPage({ params }: Props) {
                   </dl>
                 )
               }
+              if (b.t === 'quote') {
+                return (
+                  <figure key={i} style={{ margin: '28px 0', padding: '26px 30px', background: 'var(--surface)', borderLeft: '4px solid var(--brass-line)', borderRadius: '0 14px 14px 0' }}>
+                    <blockquote style={{ margin: 0, fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 600, fontSize: 'clamp(18px,2.4vw,22px)', lineHeight: 1.5, letterSpacing: '-.01em', color: 'var(--text)' }}>
+                      {'\u201C'}{b.text}{'\u201D'}
+                    </blockquote>
+                    <figcaption style={{ marginTop: 14, fontSize: 14, color: 'var(--text3)' }}>
+                      <strong style={{ color: 'var(--text)' }}>{b.name}</strong>, {b.role}
+                    </figcaption>
+                  </figure>
+                )
+              }
+              if (b.t === 'pillars') {
+                return (
+                  <div key={i} style={{ margin: '12px 0 26px', border: '1px solid var(--border)', borderRadius: 16, background: 'var(--surface)', overflow: 'hidden' }}>
+                    {b.items.map((it, n) => (
+                      <div key={it.tag} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '6px 24px', padding: '20px 26px', borderTop: n === 0 ? 'none' : '1px solid var(--border)', alignItems: 'start' }}>
+                        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase', color: '#9A4B1F', paddingTop: 4 }}>{it.tag}</div>
+                        <div style={{ gridColumn: 'span 3', minWidth: 0 }}>
+                          <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: 18, letterSpacing: '-.01em', color: 'var(--text)', margin: '0 0 5px' }}>{it.title}</h3>
+                          <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--text2)', margin: 0 }}>{it.text}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )
+              }
+              if (b.t === 'contact') {
+                return (
+                  <aside key={i} style={{ margin: '12px 0 26px', padding: '20px 24px', background: 'var(--surface)', border: '1px solid var(--border)', borderTop: '3px solid var(--brass-line)', borderRadius: 14 }}>
+                    <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 12 }}>{b.title}</div>
+                    <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16 }}>
+                      {b.items.map((f) => (
+                        <div key={f.label}>
+                          <dt style={{ fontSize: 12.5, color: 'var(--text3)', marginBottom: 3 }}>{f.label}</dt>
+                          <dd style={{ margin: 0, fontWeight: 600, fontSize: 15, color: 'var(--text)', wordBreak: 'break-word' }}>
+                            {f.href ? <a href={f.href} style={{ color: 'inherit', textDecorationColor: 'var(--brass-line)', textUnderlineOffset: 3 }} {...(f.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{f.value}</a> : f.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </aside>
+                )
+              }
               if (b.t === 'cards') {
                 return (
                   <div key={i} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))', gap: 14, margin: '8px 0 22px' }}>
