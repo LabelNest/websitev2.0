@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/grata', {
-    title: 'Grata Alternatives — LabelNest vs Grata',
+    title: 'Grata Alternative: LabelNest vs Grata',
     description: 'Looking for a Grata alternative? How LabelNest compares on pricing and coverage for investors researching private companies, funds, and LPs beyond SMB search.',
   })
 }

@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/toloka', {
-    title: 'Toloka Alternatives — NestLens Exchange vs Toloka',
+    title: 'Toloka Alternative: NestLens Exchange vs Toloka (Toloka.ai)',
     description: 'Looking for a Toloka alternative? If you need crowdsourced AI data labeling, Toloka is the right category. If you need private markets datasets, here is how NestLens Exchange compares.',
   })
 }
