@@ -56,10 +56,16 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
       {
         t: 'cards',
         items: [
-          { title: 'Ascent for LaunchPadX startups', text: 'A structured workspace for company information and key documents.', bullets: ['A data room, pitch deck analysis and a readiness score with a progress view', 'A library of 116 document templates across 59 document types, including pitch decks, financial models, cap tables and term sheets', 'A dedicated LaunchPadX cohort with an administrator dashboard'] },
-          { title: 'Connect', text: 'Access to relevant mentors, domain experts and legal partners, and investor introductions coordinated with LabelNest\u2019s investor-mentors.' },
-          { title: 'Grants', text: 'Access to LabelNest\u2019s grants and competitions database for startups on Ascent.' },
-          { title: 'Events and webinars', text: 'Joint webinars and awareness sessions for LaunchPadX startups, on a mutually approved basis.' },
+          {
+            title: 'One partnership, four kinds of support for LaunchPadX startups',
+            bullets: [
+              'Ascent: a structured workspace for company information and key documents, with a data room, pitch deck analysis, a readiness score with a progress view, and a library of 116 document templates across 59 document types, including pitch decks, financial models, cap tables and term sheets',
+              'Connect: access to relevant mentors, domain experts and legal partners, and investor introductions coordinated with LabelNest\u2019s investor-mentors',
+              'Grants: access to LabelNest\u2019s grants and competitions database for startups on Ascent',
+              'Events and webinars: joint webinars and awareness sessions, on a mutually approved basis',
+              'A dedicated LaunchPadX cohort on Ascent, with an administrator dashboard for the programme team',
+            ],
+          },
         ],
       },
       { t: 'h2', text: 'How it works' },
