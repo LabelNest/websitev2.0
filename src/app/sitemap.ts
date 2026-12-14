@@ -129,6 +129,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   const playbookPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/briefings/avlokan`, lastModified: new Date('2026-12-14'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/briefings/playbooks`, lastModified: new Date(CHECKED), changeFrequency: 'weekly' as const, priority: 0.7 },
     ...PLAYBOOKS.map(p => ({ url: `${baseUrl}/briefings/playbooks/${p.slug}`, lastModified: new Date(CHECKED), changeFrequency: 'monthly' as const, priority: 0.6 })),
   ]
