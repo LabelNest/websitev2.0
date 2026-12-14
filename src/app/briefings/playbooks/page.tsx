@@ -36,6 +36,13 @@ export default function PlaybooksHub() {
             Short guides to doing one task from your AI assistant. Each shows the prompt to type, what comes back and how to set it up. They use the NestLens connector, which works with assistants that support MCP, such as Claude, ChatGPT, Gemini and Cursor. Where a guide shows results, they are real, from {CHECKED_LABEL}.
           </p>
         </section>
+        <section style={{ maxWidth: 920, margin: '0 auto', padding: '0 24px' }}>
+          <Link href="/briefings/playbooks/fundraising-support" style={{ display: 'block', background: 'var(--surface)', border: '1px solid rgba(14,27,46,.12)', borderRadius: 14, padding: '16px 18px', textDecoration: 'none' }}>
+            <span style={{ display: 'block', fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 4 }}>Guide</span>
+            <span style={{ display: 'block', fontWeight: 800, fontSize: 17, color: 'var(--text)' }}>How LabelNest and NestLens support fundraising</span>
+            <span style={{ display: 'block', fontSize: 13.5, color: 'var(--text2)', marginTop: 2 }}>Warm introductions, investors, angels, grants and the data room. They never invest and never broker.</span>
+          </Link>
+        </section>
         <section style={{ maxWidth: 920, margin: '0 auto', padding: '8px 24px 72px' }}>
           {AREAS.map(area => {
             const items = PLAYBOOKS.filter(p => p.area === area)
