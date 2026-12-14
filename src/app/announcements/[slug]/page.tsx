@@ -99,6 +99,18 @@ export default async function AnnouncementPage({ params }: Props) {
                   </dl>
                 )
               }
+              if (b.t === 'quote') {
+                return (
+                  <figure key={i} style={{ margin: '28px 0', padding: '26px 30px', background: 'var(--surface)', borderLeft: '4px solid var(--brass-line)', borderRadius: '0 14px 14px 0' }}>
+                    <blockquote style={{ margin: 0, fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 600, fontSize: 'clamp(18px,2.4vw,22px)', lineHeight: 1.5, letterSpacing: '-.01em', color: 'var(--text)' }}>
+                      {'\u201C'}{b.text}{'\u201D'}
+                    </blockquote>
+                    <figcaption style={{ marginTop: 14, fontSize: 14, color: 'var(--text3)' }}>
+                      <strong style={{ color: 'var(--text)' }}>{b.name}</strong>, {b.role}
+                    </figcaption>
+                  </figure>
+                )
+              }
               if (b.t === 'pillars') {
                 return (
                   <div key={i} style={{ margin: '12px 0 26px', border: '1px solid var(--border)', borderRadius: 16, background: 'var(--surface)', overflow: 'hidden' }}>

@@ -12,6 +12,7 @@ export type AnnouncementBlock =
   | { t: 'note'; text: string }
   | { t: 'lead'; text: string }
   | { t: 'facts'; items: { label: string; value: string }[] }
+  | { t: 'quote'; text: string; name: string; role: string }
   | { t: 'pillars'; items: { tag: string; title: string; text: string }[] }
   | { t: 'contact'; title: string; items: { label: string; value: string; href?: string }[] }
   | { t: 'cards'; items: { title: string; text?: string; bullets?: string[] }[] }
@@ -54,6 +55,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
     body: [
       { t: 'lead', text: 'Bengaluru and Hyderabad, 14 December 2026. LabelNest India Private Limited and VetriaAI Innovation Private Limited, through its LaunchPadX Startup Acceleration Programme, are partnering to strengthen how startups are evaluated, prepared for investors and connected to the ecosystem.' },
       { t: 'p', text: 'LaunchPadX brings incubation, technology development and business support. LabelNest brings startup-readiness infrastructure and an ecosystem network. Together they will introduce structured profiling and investment-readiness preparation early in the LaunchPadX journey, and make relevant mentors and investors reachable for suitable startups.' },
+      { t: 'quote', text: 'Young entrepreneurs need support, and it is not only funding. What they need is whatever makes them fundable: a product that works, numbers that hold up, documents an investor can trust, and a clear view of what to fix next. Funding follows readiness, not the other way round. With LaunchPadX we are bringing the two together, so founders build the company and prepare it for capital in the same journey.', name: 'Ankit Kumar Suman', role: 'Founder & Director, LabelNest India Private Limited' },
       { t: 'facts', items: [{ label: 'Partners', value: 'LabelNest and LaunchPadX (VetriaAI Innovation)' }, { label: 'Programme', value: '12-month startup acceleration' }, { label: 'For', value: 'Students and early-stage founders' }, { label: 'Principle', value: 'Founder consent first' }] },
       { t: 'h2', text: 'What the partnership covers' },
       { t: 'pillars', items: [
@@ -141,7 +143,13 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
       ] },
       { t: 'contact', title: 'Find out more', items: [{ label: 'LaunchPadX', value: 'launchpadxv.in', href: 'https://launchpadxv.in/' }, { label: 'VetriaAI Innovation Private Limited', value: 'vetriaai.com', href: 'https://vetriaai.com/' }, { label: 'Challa Aditya, Director of Operations', value: 'aditya@vetriaai.com', href: 'mailto:aditya@vetriaai.com' }] },
       { t: 'h2', text: 'About LabelNest' },
-      { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform includes Ascent for investment readiness, Connect for reaching investors and mentors, Atlas for funds, limited partners and ecosystem builders, and Orbit for cohort management.' },
+      { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform brings founders, investors and ecosystem builders onto one source of structured information.' },
+      { t: 'pillars', items: [
+        { tag: 'Ascent', title: 'Investment readiness for startups', text: 'An investor-ready data room, pitch deck analysis and a readiness score with a progress view.' },
+        { tag: 'Connect', title: 'Reaching investors and mentors', text: 'A way for startups to reach relevant investors, mentors and ecosystem stakeholders.' },
+        { tag: 'Atlas', title: 'Data on private capital', text: 'A database of funds, limited partners and ecosystem builders.' },
+        { tag: 'Orbit', title: 'Cohort management', text: 'Tools for incubators and programmes to run and track their cohorts.' },
+      ] },
       { t: 'h2', text: 'Get in touch' },
       { t: 'p', text: 'Startups, incubators and investors who want to know how this works can write to LabelNest at ankit@labelnest.in.' },
     ],
