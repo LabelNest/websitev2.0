@@ -46,7 +46,7 @@ export default function AvlokanBriefing() {
             Avlokan by NestLens: the first look at every funder, grant and competition
           </h1>
           <p style={{ ...P, fontSize: 18 }}>
-            Most founders do not need a full intelligence platform on day one. They need to know what money and programmes exist, which are open and whether they fit. Avlokan is that first look.
+            Most founders do not need a full intelligence platform on day one. They need to know what money and programmes exist, which are open and whether they fit. Avlokan is that first look. Most products build a sequel; we built a prequel. Avlokan is a micro product, the step before Atlas.
           </p>
           <p style={{ margin: '4px 0 0' }}>
             <a href={URL_AVLOKAN} style={{ display: 'inline-block', background: '#0F766E', color: '#fff', fontSize: 14, fontWeight: 600, padding: '11px 20px', borderRadius: 9 }}>Open Avlokan ↗</a>

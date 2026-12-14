@@ -11,6 +11,7 @@ const COLUMNS = [
     title: 'Products',
     links: [
       { label: 'Atlas', href: '/nestlens/intelligence' },
+      { label: 'Avlokan', href: 'https://avlokan.labelnest.in' },
       { label: 'Exchange', href: '/nestlens/exchange' },
       { label: 'Command', href: '/nestlens/command' },
       { label: 'Ascent', href: '/nestlens/capital' },
@@ -27,13 +28,8 @@ const COLUMNS = [
       { label: 'Pricing', href: '/nestlens/pricing' },
       { label: 'Who it is for', href: '/who-we-serve' },
       { label: 'Announcements', href: '/announcements' },
-      { label: 'Annual Review', href: '/annual-review' },
       { label: 'Briefings', href: '/briefings' },
-      { label: 'Avlokan: grants and programmes', href: 'https://avlokan.labelnest.in' },
-      { label: 'Prompt playbooks', href: '/briefings/playbooks' },
-      { label: 'Fundraising support', href: '/briefings/playbooks/fundraising-support' },
       { label: 'Research reports', href: '/reports' },
-      { label: 'Resource hub', href: 'https://nestlens.labelnest.in/DIY' },
     ],
   },
   {
