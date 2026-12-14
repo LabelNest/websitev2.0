@@ -34,6 +34,7 @@ export const PARTNERS: Partner[] = [
       'LaunchPadX is the Startup Acceleration Programme of VetriaAI Innovation Private Limited, based in Hyderabad. It supports startups with incubation, technology development and business support.',
       'Together with LabelNest, LaunchPadX introduces structured profiling and investment-readiness preparation early in the startup journey: LaunchPadX evaluates and supports its startups, and LabelNest provides Ascent, access to mentors through Connect and, where a founder consents, introductions to suitable investors.',
     ],
+    url: 'https://launchpadxv.in/',
     announcementSlug: 'labelnest-launchpadx-startup-readiness-partnership',
   },
   {
