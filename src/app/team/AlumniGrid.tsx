@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 import type { Alumni } from '@/lib/db'
 import { imgFrameStyle } from '@/lib/image'
+import { normalizeExternalUrl } from '@/lib/utils'
 
 const NOW_AT_TYPES = [
   { value: 'working',    label: 'Working at'    },
@@ -72,7 +73,7 @@ export default function AlumniGrid({ initial }: { initial: Alumni[] }) {
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: '.06em', textTransform: 'uppercase', color: '#2C6B4B', lineHeight: 1.4 }}>
               {nowAtLabel(a.now_at_type)}{' '}
               {a.now_at_url
-                ? <a href={a.now_at_url} target="_blank" rel="noopener noreferrer" style={{ color: '#2C6B4B', textDecoration: 'none' }}>{a.now_at_company}</a>
+                ? <a href={normalizeExternalUrl(a.now_at_url)} target="_blank" rel="noopener noreferrer" style={{ color: '#2C6B4B', textDecoration: 'none' }}>{a.now_at_company}</a>
                 : a.now_at_company}
             </div>
           ) : editing === a.id ? (
