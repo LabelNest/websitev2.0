@@ -9,7 +9,7 @@ export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/briefings/playbooks', {
-    title: 'Prompt playbooks: do it from your AI assistant — LabelNest',
+    title: 'Prompt playbooks: do it from your AI assistant',
     description: 'Short guides to finding funds, tracking grants, running your incubator and managing your fund or startup from Claude, ChatGPT, Gemini or Cursor, using the NestLens connector.',
   })
 }

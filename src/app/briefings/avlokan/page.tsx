@@ -10,7 +10,7 @@ const URL_AVLOKAN = 'https://avlokan.labelnest.in'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/briefings/avlokan', {
-    title: 'Avlokan by NestLens: the first look at every funder, grant and competition — LabelNest',
+    title: 'Avlokan by NestLens: the first look at every funder, grant and competition',
     description: 'Avlokan is a directory of grants, competitions, incubators, accelerators and venture studios for startups, built on NestLens data. What it is, who it is for, how to use it, and what the name means.',
   })
 }
