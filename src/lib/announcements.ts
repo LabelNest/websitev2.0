@@ -95,6 +95,10 @@ Read more: ${SITE_URL}/announcements/labelnest-sst-strategic-partnership
         ],
       },
       { t: 'p', text: 'LabelNest works with incubators and their portfolio startups, and with fund managers and investors.' },
+      { t: 'h2', text: 'What the partners say' },
+      { t: 'note', text: '\u201cAs a Venture Technology Partner, our mandate at Soft Skill Technology (SST) is to eliminate technical blind spots before they become fundraising roadblocks. Joining forces with LabelNest unites hands-on product architecture and scaling with structured investor readiness raising the bar for how early-stage ventures prepare for capital.\u201d Ritesh Selote, Founder & CEO, Soft Skill Technology' },
+      { t: 'note', text: '\u201cStartups need more than just access to technology or networks; they need the right enablers at every stage of their journey. This partnership brings together technology execution and ecosystem access to help founders move from vision to scalable ventures.\u201d Suganya Gautam, who led this partnership at LabelNest' },
+      { t: 'facts', items: [{ label: 'SST contact', value: 'ritesh@sstamdt.com' }] },
       { t: 'h2', text: 'What the partnership covers' },
       { t: 'p', text: "Each company supports the other's startup network, subject to service terms and availability." },
       {
