@@ -39,12 +39,12 @@ export const ANNOUNCEMENTS: Announcement[] = [
     date: '2026-12-14',
     tag: 'Ecosystem Partnership',
     readTime: '3 min read',
-    social: `LabelNest and LaunchPadX, the startup acceleration programme of VetriaAI Innovation, are partnering to help startups get evaluated, investor ready and connected.
+    social: `LabelNest and LaunchPadX, the startup acceleration programme of VetriaAI Innovation, are partnering to help startups get evaluated, investor ready and market ready.
 
 LaunchPadX brings incubation, technology development and business support.
 LabelNest brings Ascent: a structured data room, pitch deck analysis, a readiness score and progress view, plus access to mentors and investors through Connect.
 
-Introductions happen only with the founder's consent. We do not promise funding; we help founders prepare for it.
+NestLens Ascent users can now step into LaunchPadX, and LaunchPadX startups get Ascent from day one. Introductions happen only with the founder's consent. We do not promise funding; we help founders prepare for it.
 
 Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-partnership
 
@@ -68,6 +68,28 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
           },
         ],
       },
+      { t: 'h2', text: 'Two audiences, one path to market ready' },
+      { t: 'p', text: 'Each company puts the other\u2019s offer in front of its own startups, so founders meet the right help at the right moment.' },
+      {
+        t: 'compare',
+        left: {
+          title: 'For NestLens Ascent users',
+          bullets: [
+            'Startups already building their data room and readiness score on Ascent can now take the next step with LaunchPadX: incubation, technology development and business support',
+            'Readiness work done on Ascent carries into the LaunchPadX evaluation, so founders do not start again',
+            'A clearer route from investor ready to market ready, with a programme behind the product',
+          ],
+        },
+        right: {
+          title: 'For LaunchPadX startups',
+          bullets: [
+            'A structured Ascent workspace and readiness score from the start of the programme',
+            'Mentors and investor-mentors through Connect, and the grants and competitions database',
+            'A visible progress view that shows founders, and the programme team, what is left to fix',
+          ],
+        },
+      },
+      { t: 'p', text: 'In practice, LabelNest will tell its startup community about LaunchPadX, including in welcome and group emails, and LaunchPadX will present Ascent to its cohorts as part of its investment-readiness framework. Neither company presents the other\u2019s products, fees or outcomes as its own, and every introduction needs the founder\u2019s consent.' },
       { t: 'h2', text: 'How it works' },
       {
         t: 'steps',
