@@ -4,6 +4,7 @@ import type { OpenRole } from '@/lib/openRoles'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
+import { normalizeExternalUrl } from '@/lib/utils'
 
 const TRACKS = ['Data Research', 'HR', 'Marketing', 'Sales', 'Engineering & AI', 'Others'] as const
 
@@ -98,7 +99,7 @@ export default function CareersClient({ roles }: { roles: OpenRole[] }) {
                   <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 4 }}>{r.meta}</div>
                   <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700, fontSize: 15, color: 'var(--text)' }}>{r.title}</div>
                 </div>
-                <a href={r.apply_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 600, color: '#7A5217' }}>Apply →</a>
+                <a href={normalizeExternalUrl(r.apply_url)} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 600, color: '#7A5217' }}>Apply →</a>
               </div>
             ))}
 
