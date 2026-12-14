@@ -3,6 +3,7 @@ import { Newsreader, Hanken_Grotesk } from 'next/font/google'
 import ScrollToTop from '@/components/ScrollToTop'
 import KaiWidget from '@/components/KaiWidget'
 import Festive from '@/components/Festive'
+import { GA_SNIPPET } from '@/lib/analytics'
 import './globals.css'
 import './ln.css'
 
@@ -111,6 +112,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: GA_SNIPPET }} />
         <script
           dangerouslySetInnerHTML={{
             __html: `
