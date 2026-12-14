@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/appen', {
-    title: 'Appen Alternatives — NestLens Exchange vs Appen',
+    title: 'Appen Alternative: NestLens Exchange vs Appen',
     description: 'Looking for an Appen alternative? If you need crowdsourced data annotation, Appen is the right category. If you need private markets datasets, here is how NestLens Exchange compares.',
   })
 }

@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/sourcescrub', {
-    title: 'SourceScrub Alternatives — LabelNest vs SourceScrub',
+    title: 'SourceScrub Alternative: LabelNest vs SourceScrub',
     description: 'Looking for a SourceScrub alternative? How LabelNest compares for investors and analysts who need private-market data beyond deal sourcing, with India/SE Asia depth.',
   })
 }
