@@ -66,6 +66,9 @@ export default function WhoWeServePage() {
           </div>
         </section>
 
+        <section className="ln-wrap" style={{ padding: '0 0 72px' }}>
+          <p style={{ margin: 0, fontSize: 15 }}>Start from your group: <Link className="ln-tlink" href="/for/founders">founders</Link>, <Link className="ln-tlink" href="/for/incubators-and-ecosystem-builders">incubators and ecosystem builders</Link>, <Link className="ln-tlink" href="/for/investors-and-fund-managers">investors and fund managers</Link>, <Link className="ln-tlink" href="/for/companies-and-colleges">companies and colleges</Link>.</p>
+        </section>
       </main>
       <Footer />
     </>

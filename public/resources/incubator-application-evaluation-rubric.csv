@@ -1,0 +1,9 @@
+﻿Criterion,What the reviewer looks for,Weight (%) - edit to suit your programme,Score (1-5),Weighted score,Reviewer note
+Team,"Relevant experience, commitment and the ability to execute together",20,,=C2*D2/5,
+Problem and customer,A clear problem and a defined customer who feels it,15,,=C3*D3/5,
+Solution and product,What exists today and how it addresses the problem,15,,=C4*D4/5,
+Traction,"Users, revenue, pilots or other evidence of demand",15,,=C5*D5/5,
+Market,Size and reachability of the market,10,,=C6*D6/5,
+Fit with the programme,Whether this programme can help at this stage and in this sector,15,,=C7*D7/5,
+Scheme or grant eligibility,Meets the conditions of any scheme or grant the programme runs,10,,=C8*D8/5,
+Total,,=SUM(C2:C8),,=SUM(E2:E8),Selection threshold to be set by the programme
