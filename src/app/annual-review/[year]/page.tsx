@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { year } = await params
   const r = getReview(year)
-  if (!r || !isVisible(r)) return { title: 'Annual Review | LabelNest' }
+  if (!r || !isVisible(r)) return { title: 'Annual Review' }
   const base = await pageMetadata(`/annual-review/${year}`, {
     title: `${r.title}, LabelNest Annual Review ${r.edition.split(" · ")[0]}`,
     description: r.tagline,

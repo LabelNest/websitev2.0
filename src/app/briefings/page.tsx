@@ -8,7 +8,7 @@ import { imgFrameStyle } from '@/lib/image'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/briefings', {
-    title: 'Briefings | LabelNest on Private Markets, Data, and Building',
+    title: 'Briefings on private markets, data and building',
     description: "Direct writing from the LabelNest team on private markets, India's data infrastructure, and building products that work. Read the briefings.",
   })
 }

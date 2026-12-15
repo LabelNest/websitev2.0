@@ -8,7 +8,7 @@ import { PARTNERS, PARTNER_GROUPS } from '@/lib/partners'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/partners-and-clients', {
-    title: 'Partners and clients | LabelNest',
+    title: 'Partners and clients',
     description: 'The partners LabelNest builds with and the clients who use it, and how to become a partner or work with us.',
   })
 }

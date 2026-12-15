@@ -18,8 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const p = getPartner(slug)
-  if (!p) return { title: 'Partner | LabelNest' }
-  return pageMetadata(`/partners-and-clients/${slug}`, { title: `${p.name} | LabelNest partner`, description: p.summary })
+  if (!p) return { title: 'Partner' }
+  return pageMetadata(`/partners-and-clients/${slug}`, { title: `${p.name}, LabelNest partner`, description: p.summary })
 }
 
 export default async function PartnerPage({ params }: Props) {
