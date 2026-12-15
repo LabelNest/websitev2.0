@@ -47,7 +47,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
 What leads founders to investors is what makes them ready: a product that works, a market that has been tested and documents investors can trust.
 
 LaunchPadX brings technical feasibility, PoC and MVP development, market validation, business model and go-to-market work, pitch decks and financial models, subject to programme scope.
-LabelNest brings Ascent (data room, pitch deck analysis, readiness score) and connections to mentors and investors through Connect.
+LabelNest brings Ascent (data room, pitch deck analysis, readiness score), connections to mentors and investors through Connect, and Avlokan, the easiest place for founders to start finding funders, grants and competitions.
 
 Startups under LaunchPadX evaluation get complimentary Ascent access for three to four days. Introductions to investors and mentors depend on startup readiness, investor interest and the founder's consent, and we do not promise funding.
 
@@ -73,6 +73,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
       { t: 'pillars', items: [
         { tag: 'Ascent', title: 'A structured workspace for readiness', text: 'Company information and key documents in one place, with a data room, pitch deck analysis, a readiness score and a progress view. A library of 116 document templates across 59 document types, including pitch decks, financial models, cap tables and term sheets.' },
         { tag: 'Connect', title: 'Mentors and investors', text: 'Access to mentors, domain experts, legal partners and investors through the networks of both LaunchPadX and LabelNest, subject to startup readiness, investor interest and founder consent.' },
+        { tag: 'Avlokan', title: 'The easiest place to start', text: 'Avlokan by NestLens is LabelNest\u2019s first step into funding intelligence: a directory of grants, competitions, funds, venture studios and service providers, in India and worldwide. LaunchPadX founders can start with a free account.' },
         { tag: 'Grants', title: 'Grants and competitions', text: 'Access to LabelNest\u2019s grants and competitions database for startups on Ascent.' },
         { tag: 'Events', title: 'Joint webinars and awareness sessions', text: 'Run on a mutually approved basis for LaunchPadX startups.' },
         { tag: 'Cohort', title: 'A dedicated LaunchPadX cohort on Ascent', text: 'With an administrator dashboard for the programme team.' },
@@ -94,6 +95,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
           bullets: [
             'Complimentary Ascent access for three to four days during the initial evaluation, then a structured workspace and readiness score through the programme',
             'Mentors and investors through the networks of LaunchPadX and LabelNest, and the grants and competitions database',
+            'Avlokan, the easiest place to start looking for grants, competitions, funds and support',
             'A visible progress view that shows founders, and the programme team, what is left to fix',
           ],
         },
@@ -154,12 +156,13 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
         { tag: 'Investors', title: 'An investor track', text: 'Pitch deck, financial model and valuation support, investor introductions, and help with term sheets, legal documents and post-funding filings.' },
         { tag: 'Funding', title: 'A funding route', text: 'Through SEBI-registered angel funds, alongside some private investors.' },
       ] },
-      { t: 'contact', title: 'Find Out More', items: [{ label: 'LaunchPadX', value: 'launchpadxv.in', href: 'https://launchpadxv.in/' }, { label: 'VetriaAI Innovation Private Limited', value: 'vetriaai.com', href: 'https://vetriaai.com/' }, { label: 'Challa Aditya, Director of Operations', value: 'aditya@vetriaai.com', href: 'mailto:aditya@vetriaai.com' }] },
+      { t: 'contact', title: 'Find Out More', items: [{ label: 'LaunchPadX', value: 'launchpadxv.in', href: 'https://launchpadxv.in/' }, { label: 'VetriaAI Innovation Private Limited', value: 'vetriaai.com', href: 'https://vetriaai.com/' }, { label: 'Avlokan by NestLens', value: 'avlokan.labelnest.in', href: 'https://avlokan.labelnest.in/' }, { label: 'Challa Aditya, Director of Operations', value: 'aditya@vetriaai.com', href: 'mailto:aditya@vetriaai.com' }] },
       { t: 'h2', text: 'About LabelNest' },
       { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform brings founders, investors and ecosystem builders onto one source of structured information.' },
       { t: 'pillars', items: [
         { tag: 'Ascent', title: 'Investment readiness for startups', text: 'An investor-ready data room, pitch deck analysis and a readiness score with a progress view.' },
         { tag: 'Connect', title: 'Reaching investors and mentors', text: 'A way for startups to reach relevant investors, mentors and ecosystem stakeholders.' },
+        { tag: 'Avlokan', title: 'The easy way in to Atlas', text: 'A directory of grants, competitions, funds, venture studios and service providers for founders, with a free account to start and Atlas for going deeper.' },
         { tag: 'Atlas', title: 'Data on private capital', text: 'A database of funds, limited partners and ecosystem builders.' },
         { tag: 'Orbit', title: 'Cohort management', text: 'Tools for incubators and programmes to run and track their cohorts.' },
       ] },
