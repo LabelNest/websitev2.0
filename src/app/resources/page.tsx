@@ -10,7 +10,7 @@ export const revalidate = 3600
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/resources', {
     title: 'Free resources for incubators and founders',
-    description: 'Free templates for incubator programmes: mentor session log, cohort tracking sheet and application evaluation rubric.',
+    description: 'Free templates and guides for incubator programmes: mentor log, cohort tracking, evaluation rubric, utilisation certificate and how to start.',
   })
 }
 
@@ -25,7 +25,7 @@ export default function ResourcesIndex() {
       <main style={{ paddingTop: 64 }}>
         <section style={{ maxWidth: 760, margin: '0 auto', padding: '48px 24px 72px' }}>
           <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(28px,4.2vw,42px)', fontWeight: 800, letterSpacing: '-.03em', lineHeight: 1.08, color: 'var(--text)', margin: '0 0 16px' }}>Free resources for incubators</h1>
-          <p style={{ fontSize: 17, lineHeight: 1.6, margin: '0 0 24px' }}>Free templates for running an incubator or accelerator programme in India. Download, adapt and keep them.</p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, margin: '0 0 24px' }}>Free templates and guides for running an incubator or accelerator programme in India. Download, adapt and keep them.</p>
           {RESOURCES.map(r => (
             <div key={r.slug} style={box}>
               <h2 style={{ fontSize: 18, margin: '0 0 6px' }}><Link href={`/resources/${r.slug}`}>{r.h1.charAt(0).toUpperCase() + r.h1.slice(1)}</Link></h2>

@@ -8,10 +8,15 @@ export const RESOURCES_CHECKED = '2026-12-15'
 
 export const orbitHref = (campaign: string): string => `${ORBIT_URL}/?utm_source=labelnest&utm_medium=web&utm_campaign=${encodeURIComponent(campaign)}`
 
+export interface GuideSection { heading: string; paragraphs?: string[]; items?: string[]; ordered?: boolean }
 export interface Resource {
-  slug: string; title: string; description: string; h1: string; lead: string; file: string; fileLabel: string
-  columns: string[]; steps: string[]; faqs: [string, string][]; related: string[]; orbitCampaign: string
+  slug: string; title: string; description: string; h1: string; lead: string
+  // Templates have a download, columns and steps; guides have sections, sources and a note instead.
+  file?: string; fileLabel?: string; columns?: string[]; steps?: string[]
+  sections?: GuideSection[]; sources?: { label: string; href: string }[]; note?: string
+  faqs: [string, string][]; related: string[]; orbitCampaign: string
 }
+export const ORBIT_FORM_BUILDER_URL = `${ORBIT_URL}/tools/incubator-application-form-builder?utm_source=labelnest&utm_medium=web&utm_campaign=resources`
 
 export const RESOURCES: Resource[] = [
   {
@@ -58,9 +63,88 @@ export const RESOURCES: Resource[] = [
     faqs: [
       ['How do you evaluate incubator applications?', 'Score every applicant against the same weighted criteria, such as team, problem, traction, market and fit with the programme, then compare totals across reviewers.'],
       ['Are the weights fixed?', 'No. The starting weights are a default for you to edit. Change them to match what your programme values and keep the total at 100.'],
-      ['Can I collect the applications with a form?', 'Yes. Orbit handles application intake, screening and evaluation rounds for programmes.'],
+      ['Can I collect the applications with a form?', 'Yes. Orbit has an incubator application form template with India-ready fields and a matching scoring sheet, and applications arrive in your programme there.'],
     ],
     related: ['mentor-session-log-template', 'incubator-cohort-tracking-sheet'], orbitCampaign: 'incubator-application-evaluation-rubric',
+  },
+  {
+    slug: 'utilisation-certificate-incubator-grant',
+    title: 'Utilisation Certificate for Incubator Grants',
+    description: 'Plain-English steps to prepare a utilisation certificate for an incubator grant, with links to official sources.',
+    h1: 'Utilisation certificate for an incubator grant',
+    lead: 'A utilisation certificate states that a grant was spent on the purpose it was sanctioned for. This guide sets out the steps an incubator usually follows to prepare one, and the records to keep from the first day so the certificate is easy to produce.',
+    sections: [
+      { heading: 'What a utilisation certificate is', paragraphs: ['Government grants are released with conditions. The utilisation certificate, often called a UC, tells the funder how much of the grant was received, how much was spent and on what, and what balance remains. Funders commonly ask for one with each tranche claim or each year, as the sanction letter sets out.'] },
+      { heading: 'Steps to prepare one', ordered: true, items: [
+        'Read the sanction letter and the scheme guidelines first. They name the format, the heads of expenditure and the attachments, and formats differ between ministries and schemes.',
+        'Keep the grant in its own bank account and record every payment with an invoice or other proof and the approval behind it.',
+        'Group the spending under the heads the sanction letter lists, and compare each head with what was approved.',
+        'Reconcile the totals with your books and the bank statement, so received, spent and balance agree.',
+        "Fill in the funder's own format. Do not rebuild it from another scheme's form.",
+        "Get it signed as the funder requires. Ministry instructions for government grants, for example, ask for a chartered accountant to issue the certificate, with the accountant's membership number, and for the organisation's authorised signatory to countersign it. Confirm who signs for your scheme.",
+        'Submit it with the attachments the scheme asks for, such as audited accounts or a progress report, and keep a copy with proof of submission.',
+      ] },
+      { heading: 'Records to keep through the grant period', items: [
+        'The sanction letter, the scheme terms and any approved changes',
+        'Bank statements for the grant account',
+        'Invoices and payment proofs, filed by head of expenditure',
+        'Mentor sessions, cohort records and the milestones each startup reached',
+        'Programme outputs the funder asked you to report, such as startups supported',
+      ] },
+      { heading: 'Start managing your centre before you register', paragraphs: ['You do not have to wait for registration or a sanction to work in an organised way. If cohort records, mentor hours, milestones and programme finance live in one workspace from the first day, the evidence a funder asks for is already in one place. Orbit is software for incubators and accelerators to run programmes, and the mentor session log and cohort tracking sheet below give you a starting structure.'] },
+    ],
+    sources: [
+      { label: 'Startup India: Guidelines for the Startup India Seed Fund Scheme (official PDF)', href: 'https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Guidelines%20for%20Startup%20India%20Seed%20Fund%20Scheme.pdf' },
+      { label: 'Startup India: Handbook for Incubator Managers (official PDF)', href: 'https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/incubator_page_content/Handbook%20for%20Incubator%20Managers.pdf' },
+      { label: 'Example of ministry instructions on utilisation certificates (Ministry of Culture)', href: 'https://www.indiaculture.gov.in/sites/default/files/Schemes/InstructionsonUtilizationCertificatePAGS_23.10.2017.pdf' },
+    ],
+    note: 'This guide is general information, not legal, tax or accounting advice. We link to the official documents and do not copy their forms. Check your sanction letter, the scheme guidelines and your chartered accountant.',
+    faqs: [
+      ['What is a utilisation certificate?', 'A statement that a grant was used for the purpose it was sanctioned for, showing the amount received, the amount spent and the balance.'],
+      ['Who signs a utilisation certificate for an incubator grant?', "It depends on the scheme. Ministry instructions for government grants ask for a chartered accountant to issue it and the organisation's authorised signatory to countersign. Check your sanction letter."],
+      ['Is there one standard format?', 'No. Formats differ between ministries and schemes. Use the one in your sanction letter or scheme guidelines.'],
+      ['What should an incubator keep from day one?', 'The sanction letter, grant bank statements, invoices and payment proofs by head of expenditure, and programme records such as mentor sessions, cohort data and milestones.'],
+    ],
+    related: ['mentor-session-log-template', 'incubator-cohort-tracking-sheet', 'how-to-start-an-incubator-in-india'], orbitCampaign: 'utilisation-certificate-incubator-grant',
+  },
+  {
+    slug: 'how-to-start-an-incubator-in-india',
+    title: 'How to Start an Incubator in India',
+    description: 'A step-by-step guide to launching an incubator in India: legal structure, funding schemes and a first-year plan.',
+    h1: 'How to start an incubator in India',
+    lead: 'Starting an incubator in India means choosing a focus, forming a legal entity, finding funding and running a first cohort. This guide takes the steps in order and shows how to run your centre in an organised way before registration is complete.',
+    sections: [
+      { heading: '1. Decide what the incubator is for', paragraphs: ['Pick a sector or stage, a city and the kind of startup you want to serve. Decide what you will offer: space, mentors, access to funding, access to customers. A narrow focus is easier to staff and easier to explain to funders and founders.'] },
+      { heading: '2. Choose a legal structure', paragraphs: ['Incubators in India are usually set up as a society, a trust or a Section 8 company. Which one fits depends on who will fund you and what that funder requires. Startup India lists different entity requirements for different incubator schemes, so read the rules of any scheme you plan to apply to before you register.'] },
+      { heading: '3. Look at how it will be funded', paragraphs: ["Funding for incubators can come from government schemes, state startup policies, corporate and CSR partners, and fees or equity from the startups you support. The Startup India Seed Fund Scheme, run by DPIIT, gives grants to eligible incubators under its published guidelines. Check each scheme's own guidelines for eligibility, amounts and conditions."] },
+      { heading: '4. Design the programme', items: [
+        'Length of a cohort, number of startups and how often you run one',
+        'An application form that collects what you need to select well, such as the free Orbit application form template',
+        'A selection rubric, such as the incubator application evaluation rubric',
+        'A mentor network and a way to log every session',
+        'Milestones for each startup and a way to review them with the cohort',
+      ] },
+      { heading: '5. Plan the first year', ordered: true, items: [
+        'Quarter 1: register the entity, open the bank account, write your policies, design the programme and build the application form and mentor network.',
+        'Quarter 2: open applications, screen and select the first cohort.',
+        'Quarter 3: run the cohort, log mentor hours and track milestones for every startup.',
+        'Quarter 4: review results, prepare your first impact report, hold a demo day and plan the second cohort.',
+      ] },
+      { heading: 'Start managing your centre before you register', paragraphs: ['The application form, the selection rubric, the mentor log and the cohort tracking sheet do not depend on registration, so you can set them up now. Orbit is software for incubators and accelerators to run programmes. Starting there means applicants, mentors and records are already organised when registration and funding arrive.'] },
+    ],
+    sources: [
+      { label: 'Startup India: incubator schemes (official)', href: 'https://www.startupindia.gov.in/content/sih/en/incubator-schemes.html' },
+      { label: 'Startup India: Guidelines for the Startup India Seed Fund Scheme (official PDF)', href: 'https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Guidelines%20for%20Startup%20India%20Seed%20Fund%20Scheme.pdf' },
+      { label: 'Startup India: Handbook for Incubator Managers (official PDF)', href: 'https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/incubator_page_content/Handbook%20for%20Incubator%20Managers.pdf' },
+    ],
+    note: 'This guide is general information, not legal or financial advice. Scheme rules change, so confirm eligibility and amounts in the official documents above before you register or apply.',
+    faqs: [
+      ['What legal structure does an incubator in India need?', 'Incubators are usually set up as a society, a trust or a Section 8 company. The right one depends on your funders, because schemes set their own entity requirements.'],
+      ['Do I need to register before I start?', 'You need a legal entity to receive funds or apply to most schemes. You can design the programme, the application form, the rubric and the mentor network before you register.'],
+      ['Which schemes fund incubators in India?', "The Startup India Seed Fund Scheme is one, with its own guidelines. States also run startup policies. Check each scheme's official guidelines for eligibility."],
+      ['How long should a cohort run?', 'Programmes run from a few months to a year. Choose a length that fits your sector and the stage of the startups you take.'],
+    ],
+    related: ['incubator-application-evaluation-rubric', 'mentor-session-log-template', 'utilisation-certificate-incubator-grant'], orbitCampaign: 'how-to-start-an-incubator-in-india',
   },
 ]
 export const resourceBySlug = (slug: string): Resource | undefined => RESOURCES.find(r => r.slug === slug)
@@ -121,7 +205,7 @@ export const HUBS: Hub[] = [
         { label: 'Orbit', href: '/nestlens/orbit', note: P.orbit },
         { label: 'Ascent', href: '/nestlens/capital', note: P.ascent },
       ] },
-      { heading: 'Free templates', links: RESOURCES.map(r => ({ label: r.h1.charAt(0).toUpperCase() + r.h1.slice(1), href: `/resources/${r.slug}`, note: r.description })) },
+      { heading: 'Free templates and guides', links: [{ label: 'Incubator application form builder', href: ORBIT_FORM_BUILDER_URL, note: 'India-ready application form and scoring sheet, built in Orbit.', external: true }, ...RESOURCES.map(r => ({ label: r.h1.charAt(0).toUpperCase() + r.h1.slice(1), href: `/resources/${r.slug}`, note: r.description }))] },
       { heading: 'Connect your cohort', links: [
         { label: 'Connect', href: '/nestlens/connect', note: P.connect },
         { label: 'Avlokan', href: `${AVLOKAN_URL}/?ref=labelnest-hub-incubators`, note: P.avlokan, external: true },
