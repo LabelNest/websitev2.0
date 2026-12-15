@@ -43,7 +43,7 @@ async function notifyContactSubmission(senderName: string, senderEmail: string, 
   if (await viaGateway(to, senderEmail, subjectLine, htmlBody)) return
   const apiKey = process.env.BREVO_API_KEY
   if (!apiKey) {
-    console.warn('[contact] BREVO_API_KEY not configured — notification not sent')
+    console.warn('[contact] BREVO_API_KEY not configured, notification not sent')
     return
   }
   try {

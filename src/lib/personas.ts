@@ -66,7 +66,7 @@ export const PERSONAS: Persona[] = [
     label: 'Ecosystem Partner (SP)',
     stack: 'Atlas + Connect',
     stackHref: '/nestlens/intelligence',
-    blurb: 'Law firms, auditors, and consultants — get found through Atlas, or join Connect as a vetted mentor or audit partner.',
+    blurb: 'Law firms, auditors, and consultants, get found through Atlas, or join Connect as a vetted mentor or audit partner.',
     cta: 'Explore Atlas',
     color: '#1F3A5F',
   },
@@ -94,7 +94,7 @@ export const PERSONAS: Persona[] = [
 
 export const ATLAS_NOTE = {
   title: 'Atlas underlies all of it.',
-  body: 'GPs, LPs, Funds, Ecosystem Partners, Ecosystem Builders, researchers, and boutique firms all research through Atlas first — it\'s the shared intelligence layer, not just one persona\'s product.',
+  body: 'GPs, LPs, Funds, Ecosystem Partners, Ecosystem Builders, researchers, and boutique firms all research through Atlas first, it\'s the shared intelligence layer, not just one persona\'s product.',
 }
 
 export const WHO_WE_SERVE_TAGLINE = 'One ecosystem. Different entry points.'

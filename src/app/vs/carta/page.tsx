@@ -46,8 +46,8 @@ const DATA: VsPageData = {
     { feature: 'Grant and competition discovery', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'Included', verdict: 'win' } },
     { feature: 'Pricing (India)', competitor: { text: 'Sales-quoted, $2K-$20K+ annually', verdict: 'mid' }, labelnest: { text: 'Credit-based, INR-friendly', verdict: 'win' } },
   ],
-  calloutTitle: 'What Carta does better than us — honestly.',
-  calloutBody: 'Carta is the gold standard for cap table and equity management. If you have already raised and need ESOP administration, 409A valuations, or fund admin — use Carta. Capital Readiness solves what comes before: getting ready to raise in the first place, especially for Indian founders.',
+  calloutTitle: 'What Carta does better than us, honestly.',
+  calloutBody: 'Carta is the gold standard for cap table and equity management. If you have already raised and need ESOP administration, 409A valuations, or fund admin, use Carta. Capital Readiness solves what comes before: getting ready to raise in the first place, especially for Indian founders.',
   extra: {
     tag: 'Better together?',
     heading: 'Sequential, not competitive.',

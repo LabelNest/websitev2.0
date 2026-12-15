@@ -193,7 +193,7 @@ function BriefingsSection({ showToast }: { showToast:(m:string)=>void }) {
             <Input label="Slug" value={form.slug} onChange={F('slug')} required placeholder="url-friendly-slug" />
           </div>
           <Input label="Summary (listing card)" value={form.summary} onChange={F('summary')} rows={2} placeholder="Short summary shown on listing" />
-          <Input label="Content (Markdown — ## headings, blank lines = paragraphs)" value={form.content} onChange={F('content')} rows={8} placeholder="## Section&#10;&#10;Paragraph..." />
+          <Input label="Content (Markdown, ## headings, blank lines = paragraphs)" value={form.content} onChange={F('content')} rows={8} placeholder="## Section&#10;&#10;Paragraph..." />
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:12}}>
             <Input label="Scope" value={form.scope} onChange={F('scope')} placeholder="e.g. Intelligence" />
             <Input label="Date" value={form.date} onChange={F('date')} placeholder="e.g. Jun 27, 2026" />
@@ -336,8 +336,8 @@ function TeamMembersPanel({ showToast }: { showToast:(m:string)=>void }) {
     })})
     movingToAlumniLock.current = false
     setMovingToAlumni(false)
-    if (!deactivateRes.ok) { showToast('✗ Alumni record created, but could not hide the team member — hide them manually'); return }
-    setModal(false); load(); showToast(`✓ ${form.name} moved to Alumni — edit their "Now at" details from the Alumni tab`)
+    if (!deactivateRes.ok) { showToast('✗ Alumni record created, but could not hide the team member, hide them manually'); return }
+    setModal(false); load(); showToast(`✓ ${form.name} moved to Alumni, edit their "Now at" details from the Alumni tab`)
   }
 
   const F=(k:keyof typeof form)=>(v:string)=>setForm(f=>({...f,[k]:v}))
@@ -391,7 +391,7 @@ function TeamMembersPanel({ showToast }: { showToast:(m:string)=>void }) {
                 {movingToAlumni ? 'Moving…' : 'Move to Alumni →'}
               </button>
               <div style={{ fontSize:11, color:S.text3, marginTop:6 }}>
-                Creates a real alumni card and hides this team member — separate from the Active toggle above, which only hides them.
+                Creates a real alumni card and hides this team member, separate from the Active toggle above, which only hides them.
               </div>
             </div>
           )}
@@ -433,7 +433,7 @@ function AlumniPanel({ showToast }: { showToast:(m:string)=>void }) {
   async function handleDelete(a:Alumni) { await fetch('/api/admin/alumni',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:a.id})}); load(); showToast('✓ Alumni removed') }
 
   const F=(k:keyof typeof form)=>(v:string)=>setForm(f=>({...f,[k]:v}))
-  const tableRows=rows.map(a=>({ Name:a.name, Role:a.role, Email:a.email?<span style={{color:S.text2,fontFamily:'JetBrains Mono,monospace',fontSize:11}}>{a.email}</span>:<span style={{color:S.text3,fontStyle:'italic',fontSize:11}}>—</span>, 'Now at':a.now_at_company?<span style={{color:S.green}}>{a.now_at_company}</span>:<span style={{color:S.text3,fontStyle:'italic'}}>Not set</span>, Status:<Badge label={a.is_active?'Visible':'Hidden'} color={a.is_active?S.blue:S.text3} />, __raw:a }))
+  const tableRows=rows.map(a=>({ Name:a.name, Role:a.role, Email:a.email?<span style={{color:S.text2,fontFamily:'JetBrains Mono,monospace',fontSize:11}}>{a.email}</span>:<span style={{color:S.text3,fontStyle:'italic',fontSize:11}}>-</span>, 'Now at':a.now_at_company?<span style={{color:S.green}}>{a.now_at_company}</span>:<span style={{color:S.text3,fontStyle:'italic'}}>Not set</span>, Status:<Badge label={a.is_active?'Visible':'Hidden'} color={a.is_active?S.blue:S.text3} />, __raw:a }))
 
   function copyLink(a:Alumni) {
     const link = `https://labelnest.in/alumni/update?token=${a.update_token}`
@@ -445,12 +445,12 @@ function AlumniPanel({ showToast }: { showToast:(m:string)=>void }) {
     const firstName = a.name.split(' ')[0]
     return {
       to: a.email || '(add email first)',
-      subject: `Your LabelNest alumni card — update where you are now`,
+      subject: `Your LabelNest alumni card, update where you are now`,
       body: `Hi ${firstName},
 
 Hope you're doing well. We've rebuilt the LabelNest team page and every alumni has a card on the wall.
 
-If you'd like, you can update your card to show where you're working now — just takes a minute:
+If you'd like, you can update your card to show where you're working now, just takes a minute:
 
 ${link}
 
@@ -458,7 +458,7 @@ It'll show "Now at [Company]" on your card at labelnest.in/team.
 
 No rush, and no obligation. The link is yours to use anytime.
 
-— The LabelNest team
+- The LabelNest team
 contact@labelnest.in`
     }
   }
@@ -477,7 +477,7 @@ contact@labelnest.in`
 
       {tab === 'directory' && (
         <>
-          <div style={{ marginBottom:10, fontSize:12.5, color:S.text3 }}>All alumni are permanent — never deleted, only hidden.</div>
+          <div style={{ marginBottom:10, fontSize:12.5, color:S.text3 }}>All alumni are permanent, never deleted, only hidden.</div>
           <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:14 }}><Btn label="+ Add alumni" onClick={openAdd} /></div>
           <Table cols={['Name','Role','Email','Now at','Status']} rows={tableRows} onEdit={openEdit} onDelete={handleDelete} />
         </>
@@ -486,7 +486,7 @@ contact@labelnest.in`
       {tab === 'outreach' && (
         <>
           <div style={{ marginBottom:16, padding:'12px 16px', background:`${S.blue}10`, border:`1px solid ${S.blue}30`, borderRadius:10, fontSize:12.5, color:S.text2, lineHeight:1.65 }}>
-            Each alumni has a personal link. Share it and they can update their "Now at" card themselves. Email service will be wired in — for now copy the link or draft the email.
+            Each alumni has a personal link. Share it and they can update their "Now at" card themselves. Email service will be wired in, for now copy the link or draft the email.
           </div>
           <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
             {rows.map(a=>(
@@ -562,7 +562,7 @@ contact@labelnest.in`
             <div style={{ background:S.surface, border:`1px solid ${S.bord2}`, borderRadius:18, padding:32, width:'100%', maxWidth:580, position:'relative', maxHeight:'88vh', overflowY:'auto' }}>
               <div style={{ position:'absolute', top:0, left:0, right:0, height:3, background:`linear-gradient(90deg,${S.blue},${S.pink})`, borderRadius:'18px 18px 0 0' }} />
               <button onClick={()=>setEmailModal(null)} style={{ position:'absolute', top:14, right:14, width:28, height:28, borderRadius:7, border:`1px solid ${S.border}`, background:'rgba(14,27,46,.05)', color:S.text2, cursor:'pointer', fontSize:16, display:'flex', alignItems:'center', justifyContent:'center' }}>×</button>
-              <div style={{ fontFamily:'Bricolage Grotesque,sans-serif', fontWeight:800, fontSize:18, color:S.text, marginBottom:4 }}>Email draft — {emailModal.name}</div>
+              <div style={{ fontFamily:'Bricolage Grotesque,sans-serif', fontWeight:800, fontSize:18, color:S.text, marginBottom:4 }}>Email draft, {emailModal.name}</div>
               <div style={{ fontSize:12, color:S.text3, marginBottom:20 }}>Email service will be wired later. Copy this and send manually for now.</div>
               <div style={{ display:'flex', flexDirection:'column', gap:8, marginBottom:16 }}>
                 <div style={{ display:'flex', gap:8, alignItems:'center' }}>
@@ -633,7 +633,7 @@ function FellowsPanel({ showToast }: { showToast:(m:string)=>void }) {
             <Input label="Name" value={form.name} onChange={F('name')} required />
             <Input label="Role" value={form.role} onChange={F('role')} placeholder="Research Fellow" />
           </div>
-          <Input label="Cohort" value={form.cohort} onChange={F('cohort')} required placeholder="e.g. NestLabs · Cohort 2 · Data Research" hint="Shown verbatim as the /team section header for this group. New cohorts don't need a code change — just type the label here." />
+          <Input label="Cohort" value={form.cohort} onChange={F('cohort')} required placeholder="e.g. NestLabs · Cohort 2 · Data Research" hint="Shown verbatim as the /team section header for this group. New cohorts don't need a code change, just type the label here." />
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}}>
             <Input label="Department (optional)" value={form.department} onChange={F('department')} placeholder="e.g. Data Research" />
             <Input label="Sort order" value={form.sort_order} onChange={F('sort_order')} type="number" />
@@ -651,7 +651,7 @@ function FellowsPanel({ showToast }: { showToast:(m:string)=>void }) {
           <Input label="Quote (optional)" value={form.quote} onChange={F('quote')} rows={2} placeholder="A single quote or what they're working on" />
           <SelectField label="Cohort status" value={form.status} onChange={F('status')} options={['active','completed']} />
           <div style={{ fontSize:11, color:S.text3, marginTop:-6, marginBottom:12 }}>
-            &quot;Completed&quot; keeps them visible on /team under their cohort (permanent, like alumni) but flags they&apos;ve moved on — use this once a cohort ends instead of hiding the fellow.
+            &quot;Completed&quot; keeps them visible on /team under their cohort (permanent, like alumni) but flags they&apos;ve moved on, use this once a cohort ends instead of hiding the fellow.
           </div>
           <Toggle label="Active (visible on team page)" checked={form.is_active} onChange={v=>setForm(f=>({...f,is_active:v}))} />
         </Modal>
@@ -777,7 +777,7 @@ function LegalSection({ showToast }: { showToast:(m:string)=>void }) {
                 <Input label="Last updated" value={form.last_updated} onChange={F('last_updated')} placeholder="May 31, 2026" />
               </div>
               <Input label="Intro (shown as callout)" value={form.intro} onChange={F('intro')} rows={3} placeholder="Short intro paragraph..." />
-              <Input label="Body (HTML — rendered directly on /legal/[slug])" value={form.body_markdown} onChange={F('body_markdown')} rows={14} placeholder="<h2 id='section-1'>Section 1</h2>&#10;<p>Content...</p>" hint="Use <h2 id=...> for TOC anchor detection. Store as HTML — dangerouslySetInnerHTML renders it." />
+              <Input label="Body (HTML, rendered directly on /legal/[slug])" value={form.body_markdown} onChange={F('body_markdown')} rows={14} placeholder="<h2 id='section-1'>Section 1</h2>&#10;<p>Content...</p>" hint="Use <h2 id=...> for TOC anchor detection. Store as HTML, dangerouslySetInnerHTML renders it." />
             </Modal>
           )}
         </>
@@ -904,7 +904,7 @@ function UploadSection({ showToast }: { showToast:(m:string)=>void }) {
     const file=e.target.files?.[0]; if(!file) return
     setUploading(true); setFilename(file.name); setPct(0); setLastUrl('')
     const res=await fetch('/api/admin/upload',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({filename:file.name,contentType:file.type,folder}) })
-    if(!res.ok){ setUploading(false); showToast('❌ Upload failed — check R2 credentials'); return }
+    if(!res.ok){ setUploading(false); showToast('❌ Upload failed, check R2 credentials'); return }
     const {uploadUrl,publicUrl}=await res.json()
     const xhr=new XMLHttpRequest()
     xhr.upload.onprogress=ev=>setPct(Math.round(ev.loaded/ev.total*100))
@@ -1024,7 +1024,7 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
       const d = await r.json()
       if (r.ok) { showToast(`✓ ${d.inserted} inserted, ${d.skipped} skipped`); setShowImport(false); setImportText(''); load() }
       else showToast(`✗ ${d.error||'Import failed'}`)
-    } catch { showToast('✗ Import failed — network error') }
+    } catch { showToast('✗ Import failed, network error') }
     setImportBusy(false)
   }
 
@@ -1046,7 +1046,7 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
       if (r.ok && d.inserted > 0) { showToast(`✓ ${addEmail} added`); setAddEmail(''); setAddName(''); load() }
       else if (r.ok && d.skipped > 0) showToast('✗ Already subscribed')
       else showToast(`✗ ${d.error||'Add failed'}`)
-    } catch { showToast('✗ Add failed — network error') }
+    } catch { showToast('✗ Add failed, network error') }
     setAddBusy(false)
   }
 
@@ -1058,7 +1058,7 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
       const d = await r.json()
       if (r.ok) { showToast(`✓ Broadcast sent to ${d.sent} subscribers`); loadCampaigns() }
       else showToast(`✗ ${d.error || 'Send failed'}${d.detail ? `: ${d.detail}` : ''}`)
-    } catch { showToast('✗ Send failed — network error') }
+    } catch { showToast('✗ Send failed, network error') }
     setSending(false)
   }
   async function sendTest() {
@@ -1067,9 +1067,9 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
     try {
       const r = await fetch('/api/admin/newsletter/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...composeForm,recipients:composeForm.test_email,test:true})})
       const d = await r.json()
-      if (r.ok) { showToast(`✓ Test sent to ${composeForm.test_email} — tracked in History`); loadCampaigns() }
+      if (r.ok) { showToast(`✓ Test sent to ${composeForm.test_email}, tracked in History`); loadCampaigns() }
       else showToast(`✗ ${d.error || 'Test send failed'}${d.detail ? `: ${d.detail}` : ''}`)
-    } catch { showToast('✗ Test send failed — network error') }
+    } catch { showToast('✗ Test send failed, network error') }
     setSending(false)
   }
 
@@ -1109,10 +1109,10 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
           {showImport && (
             <div style={{ background:S.surface, border:`1px solid ${S.bord2}`, borderRadius:14, padding:18, marginBottom:12 }}>
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:10 }}>
-                <div style={{ fontFamily:'JetBrains Mono,monospace', fontSize:9.5, letterSpacing:'.1em', textTransform:'uppercase', color:S.text3 }}>Bulk import — CSV or one email per line</div>
+                <div style={{ fontFamily:'JetBrains Mono,monospace', fontSize:9.5, letterSpacing:'.1em', textTransform:'uppercase', color:S.text3 }}>Bulk import, CSV or one email per line</div>
                 <button onClick={()=>{ setShowImport(false); setImportText('') }} style={{ background:'none', border:'none', color:S.text3, cursor:'pointer', fontSize:16 }}>✕</button>
               </div>
-              <div style={{ fontSize:11.5, color:S.text3, marginBottom:8 }}>Columns: <code style={{ background:'rgba(14,27,46,.06)', padding:'1px 5px', borderRadius:4 }}>email, name, source</code> — only email is required. Or upload a .csv file.</div>
+              <div style={{ fontSize:11.5, color:S.text3, marginBottom:8 }}>Columns: <code style={{ background:'rgba(14,27,46,.06)', padding:'1px 5px', borderRadius:4 }}>email, name, source</code>, only email is required. Or upload a .csv file.</div>
               <div style={{ display:'flex', gap:8, marginBottom:8 }}>
                 <label style={{ background:S.bg2, border:`1px solid ${S.bord2}`, borderRadius:8, padding:'7px 12px', fontSize:12, color:S.text2, cursor:'pointer' }}>
                   Upload CSV <input type="file" accept=".csv,text/csv" onChange={onCSVFile} style={{ display:'none' }} />
@@ -1144,14 +1144,14 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
                   {subs.length > 0 ? subs.map((s,i)=>(
                     <tr key={i} style={{ borderBottom:`1px solid rgba(14,27,46,.04)` }}>
                       <td style={{ padding:'11px 14px', fontSize:13, color:S.blue }}><a href={`mailto:${s.email}`} style={{ color:S.blue }}>{s.email}</a></td>
-                      <td style={{ padding:'11px 14px', fontSize:12.5, color:S.text2 }}>{s.name||'—'}</td>
+                      <td style={{ padding:'11px 14px', fontSize:12.5, color:S.text2 }}>{s.name||'-'}</td>
                       <td style={{ padding:'11px 14px' }}><Badge label={s.source} color={S.text3} /></td>
                       <td style={{ padding:'11px 14px' }}><Badge label={s.status} color={S.green} /></td>
                       <td style={{ padding:'11px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text3 }}>{s.created_at?.slice(0,10)}</td>
                       <td style={{ padding:'11px 14px' }}><Btn label="Remove" small outline color='#9B2C2C' onClick={()=>{ fetch('/api/admin/newsletter',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:s.id})}); load(); showToast('✓ Removed') }} /></td>
                     </tr>
                   )) : (
-                    <tr><td colSpan={6} style={{ padding:'32px 14px', textAlign:'center', color:S.text3, fontSize:13 }}>No subscribers yet — add one above or bulk import your Brevo list</td></tr>
+                    <tr><td colSpan={6} style={{ padding:'32px 14px', textAlign:'center', color:S.text3, fontSize:13 }}>No subscribers yet, add one above or bulk import your Brevo list</td></tr>
                   )}
                 </tbody>
               </table>
@@ -1224,12 +1224,12 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
                       {r.subject}
                       {r.recipient_filter==='test' && <span style={{ marginLeft:8 }}><Badge label="Test" color={S.blue} /></span>}
                     </td>
-                    <td style={{ padding:'12px 14px' }}><Badge label={r.template_name || '—'} color={S.text3} /></td>
+                    <td style={{ padding:'12px 14px' }}><Badge label={r.template_name || '-'} color={S.text3} /></td>
                     <td style={{ padding:'12px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11.5, color:S.text2 }}>{r.recipient_count}</td>
                     <td style={{ padding:'12px 14px' }}><Badge label={r.status} color={r.status==='sent'?S.green:r.status==='failed'?'#9B2C2C':S.text3} /></td>
-                    <td style={{ padding:'12px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11.5, color:S.text2 }}>{r.status==='sent' ? `${opened} (${openRate}%)` : '—'}</td>
-                    <td style={{ padding:'12px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11.5, color:S.text2 }}>{r.status==='sent' ? `${clicked} (${ctr}%)` : '—'}</td>
-                    <td style={{ padding:'12px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text3 }}>{r.sent_at ? r.sent_at.slice(0,10) : '—'}</td>
+                    <td style={{ padding:'12px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11.5, color:S.text2 }}>{r.status==='sent' ? `${opened} (${openRate}%)` : '-'}</td>
+                    <td style={{ padding:'12px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11.5, color:S.text2 }}>{r.status==='sent' ? `${clicked} (${ctr}%)` : '-'}</td>
+                    <td style={{ padding:'12px 14px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text3 }}>{r.sent_at ? r.sent_at.slice(0,10) : '-'}</td>
                   </tr>
                   )
                 })}
@@ -1260,9 +1260,9 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
                         <td style={{ padding:'10px 12px', fontSize:12.5, color:S.text }}>{rec.email}</td>
                         <td style={{ padding:'10px 12px' }}><Badge label={rec.status} color={rec.status==='clicked'?S.blue:rec.status==='opened'?S.green:rec.status==='bounced'||rec.status==='blocked'||rec.status==='invalid'?'#9B2C2C':S.text3} /></td>
                         <td style={{ padding:'10px 12px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text2 }}>{rec.open_count}</td>
-                        <td style={{ padding:'10px 12px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text3 }}>{rec.last_opened_at ? formatDateTimeIST(rec.last_opened_at) : '—'}</td>
+                        <td style={{ padding:'10px 12px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text3 }}>{rec.last_opened_at ? formatDateTimeIST(rec.last_opened_at) : '-'}</td>
                         <td style={{ padding:'10px 12px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text2 }}>{rec.click_count}</td>
-                        <td style={{ padding:'10px 12px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text3 }}>{rec.last_clicked_at ? formatDateTimeIST(rec.last_clicked_at) : '—'}</td>
+                        <td style={{ padding:'10px 12px', fontFamily:'JetBrains Mono,monospace', fontSize:11, color:S.text3 }}>{rec.last_clicked_at ? formatDateTimeIST(rec.last_clicked_at) : '-'}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1569,7 +1569,7 @@ function SeoSection({ showToast }: { showToast:(m:string)=>void }) {
       </div>
 
       {editing && (
-        <Modal title={editing === 'new' ? 'Add SEO page' : `SEO — ${editing.page_path}`} onClose={()=>setEditing(null)} onSave={save} saving={saving}>
+        <Modal title={editing === 'new' ? 'Add SEO page' : `SEO, ${editing.page_path}`} onClose={()=>setEditing(null)} onSave={save} saving={saving}>
           {editing === 'new' && (
             <Input label="Page path" value={form.page_path} onChange={F('page_path')} placeholder="/nestlens/intelligence" />
           )}
@@ -1584,7 +1584,7 @@ function SeoSection({ showToast }: { showToast:(m:string)=>void }) {
             {form.description.length === 0 ? 'no description' : form.description.length > 160 ? 'too long' : 'good length'}
           </div>
           <Input label="OG Image URL" value={form.og_image} onChange={F('og_image')} placeholder="https://assets.labelnest.in/og/..." />
-          <Input label="Keywords" value={form.keywords} onChange={F('keywords')} placeholder="comma separated — data intelligence, private markets, ..." />
+          <Input label="Keywords" value={form.keywords} onChange={F('keywords')} placeholder="comma separated, data intelligence, private markets, ..." />
         </Modal>
       )}
     </>

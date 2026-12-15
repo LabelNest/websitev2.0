@@ -92,7 +92,7 @@ function AlumniUpdateForm() {
 
         {state === 'form' && (
           <>
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7A5217', marginBottom: 10 }}>Alumni — Update</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: '#7A5217', marginBottom: 10 }}>Alumni, Update</div>
             <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: 26, color: '#f4f4f5', letterSpacing: '-.03em', marginBottom: 6 }}>
               Hey, {alumniName.split(' ')[0]} 👋
             </div>
@@ -124,7 +124,7 @@ function AlumniUpdateForm() {
                 <input style={inp} placeholder="https://linkedin.com/in/... or company website" value={url} onChange={e => setUrl(e.target.value)} />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#a1a1aa', marginBottom: 5 }}>Photo URL <span style={{ fontWeight: 400, color: '#52525b' }}>(optional — paste a link to your headshot)</span></label>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#a1a1aa', marginBottom: 5 }}>Photo URL <span style={{ fontWeight: 400, color: '#52525b' }}>(optional, paste a link to your headshot)</span></label>
                 <input style={inp} placeholder="https://..." value={photo} onChange={e => setPhoto(e.target.value)} />
               </div>
 

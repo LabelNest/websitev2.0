@@ -206,7 +206,7 @@ export default async function BriefingsPage() {
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg,#1F3A5F,#1F6F7A)' }} />
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9.5, letterSpacing: '.12em', textTransform: 'uppercase', color: '#1F3A5F', marginBottom: 6 }}>NestLens Observatory</div>
               <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: 15, color: 'var(--text)', marginBottom: 4 }}>📡 Free intelligence reports</div>
-              <div style={{ fontSize: 12.5, color: 'var(--text2)', marginBottom: 14, lineHeight: 1.5 }}>Full relationship-intelligence reads on real venture studios, funds, and firms — no signup required to start reading.</div>
+              <div style={{ fontSize: 12.5, color: 'var(--text2)', marginBottom: 14, lineHeight: 1.5 }}>Full relationship-intelligence reads on real venture studios, funds, and firms, no signup required to start reading.</div>
               <a href="https://nestlens.labelnest.in/observatory" target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', background: '#1F3A5F', color: '#fff', fontSize: 13, fontWeight: 600, padding: 10, borderRadius: 8 }}>Explore Observatory ↗</a>
             </div>
 

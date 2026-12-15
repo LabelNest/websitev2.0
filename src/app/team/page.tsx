@@ -132,7 +132,7 @@ export default async function TeamPage() {
             <div style={{ maxWidth: 1200, margin: '0 auto' }}>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.14em', textTransform: 'uppercase', color: '#5B3A6B', marginBottom: 8 }}>Nestling Fellows</div>
               <h2 className="font-display font-extrabold" style={{ fontSize: 'clamp(20px,3vw,32px)', letterSpacing: '-.025em', color: 'var(--text)', marginBottom: 8 }}>
-                The Nestling Program{cohortHeading && ` — ${cohortHeading}`}
+                The Nestling Program{cohortHeading && `, ${cohortHeading}`}
               </h2>
               <p style={{ fontSize: 14.5, color: 'var(--text2)', maxWidth: 520, marginBottom: 40, lineHeight: 1.65 }}>
                 A fellowship for people with the right potential and a clear direction. Not an internship. Not a course. A real build environment.

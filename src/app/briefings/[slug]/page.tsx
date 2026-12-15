@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // website_page_seo (page_path = /briefings/{slug}) without touching the
   // briefing's own title — that stays the creative H1 shown in the article.
   const seo = await getPageSEO(`/briefings/${slug}`).catch(() => null)
-  const title = seo?.title?.trim() || `${briefing.title} — LabelNest Briefings`
+  const title = seo?.title?.trim() || `${briefing.title}, LabelNest Briefings`
   const description = seo?.description?.trim() || briefing.summary
   const keywords = seo?.keywords?.trim() ? seo.keywords.split(',').map(k => k.trim()).filter(Boolean) : undefined
   const image = seo?.og_image?.trim() || briefing.cover_image || briefing.hero_image || undefined
