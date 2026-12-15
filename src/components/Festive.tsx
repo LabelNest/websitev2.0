@@ -11,8 +11,7 @@ import { usePathname } from 'next/navigation'
 const FROM = Date.parse('2026-12-08T00:00:00+05:30')
 const XMAS_UNTIL = Date.parse('2027-01-01T00:00:00+05:30')
 const TO = Date.parse('2027-01-08T00:00:00+05:30')
-// Pages people read (announcements, press) get no dressing at all: snow, the banner and the garland would sit over the text.
-const HIDE_ON = ['/gift', '/admin', '/unsubscribe', '/announcements']
+const HIDE_ON = ['/gift', '/admin', '/unsubscribe']
 
 const XMAS_FLAKES = ['❄', '❅', '❆']
 const NY_FLAKES = ['✦', '✧', '✨']
@@ -145,6 +144,5 @@ const CSS = `
 .fx-ground .tree{position:absolute;bottom:10px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}.fx-ground .tree.l{left:10px}.fx-ground .tree.r{right:78px}
 .tl{animation:fx-tw 1.2s ease-in-out infinite alternate}
 @media(max-width:700px){.fx-strip{font-size:13px;padding:6px 30px 6px 14px;bottom:16px}.fx-ground .tree{display:none}.fx-sleigh{display:none}}
-@media print{.fx{display:none !important}}
 @media(prefers-reduced-motion:reduce){.fx-snow,.fx-sleigh{display:none}.hang,.bulb,.tl{animation:none}}
 `
