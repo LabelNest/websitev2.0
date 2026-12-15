@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/dropbox', {
-    title: 'Dropbox Alternatives for Fundraising — NestLens Capital Readiness vs Dropbox',
-    description: 'Looking for a Dropbox alternative for your fundraise data room? How NestLens Capital Readiness compares — a structured, investor-scored data room vs general file storage.',
+    title: 'Dropbox Alternatives for Fundraising | NestLens Capital Readiness vs Dropbox',
+    description: 'Looking for a Dropbox alternative for your fundraise data room? How NestLens Capital Readiness compares: a structured, investor-scored data room vs general file storage.',
   })
 }
 

@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/capital-iq', {
-    title: 'LabelNest vs S&P Capital IQ — Private Markets Data Comparison',
-    description: 'How LabelNest compares to S&P Capital IQ Pro for private-market research — a purpose-built emerging-manager tool vs a broad financial data terminal.',
+    title: 'LabelNest vs S&P Capital IQ | Private Markets Data Comparison',
+    description: 'How LabelNest compares to S&P Capital IQ Pro for private-market research: a purpose-built emerging-manager tool vs a broad financial data terminal.',
   })
 }
 

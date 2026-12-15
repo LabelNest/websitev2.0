@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/venture-intelligence', {
-    title: 'Venture Intelligence Alternatives for India — LabelNest vs Venture Intelligence',
+    title: 'Venture Intelligence Alternatives for India | LabelNest vs Venture Intelligence',
     description: 'Looking for a Venture Intelligence alternative? How LabelNest compares on access model, coverage breadth, and tools beyond a PE-VC deals database.',
   })
 }

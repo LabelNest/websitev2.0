@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/dakota', {
-    title: 'NestLens Capital Readiness vs Dakota — Fundraise Database Comparison',
-    description: 'How NestLens Capital Readiness compares to Dakota Marketplace for reaching LPs — allocator sales intelligence vs fundraise-ready data room and matching.',
+    title: 'NestLens Capital Readiness vs Dakota | Fundraise Database Comparison',
+    description: 'How NestLens Capital Readiness compares to Dakota Marketplace for reaching LPs: allocator sales intelligence vs fundraise-ready data room and matching.',
   })
 }
 

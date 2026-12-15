@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/datasite', {
-    title: 'NestLens Capital Readiness vs Datasite — M&A Data Room vs Fundraise & Fund Data Room',
-    description: 'How NestLens Capital Readiness compares to Datasite for both startup fundraise data rooms and fund/LP data rooms — Datasite is priced and built for M&A deals, not early-stage raises.',
+    title: 'NestLens Capital Readiness vs Datasite | M&A Data Room vs Fundraise & Fund Data Room',
+    description: 'How NestLens Capital Readiness compares to Datasite for both startup fundraise data rooms and fund/LP data rooms: Datasite is priced and built for M&A deals, not early-stage raises.',
   })
 }
 

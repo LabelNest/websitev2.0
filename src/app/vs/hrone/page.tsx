@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/hrone', {
-    title: 'HROne Alternatives for Startups — NestHR vs HROne',
-    description: 'Looking for an HROne alternative? How NestHR compares on pricing, modules, and campus placement — flat annual pricing by team size with PlacementOS included, no 50-user minimum.',
+    title: 'HROne Alternatives for Startups | NestHR vs HROne',
+    description: 'Looking for an HROne alternative? How NestHR compares on pricing, modules, and campus placement: flat annual pricing by team size with PlacementOS included, no 50-user minimum.',
   })
 }
 

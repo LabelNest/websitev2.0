@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/freshteam', {
-    title: 'Freshteam Alternatives — NestHR vs Freshteam',
-    description: 'Looking for a Freshteam alternative? How NestHR\'s Talent OS + PlacementOS compares — full campus and startup hiring depth vs Freshteam\'s lightweight SMB recruiting add-on.',
+    title: 'Freshteam Alternatives | NestHR vs Freshteam',
+    description: 'Looking for a Freshteam alternative? How NestHR\'s Talent OS + PlacementOS compares: full campus and startup hiring depth vs Freshteam\'s lightweight SMB recruiting add-on.',
   })
 }
 

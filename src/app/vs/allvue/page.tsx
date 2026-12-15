@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/allvue', {
-    title: 'NestLens Capital Readiness vs Allvue Systems — Fund Accounting vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to Allvue Systems — fund accounting, portfolio management, and investor reporting infrastructure vs a fundraise-ready data room and LP-GP matching.',
+    title: 'NestLens Capital Readiness vs Allvue Systems | Fund Accounting vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to Allvue Systems: fund accounting, portfolio management, and investor reporting infrastructure vs a fundraise-ready data room and LP-GP matching.',
   })
 }
 

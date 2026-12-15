@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/keka', {
-    title: 'NestHR vs Keka — HR & Payroll Software Comparison for India',
-    description: 'How NestHR compares to Keka on pricing, modules, and campus placement — flat annual INR pricing by team size with all 7 modules included vs Keka\'s tiered flat-fee-plus-per-employee model.',
+    title: 'NestHR vs Keka | HR & Payroll Software Comparison for India',
+    description: 'How NestHR compares to Keka on pricing, modules, and campus placement: flat annual INR pricing by team size with all 7 modules included vs Keka\'s tiered flat-fee-plus-per-employee model.',
   })
 }
 

@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/preqin', {
-    title: 'LabelNest vs Preqin — Private Markets Data Comparison',
+    title: 'LabelNest vs Preqin | Private Markets Data Comparison',
     description: 'How LabelNest compares to Preqin on pricing, coverage, India depth, and lock-in. Honest comparison for emerging managers evaluating both.',
   })
 }

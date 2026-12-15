@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/darwinbox', {
-    title: 'NestHR vs Darwinbox — HR Software Comparison for India',
-    description: 'How NestHR compares to Darwinbox — simple, transparent flat-annual INR pricing with PlacementOS included vs Darwinbox\'s custom-quoted enterprise HRMS.',
+    title: 'NestHR vs Darwinbox | HR Software Comparison for India',
+    description: 'How NestHR compares to Darwinbox: simple, transparent flat-annual INR pricing with PlacementOS included vs Darwinbox\'s custom-quoted enterprise HRMS.',
   })
 }
 

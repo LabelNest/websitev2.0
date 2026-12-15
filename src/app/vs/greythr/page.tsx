@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/greythr', {
-    title: 'NestHR vs greytHR — HR & Payroll Software Comparison for India',
-    description: 'How NestHR compares to greytHR on pricing, modules, and campus placement — flat annual pricing by team size with PlacementOS included vs greytHR\'s tiered base-plus-per-employee model.',
+    title: 'NestHR vs greytHR | HR & Payroll Software Comparison for India',
+    description: 'How NestHR compares to greytHR on pricing, modules, and campus placement: flat annual pricing by team size with PlacementOS included vs greytHR\'s tiered base-plus-per-employee model.',
   })
 }
 

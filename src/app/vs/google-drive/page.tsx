@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/google-drive', {
-    title: 'Google Drive Alternatives for Fundraising — NestLens Capital Readiness vs Google Drive',
-    description: 'Looking for a Google Drive alternative for your fundraise data room? How NestLens Capital Readiness compares — a structured, investor-scored data room vs a shared folder.',
+    title: 'Google Drive Alternatives for Fundraising | NestLens Capital Readiness vs Google Drive',
+    description: 'Looking for a Google Drive alternative for your fundraise data room? How NestLens Capital Readiness compares: a structured, investor-scored data room vs a shared folder.',
   })
 }
 

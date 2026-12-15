@@ -20,9 +20,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const a = getAnnouncement(slug)
-  if (!a) return { title: 'Announcement — LabelNest' }
+  if (!a) return { title: 'Announcement | LabelNest' }
   const base = await pageMetadata(`/announcements/${slug}`, {
-    title: `${a.title} — LabelNest`,
+    title: `${a.title} | LabelNest`,
     description: a.summary,
   })
   return { ...base, openGraph: { ...base.openGraph, type: 'article', publishedTime: a.date } }

@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/efront', {
-    title: 'NestLens Capital Readiness vs eFront — Investment Lifecycle Platform vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to eFront (a part of BlackRock) — a full alternative-investment lifecycle platform vs a fundraise-ready data room and LP-GP matching for emerging managers.',
+    title: 'NestLens Capital Readiness vs eFront | Investment Lifecycle Platform vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to eFront (a part of BlackRock): a full alternative-investment lifecycle platform vs a fundraise-ready data room and LP-GP matching for emerging managers.',
   })
 }
 

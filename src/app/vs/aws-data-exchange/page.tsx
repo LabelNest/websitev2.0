@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/aws-data-exchange', {
-    title: 'AWS Data Exchange Alternatives — NestLens Exchange vs AWS Data Exchange',
-    description: 'Looking for an AWS Data Exchange alternative for private markets data? How NestLens Exchange compares — KYC-verified, escrow-protected trading vs a general enterprise cloud data marketplace.',
+    title: 'AWS Data Exchange Alternatives | NestLens Exchange vs AWS Data Exchange',
+    description: 'Looking for an AWS Data Exchange alternative for private markets data? How NestLens Exchange compares: KYC-verified, escrow-protected trading vs a general enterprise cloud data marketplace.',
   })
 }
 

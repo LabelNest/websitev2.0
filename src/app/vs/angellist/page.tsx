@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/angellist', {
-    title: 'NestLens Capital Readiness vs AngelList — Fund Formation vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to AngelList — SPV/syndicate fund administration infrastructure vs a fundraise-ready data room and LP-GP matching for founders.',
+    title: 'NestLens Capital Readiness vs AngelList | Fund Formation vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to AngelList: SPV/syndicate fund administration infrastructure vs a fundraise-ready data room and LP-GP matching for founders.',
   })
 }
 

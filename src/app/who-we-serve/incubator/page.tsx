@@ -9,7 +9,7 @@ import { getPlans, inr, unlimited, planBullets } from '@/lib/plans'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/who-we-serve/incubator', {
-    title: 'For incubators and accelerators — Orbit with Ascent deal flow',
+    title: 'For incubators and accelerators | Orbit with Ascent deal flow',
     description: 'Run the programme in Orbit, give every selected startup an Ascent data room, and turn ready rooms into consented introductions. Data rooms are included in every Orbit plan.',
   })
 }

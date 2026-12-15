@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import LoginClient from './LoginClient'
 
 export const metadata: Metadata = {
-  title: 'Admin Login — LabelNest',
+  title: 'Admin Login | LabelNest',
   robots: { index: false, follow: false },
 }
 

@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/rippling', {
-    title: 'Rippling Alternatives for India — NestHR vs Rippling',
-    description: 'Looking for a Rippling alternative for your India team? How NestHR compares — INR flat annual pricing with PlacementOS included vs Rippling\'s USD modular pricing built for global/US-first companies.',
+    title: 'Rippling Alternatives for India | NestHR vs Rippling',
+    description: 'Looking for a Rippling alternative for your India team? How NestHR compares: INR flat annual pricing with PlacementOS included vs Rippling\'s USD modular pricing built for global/US-first companies.',
   })
 }
 

@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/deel', {
-    title: 'Deel Alternatives for India — NestHR vs Deel',
-    description: 'Looking for a Deel alternative for your India team? How NestHR compares — INR flat annual HR pricing with PlacementOS included vs Deel\'s USD EOR/global payroll pricing for hiring abroad.',
+    title: 'Deel Alternatives for India | NestHR vs Deel',
+    description: 'Looking for a Deel alternative for your India team? How NestHR compares: INR flat annual HR pricing with PlacementOS included vs Deel\'s USD EOR/global payroll pricing for hiring abroad.',
   })
 }
 

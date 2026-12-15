@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/zoho-people', {
-    title: 'NestHR vs Zoho People — HR Software Comparison for India',
-    description: 'How NestHR compares to Zoho People on pricing, modules, and campus placement — flat annual pricing by team size with PlacementOS included vs Zoho People\'s per-employee-per-month tiers plus payroll add-on.',
+    title: 'NestHR vs Zoho People | HR Software Comparison for India',
+    description: 'How NestHR compares to Zoho People on pricing, modules, and campus placement: flat annual pricing by team size with PlacementOS included vs Zoho People\'s per-employee-per-month tiers plus payroll add-on.',
   })
 }
 

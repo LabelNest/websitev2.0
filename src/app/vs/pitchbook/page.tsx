@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/pitchbook', {
-    title: 'LabelNest vs PitchBook — Private Markets Data Comparison',
+    title: 'LabelNest vs PitchBook | Private Markets Data Comparison',
     description: 'How LabelNest compares to PitchBook on pricing, coverage, India depth, and contract terms. Honest comparison for emerging managers evaluating both.',
   })
 }

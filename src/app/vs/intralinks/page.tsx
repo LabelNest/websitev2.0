@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/intralinks', {
-    title: 'NestLens Capital Readiness vs Intralinks — M&A Data Room vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to Intralinks — an M&A-grade virtual data room, custom-quoted from $10,000 to $200,000+/year, vs a fundraise-ready data room for founders and funds.',
+    title: 'NestLens Capital Readiness vs Intralinks | M&A Data Room vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to Intralinks: an M&A-grade virtual data room, custom-quoted from $10,000 to $200,000+/year, vs a fundraise-ready data room for founders and funds.',
   })
 }
 

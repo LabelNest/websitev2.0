@@ -5,7 +5,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/fundcount', {
     title: 'FundCount Alternative: NestLens Capital Readiness vs FundCount',
-    description: 'Looking for a FundCount alternative? How NestLens Capital Readiness compares — fund accounting software for operating funds vs a fundraise-ready data room and LP-GP matching.',
+    description: 'Looking for a FundCount alternative? How NestLens Capital Readiness compares: fund accounting software for operating funds vs a fundraise-ready data room and LP-GP matching.',
   })
 }
 

@@ -12,7 +12,7 @@ import { imgFrameStyle } from '@/lib/image'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/team', {
-    title: 'The LabelNest Team — Built by Operators, Not Vendors',
+    title: 'The LabelNest Team | Built by Operators, Not Vendors',
     description: 'Meet the LabelNest team building private markets data infrastructure. Operators, analysts, and engineers with domain experience from Preqin, BlackRock, and Microsoft.',
   })
 }

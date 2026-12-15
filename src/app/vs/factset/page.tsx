@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/factset', {
-    title: 'LabelNest vs FactSet — Private Markets Data Comparison',
-    description: 'How LabelNest compares to FactSet for private-market research — a purpose-built emerging-manager tool vs a modular financial data terminal.',
+    title: 'LabelNest vs FactSet | Private Markets Data Comparison',
+    description: 'How LabelNest compares to FactSet for private-market research: a purpose-built emerging-manager tool vs a modular financial data terminal.',
   })
 }
 

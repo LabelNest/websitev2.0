@@ -9,8 +9,8 @@ import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/intelligence/observatory', {
-    title: 'Atlas Observatory — Research & Trends on Private Markets',
-    description: 'Published research on real private market firms — browse free, unlock full reports individually. No module plan required. Part of NestLens Atlas.',
+    title: 'Atlas Observatory | Research & Trends on Private Markets',
+    description: 'Published research on real private market firms: browse free, unlock full reports individually. No module plan required. Part of NestLens Atlas.',
   })
 }
 
@@ -32,7 +32,7 @@ const MODULE_SCHEMA = {
   name: 'Atlas Observatory',
   applicationCategory: 'BusinessApplication',
   applicationSubCategory: 'Private Markets Research',
-  description: 'Published research on real private market firms — browse free, unlock full reports individually. Part of NestLens Atlas.',
+  description: 'Published research on real private market firms: browse free, unlock full reports individually. Part of NestLens Atlas.',
   url: 'https://labelnest.in/nestlens/intelligence/observatory',
   isPartOf: { '@id': 'https://labelnest.in/nestlens/intelligence#software' },
   featureList: FEATURES.map(f => `${f.name}: ${f.desc}`),

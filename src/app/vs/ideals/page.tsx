@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/ideals', {
-    title: 'NestLens Capital Readiness vs iDeals — Virtual Data Room vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to iDeals — a general-purpose virtual data room from $500/month vs a fundraise-ready data room with investor tier scoring and LP-GP matching.',
+    title: 'NestLens Capital Readiness vs iDeals | Virtual Data Room vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to iDeals: a general-purpose virtual data room from $500/month vs a fundraise-ready data room with investor tier scoring and LP-GP matching.',
   })
 }
 

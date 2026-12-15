@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/dealroom', {
-    title: 'LabelNest vs Dealroom — VC Intelligence Platform Comparison',
+    title: 'LabelNest vs Dealroom | VC Intelligence Platform Comparison',
     description: 'How LabelNest compares to Dealroom.co on pricing, coverage, and access model for investors researching private companies, funds, and deals.',
   })
 }

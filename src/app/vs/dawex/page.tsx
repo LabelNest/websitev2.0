@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/dawex', {
-    title: 'NestLens Exchange vs Dawex — Data Exchange Infrastructure vs Private Markets Marketplace',
-    description: 'How NestLens Exchange compares to Dawex — white-label data exchange infrastructure for building marketplaces vs a ready-made, KYC-verified private markets data marketplace.',
+    title: 'NestLens Exchange vs Dawex | Data Exchange Infrastructure vs Private Markets Marketplace',
+    description: 'How NestLens Exchange compares to Dawex: white-label data exchange infrastructure for building marketplaces vs a ready-made, KYC-verified private markets data marketplace.',
   })
 }
 

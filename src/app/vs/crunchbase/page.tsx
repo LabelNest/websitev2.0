@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/crunchbase', {
-    title: 'LabelNest vs Crunchbase — Private Markets Data Comparison',
+    title: 'LabelNest vs Crunchbase | Private Markets Data Comparison',
     description: 'How LabelNest compares to Crunchbase on pricing, depth, and India/SE Asia coverage for investors and analysts researching private companies and funds.',
   })
 }

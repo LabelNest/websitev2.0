@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/dynamo', {
-    title: 'NestLens Capital Readiness vs Dynamo Software — Alternative Investment Platform vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to Dynamo Software — a full alternative-investment CRM and portfolio platform vs a fundraise-ready data room and LP-GP matching for emerging managers.',
+    title: 'NestLens Capital Readiness vs Dynamo Software | Alternative Investment Platform vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to Dynamo Software: a full alternative-investment CRM and portfolio platform vs a fundraise-ready data room and LP-GP matching for emerging managers.',
   })
 }
 

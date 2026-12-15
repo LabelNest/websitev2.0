@@ -41,10 +41,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const { member, fellow, intern } = await resolveProfile(slug)
   const person = member ?? fellow ?? intern
-  if (!person) return { title: 'Team — LabelNest' }
+  if (!person) return { title: 'Team | LabelNest' }
 
   return pageMetadata(`/team/${slug}`, {
-    title: `${person.name} — ${person.role} at LabelNest`,
+    title: `${person.name} | ${person.role} at LabelNest`,
     description: (member?.bio || fellow?.bio || `${person.name} is ${person.role} at LabelNest.`).slice(0, 160),
   })
 }

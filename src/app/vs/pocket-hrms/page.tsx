@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/pocket-hrms', {
-    title: 'Pocket HRMS Alternatives for Startups — NestHR vs Pocket HRMS',
-    description: 'Looking for a Pocket HRMS alternative? How NestHR compares on pricing, modules, and campus placement for startups — flat annual pricing by team size with PlacementOS included.',
+    title: 'Pocket HRMS Alternatives for Startups | NestHR vs Pocket HRMS',
+    description: 'Looking for a Pocket HRMS alternative? How NestHR compares on pricing, modules, and campus placement for startups: flat annual pricing by team size with PlacementOS included.',
   })
 }
 

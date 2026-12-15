@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/scale-ai', {
-    title: 'Scale AI Alternatives — NestLens Exchange vs Scale AI',
+    title: 'Scale AI Alternatives | NestLens Exchange vs Scale AI',
     description: 'Looking for a Scale AI alternative? If you need AI training-data annotation, Scale AI is the right category. If you need private markets datasets, here is how NestLens Exchange compares.',
   })
 }
