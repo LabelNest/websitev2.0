@@ -6,6 +6,7 @@ import { PARTNERS } from '@/lib/partners'
 import { DEMOS } from '@/lib/demos'
 import { getTeamData } from '@/lib/team-feed'
 import { PLAYBOOKS, CHECKED } from '@/lib/playbooks'
+import { RESOURCES, HUBS, RESOURCES_CHECKED } from '@/lib/resources'
 
 const baseUrl = 'https://labelnest.in'
 
@@ -132,6 +133,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/briefings/playbooks/fundraising-support`, lastModified: new Date('2026-12-14'), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${baseUrl}/briefings/avlokan`, lastModified: new Date('2026-12-14'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/briefings/playbooks`, lastModified: new Date(CHECKED), changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${baseUrl}/resources`, lastModified: new Date(RESOURCES_CHECKED), changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...RESOURCES.map(r => ({ url: `${baseUrl}/resources/${r.slug}`, lastModified: new Date(RESOURCES_CHECKED), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...HUBS.map(h => ({ url: `${baseUrl}/for/${h.slug}`, lastModified: new Date(RESOURCES_CHECKED), changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...PLAYBOOKS.map(p => ({ url: `${baseUrl}/briefings/playbooks/${p.slug}`, lastModified: new Date(CHECKED), changeFrequency: 'monthly' as const, priority: 0.6 })),
   ]
 

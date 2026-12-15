@@ -135,6 +135,9 @@ export default async function IncubatorPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}><Link className="ln-btn light" href="/contact">Book a walkthrough</Link><Link className="ln-btn lightline" href="/contact">Ask for a group quote</Link></div>
           </div>
         </section>
+        <section className="ln-wrap" style={{ padding: '0 0 72px' }}>
+          <p style={{ margin: 0, fontSize: 15 }}>Free templates for programmes: <Link className="ln-tlink" href="/resources/mentor-session-log-template">mentor session log</Link>, <Link className="ln-tlink" href="/resources/incubator-cohort-tracking-sheet">cohort tracking sheet</Link> and <Link className="ln-tlink" href="/resources/incubator-application-evaluation-rubric">application evaluation rubric</Link>. See <Link className="ln-tlink" href="/for/incubators-and-ecosystem-builders">everything for incubators and ecosystem builders</Link>.</p>
+        </section>
       </main>
       <Footer />
     </>
