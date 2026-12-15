@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/legal', {
-    title: 'Legal | LabelNest Policies, Terms, and Documentation',
+    title: 'Legal policies, terms and documentation',
     description: 'All LabelNest legal documents: privacy policy, terms of service, cookie policy, refund policy, security, and product annexures.',
   })
 }

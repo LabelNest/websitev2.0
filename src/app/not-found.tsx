@@ -4,7 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Page Not Found | LabelNest',
+  title: 'Page Not Found',
   description: "The page you're looking for doesn't exist. Explore LabelNest products and briefings instead.",
   robots: { index: false, follow: true },
 }
