@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/bamboohr', {
-    title: 'NestHR vs BambooHR — HR Software Comparison for India',
-    description: 'How NestHR compares to BambooHR on pricing, modules, and campus placement — INR flat annual pricing with PlacementOS included vs BambooHR\'s USD per-employee-per-month tiers with paid add-ons.',
+    title: 'NestHR vs BambooHR | HR Software Comparison for India',
+    description: 'How NestHR compares to BambooHR on pricing, modules, and campus placement: INR flat annual pricing with PlacementOS included vs BambooHR\'s USD per-employee-per-month tiers with paid add-ons.',
   })
 }
 

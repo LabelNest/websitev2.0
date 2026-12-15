@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/neudata', {
-    title: 'NestLens vs Neudata — Alternative Data Research vs Data Marketplace',
-    description: 'How NestLens compares to Neudata for alternative data discovery — research and vendor vetting vs an actual marketplace you can transact on.',
+    title: 'NestLens vs Neudata | Alternative Data Research vs Data Marketplace',
+    description: 'How NestLens compares to Neudata for alternative data discovery: research and vendor vetting vs an actual marketplace you can transact on.',
   })
 }
 

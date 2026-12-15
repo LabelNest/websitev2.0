@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/snowflake-marketplace', {
-    title: 'Snowflake Marketplace Alternatives — NestLens Exchange vs Snowflake Marketplace',
-    description: 'Looking for a Snowflake Marketplace alternative for private markets data? How NestLens Exchange compares — KYC-verified, escrow-protected trading vs Snowflake\'s live data-sharing marketplace.',
+    title: 'Snowflake Marketplace Alternatives | NestLens Exchange vs Snowflake Marketplace',
+    description: 'Looking for a Snowflake Marketplace alternative for private markets data? How NestLens Exchange compares: KYC-verified, escrow-protected trading vs Snowflake\'s live data-sharing marketplace.',
   })
 }
 

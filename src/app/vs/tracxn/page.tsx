@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/tracxn', {
-    title: 'Tracxn Alternatives for India — LabelNest vs Tracxn',
-    description: 'Looking for a Tracxn alternative? How LabelNest compares on pricing, access model, and what\'s built beyond startup tracking — for India-focused investors and analysts.',
+    title: 'Tracxn Alternatives for India | LabelNest vs Tracxn',
+    description: 'Looking for a Tracxn alternative? How LabelNest compares on pricing, access model, and what\'s built beyond startup tracking: for India-focused investors and analysts.',
   })
 }
 

@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/labelbox', {
-    title: 'Labelbox Alternatives — NestLens Exchange vs Labelbox',
+    title: 'Labelbox Alternatives | NestLens Exchange vs Labelbox',
     description: 'Looking for a Labelbox alternative? If you need AI training-data annotation tooling, Labelbox is the right category. If you need private markets datasets, here is how NestLens Exchange compares.',
   })
 }

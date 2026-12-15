@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/carta', {
-    title: 'NestLens Capital Readiness vs Carta — Fundraise Prep Comparison',
-    description: 'How NestLens Capital Readiness compares to Carta for startup fundraise preparation — data rooms, investor matching, and pricing.',
+    title: 'NestLens Capital Readiness vs Carta | Fundraise Prep Comparison',
+    description: 'How NestLens Capital Readiness compares to Carta for startup fundraise preparation: data rooms, investor matching, and pricing.',
   })
 }
 

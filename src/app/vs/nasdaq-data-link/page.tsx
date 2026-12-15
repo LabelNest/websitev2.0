@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/nasdaq-data-link', {
-    title: 'Nasdaq Data Link Alternatives — NestLens Exchange vs Nasdaq Data Link',
-    description: 'Looking for a Nasdaq Data Link alternative for private markets data? How NestLens Exchange compares — KYC-verified, escrow-protected trading vs a la carte financial and economic datasets.',
+    title: 'Nasdaq Data Link Alternatives | NestLens Exchange vs Nasdaq Data Link',
+    description: 'Looking for a Nasdaq Data Link alternative for private markets data? How NestLens Exchange compares: KYC-verified, escrow-protected trading vs a la carte financial and economic datasets.',
   })
 }
 

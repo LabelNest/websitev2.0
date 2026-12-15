@@ -7,7 +7,7 @@ import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/access', {
-    title: 'How to Get Access — NestLens',
+    title: 'How to Get Access | NestLens',
     description: 'Two ways to get into any NestLens module: buy a plan yourself and start immediately, or request access and hear back within a business day. Plus how to manage who on your team has access.',
   })
 }

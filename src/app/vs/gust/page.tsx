@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/gust', {
-    title: 'Gust Alternatives for Startups — NestLens Capital Readiness vs Gust',
+    title: 'Gust Alternatives for Startups | NestLens Capital Readiness vs Gust',
     description: 'Looking for a Gust alternative? How NestLens Capital Readiness compares for building an investor-ready data room and getting matched to LPs, not just formation and cap table setup.',
   })
 }

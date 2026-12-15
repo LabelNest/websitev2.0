@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/greenhouse', {
-    title: 'Greenhouse Alternatives — NestHR vs Greenhouse',
-    description: 'Looking for a Greenhouse alternative? How NestHR\'s Talent OS + PlacementOS compares — bundled hiring and HR built for India vs Greenhouse\'s standalone, enterprise-priced US ATS.',
+    title: 'Greenhouse Alternatives | NestHR vs Greenhouse',
+    description: 'Looking for a Greenhouse alternative? How NestHR\'s Talent OS + PlacementOS compares: bundled hiring and HR built for India vs Greenhouse\'s standalone, enterprise-priced US ATS.',
   })
 }
 

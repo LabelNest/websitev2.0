@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/altvia', {
-    title: 'NestLens Capital Readiness vs Altvia — Private Capital CRM vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to Altvia — a Salesforce-built private capital CRM for the full fund lifecycle vs a fundraise-ready data room and LP-GP matching.',
+    title: 'NestLens Capital Readiness vs Altvia | Private Capital CRM vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to Altvia: a Salesforce-built private capital CRM for the full fund lifecycle vs a fundraise-ready data room and LP-GP matching.',
   })
 }
 

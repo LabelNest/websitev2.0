@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/docsend', {
-    title: 'NestLens Capital Readiness vs DocSend — Data Room Comparison',
-    description: 'How NestLens Capital Readiness compares to DocSend for fundraise data rooms — investor scoring, LP-GP matching, and pricing.',
+    title: 'NestLens Capital Readiness vs DocSend | Data Room Comparison',
+    description: 'How NestLens Capital Readiness compares to DocSend for fundraise data rooms: investor scoring, LP-GP matching, and pricing.',
   })
 }
 

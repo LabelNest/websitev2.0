@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/pulley', {
-    title: 'Pulley Alternatives for Startups — NestLens Capital Readiness vs Pulley',
+    title: 'Pulley Alternatives for Startups | NestLens Capital Readiness vs Pulley',
     description: 'Looking for a Pulley alternative? How NestLens Capital Readiness compares for pre-raise fundraise prep vs Pulley\'s post-raise cap table management.',
   })
 }

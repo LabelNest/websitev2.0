@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/foundersuite', {
-    title: 'Foundersuite Alternatives for Startups — NestLens Capital Readiness vs Foundersuite',
+    title: 'Foundersuite Alternatives for Startups | NestLens Capital Readiness vs Foundersuite',
     description: 'Looking for a Foundersuite alternative? How NestLens Capital Readiness compares for building a fundraise-ready data room and getting matched to LPs, not just tracking outreach.',
   })
 }

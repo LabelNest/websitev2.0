@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/juniper-square', {
-    title: 'NestLens Capital Readiness vs Juniper Square — Fund Administration vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to Juniper Square — full fund administration and LP portal software vs a fundraise-ready data room and LP-GP matching for emerging managers.',
+    title: 'NestLens Capital Readiness vs Juniper Square | Fund Administration vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to Juniper Square: full fund administration and LP portal software vs a fundraise-ready data room and LP-GP matching for emerging managers.',
   })
 }
 

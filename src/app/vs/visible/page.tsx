@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/visible', {
-    title: 'Visible.vc Alternatives for Startups — NestLens Capital Readiness vs Visible',
+    title: 'Visible.vc Alternatives for Startups | NestLens Capital Readiness vs Visible',
     description: 'Looking for a Visible.vc alternative? How NestLens Capital Readiness compares for pre-raise data-room building vs Visible\'s post-raise investor-update and KPI tracking.',
   })
 }

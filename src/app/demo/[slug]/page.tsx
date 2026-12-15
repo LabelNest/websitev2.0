@@ -16,9 +16,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const d = getDemo(slug)
-  if (!d) return { title: 'Demo — LabelNest' }
+  if (!d) return { title: 'Demo | LabelNest' }
   const base = await pageMetadata(`/demo/${slug}`, {
-    title: `${d.title} — LabelNest`,
+    title: `${d.title} | LabelNest`,
     description: d.summary,
   })
   const image = d.posterKey ? r2Url(d.posterKey) : `${SITE_URL}/og-default.png`

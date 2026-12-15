@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/demo/guide', {
-    title: 'NestLens guides — LabelNest',
+    title: 'NestLens guides | LabelNest',
     description: 'Detailed guides to every NestLens module: Orbit, Ascent, Command, Connect, Atlas and Sentinel, and how they connect.',
   })
 }

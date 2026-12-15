@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/ashby', {
-    title: 'Ashby Alternatives — NestHR vs Ashby',
-    description: 'Looking for an Ashby alternative? How NestHR\'s Talent OS + PlacementOS compares — bundled hiring and HR for India vs Ashby\'s standalone, analytics-first ATS for growth-stage teams.',
+    title: 'Ashby Alternatives | NestHR vs Ashby',
+    description: 'Looking for an Ashby alternative? How NestHR\'s Talent OS + PlacementOS compares: bundled hiring and HR for India vs Ashby\'s standalone, analytics-first ATS for growth-stage teams.',
   })
 }
 

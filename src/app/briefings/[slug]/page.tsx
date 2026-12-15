@@ -10,7 +10,7 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const briefing = await getBriefingBySlug(slug).catch(() => null)
-  if (!briefing) return { title: 'Briefing — LabelNest' }
+  if (!briefing) return { title: 'Briefing | LabelNest' }
 
   // A search-optimised title/keywords can be set per-briefing via
   // website_page_seo (page_path = /briefings/{slug}) without touching the

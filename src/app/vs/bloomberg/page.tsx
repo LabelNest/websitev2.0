@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/bloomberg', {
-    title: 'LabelNest vs Bloomberg Terminal — Private Markets Data Comparison',
-    description: 'How LabelNest compares to the Bloomberg Terminal for private-market research — a purpose-built, credit-based tool vs a $31,980/year public-markets terminal.',
+    title: 'LabelNest vs Bloomberg Terminal | Private Markets Data Comparison',
+    description: 'How LabelNest compares to the Bloomberg Terminal for private-market research: a purpose-built, credit-based tool vs a $31,980/year public-markets terminal.',
   })
 }
 

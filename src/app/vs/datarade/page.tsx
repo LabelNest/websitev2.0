@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/datarade', {
-    title: 'NestLens Exchange vs Datarade — Data Marketplace Comparison',
-    description: 'How NestLens Exchange compares to Datarade for buying and selling data — general-purpose marketplace vs private-markets-focused exchange with KYC and escrow.',
+    title: 'NestLens Exchange vs Datarade | Data Marketplace Comparison',
+    description: 'How NestLens Exchange compares to Datarade for buying and selling data: general-purpose marketplace vs private-markets-focused exchange with KYC and escrow.',
   })
 }
 

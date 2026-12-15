@@ -8,9 +8,9 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const doc = await getLegalDocBySlug(slug).catch(() => null)
-  if (!doc) return { title: 'Legal — LabelNest' }
+  if (!doc) return { title: 'Legal | LabelNest' }
   return {
-    title: `${doc.title} — LabelNest Legal`,
+    title: `${doc.title} | LabelNest Legal`,
     description: `${doc.title} for LabelNest India Private Limited. ${doc.version}, effective ${doc.effective_date}.`,
     alternates: { canonical: `/legal/${slug}` },
   }

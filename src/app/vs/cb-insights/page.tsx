@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/cb-insights', {
-    title: 'LabelNest vs CB Insights — Market Intelligence Comparison',
+    title: 'LabelNest vs CB Insights | Market Intelligence Comparison',
     description: 'How LabelNest compares to CB Insights on pricing, coverage, and access model for VC, corporate strategy, and M&A teams tracking private markets.',
   })
 }
