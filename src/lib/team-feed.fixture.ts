@@ -583,7 +583,7 @@ export const FIXTURE = {
    "joined_year": 2025,
    "left_year": 2026,
    "status_label": null,
-   "program_label": "The Nestling Program — Cohorts 1 & 2",
+   "program_label": "The Nestling Program, Cohorts 1 & 2",
    "is_bu_head": false,
    "is_department_head": false
   },
@@ -603,7 +603,7 @@ export const FIXTURE = {
    "joined_year": 2025,
    "left_year": 2026,
    "status_label": null,
-   "program_label": "The Nestling Program — Cohorts 1 & 2",
+   "program_label": "The Nestling Program, Cohorts 1 & 2",
    "is_bu_head": false,
    "is_department_head": false
   },
@@ -623,7 +623,7 @@ export const FIXTURE = {
    "joined_year": 2025,
    "left_year": 2026,
    "status_label": null,
-   "program_label": "The Nestling Program — Cohorts 1 & 2",
+   "program_label": "The Nestling Program, Cohorts 1 & 2",
    "is_bu_head": false,
    "is_department_head": false
   },
@@ -643,7 +643,7 @@ export const FIXTURE = {
    "joined_year": 2025,
    "left_year": 2026,
    "status_label": null,
-   "program_label": "The Nestling Program — Cohorts 1 & 2",
+   "program_label": "The Nestling Program, Cohorts 1 & 2",
    "is_bu_head": false,
    "is_department_head": false
   },
@@ -663,7 +663,7 @@ export const FIXTURE = {
    "joined_year": 2025,
    "left_year": 2026,
    "status_label": null,
-   "program_label": "The Nestling Program — Cohorts 1 & 2",
+   "program_label": "The Nestling Program, Cohorts 1 & 2",
    "is_bu_head": false,
    "is_department_head": false
   },
@@ -683,7 +683,7 @@ export const FIXTURE = {
    "joined_year": 2025,
    "left_year": 2026,
    "status_label": null,
-   "program_label": "The Nestling Program — Cohorts 1 & 2",
+   "program_label": "The Nestling Program, Cohorts 1 & 2",
    "is_bu_head": false,
    "is_department_head": false
   }

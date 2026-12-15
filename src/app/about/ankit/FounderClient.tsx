@@ -112,7 +112,7 @@ export default function FounderClient({ imageUrl, imagePosition = 'center', imag
             {/* QUOTE */}
             <div style={{ background: 'linear-gradient(135deg,rgba(122,82,23,.06),rgba(91,58,107,.04))', border: '1px solid rgba(122,82,23,.12)', borderLeft: '3px solid #7A5217', borderRadius: '0 12px 12px 0', padding: '20px 24px', marginBottom: 48 }}>
               <div style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--text)', fontStyle: 'italic', marginBottom: 10 }}>
-                "I spent years watching the same problems persist before I decided the right response was to build. Not to complain about the gaps, not to work around them — to build the infrastructure that should have existed."
+                "I spent years watching the same problems persist before I decided the right response was to build. Not to complain about the gaps, not to work around them, to build the infrastructure that should have existed."
               </div>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text3)' }}>
                 Ankit Suman · Founder, LabelNest
@@ -125,9 +125,9 @@ export default function FounderClient({ imageUrl, imagePosition = 'center', imag
               <div className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg,rgba(31,58,95,.08),rgba(91,58,107,.06))', border: '1px solid rgba(31,58,95,.15)', borderRadius: 16, padding: 28 }}>
                 <div className="absolute top-0 left-0 right-0" style={{ height: 2, background: 'linear-gradient(90deg,#1F3A5F,#5B3A6B)' }} />
                 <div className="font-display font-extrabold" style={{ fontSize: 56, letterSpacing: '-.06em', color: '#1F3A5F', lineHeight: 1, marginBottom: 10 }}>1,000+</div>
-                <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--text)', marginBottom: 8 }}>Hours of domain knowledge — absorbed by watching the best in the world do it.</div>
+                <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--text)', marginBottom: 8 }}>Hours of domain knowledge, absorbed by watching the best in the world do it.</div>
                 <div style={{ fontSize: 14, lineHeight: 1.72, color: 'var(--text2)', marginBottom: 16 }}>
-                  Before LabelNest existed, Ankit spent years inside organisations that had solved the data problem at institutional scale. Watching what worked. What didn't. What was being charged for that should have been free. What was missing that nobody had thought to build. The 1,000+ hours is not a marketing number — it's the compounded observation time that produced the diagnosis LabelNest is built on.
+                  Before LabelNest existed, Ankit spent years inside organisations that had solved the data problem at institutional scale. Watching what worked. What didn't. What was being charged for that should have been free. What was missing that nobody had thought to build. The 1,000+ hours is not a marketing number, it's the compounded observation time that produced the diagnosis LabelNest is built on.
                 </div>
                 <div className="flex flex-wrap" style={{ gap: 8 }}>
                   {['CIOReview', 'Microsoft', 'Preqin', 'BlackRock'].map(c => (
@@ -185,10 +185,10 @@ export default function FounderClient({ imageUrl, imagePosition = 'center', imag
                     <div class="grid-line" style="top:56%"></div>
                     <div class="grid-line" style="top:72%"></div>
                     <div class="grid-line" style="top:88%"></div>
-                    <div class="firm-label" style="left:20%;top:88%">CIOReview · Microsoft<span>2016 — 2020</span></div>
-                    <div class="firm-label" style="left:50%;top:72%">Preqin<span>2020 — 2022</span></div>
-                    <div class="firm-label" style="left:70%;top:56%">Preqin<span>2022 — 2024</span></div>
-                    <div class="firm-label" style="left:85%;top:40%">Preqin<span>2024 — 2025</span></div>
+                    <div class="firm-label" style="left:20%;top:88%">CIOReview · Microsoft<span>2016 to 2020</span></div>
+                    <div class="firm-label" style="left:50%;top:72%">Preqin<span>2020 to 2022</span></div>
+                    <div class="firm-label" style="left:70%;top:56%">Preqin<span>2022 to 2024</span></div>
+                    <div class="firm-label" style="left:85%;top:40%">Preqin<span>2024 to 2025</span></div>
                     <div class="firm-label" style="left:90.85%;top:24%">BlackRock<span>'25</span></div>
                     <div class="firm-label" style="left:95.85%;top:8%;color:#7A5217">LabelNest<span style="color:#7A5217">Now</span></div>
                     <svg class="path" viewBox="0 0 1000 380" preserveAspectRatio="none">
@@ -226,9 +226,9 @@ export default function FounderClient({ imageUrl, imagePosition = 'center', imag
                 <div class="edu">
                   <div class="edu-icon">🎓</div>
                   <div>
-                    <div class="edu-degree">BTech — Electronics and Communication Engineering</div>
+                    <div class="edu-degree">BTech, Electronics and Communication Engineering</div>
                     <div class="edu-school">MAKAUT (formerly WBUT), West Bengal</div>
-                    <div class="edu-period">Aug 2012 — Jun 2016</div>
+                    <div class="edu-period">Aug 2012, Jun 2016</div>
                   </div>
                 </div>
               `}} />

@@ -65,7 +65,7 @@ export default async function LegalPage() {
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '80px 48px' }}>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 14 }}>Legal · LabelNest India Private Limited</div>
           <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(36px,5vw,58px)', fontWeight: 800, letterSpacing: '-.04em', lineHeight: 1.04, color: 'var(--text)', marginBottom: 12 }}>Legal documents</h1>
-          <p style={{ fontSize: 16, color: 'var(--text2)', maxWidth: 500, marginBottom: 52, lineHeight: 1.72 }}>All policies, terms, and legal commitments governing LabelNest products and services. Version 1.0 — effective May–June 2026.</p>
+          <p style={{ fontSize: 16, color: 'var(--text2)', maxWidth: 500, marginBottom: 52, lineHeight: 1.72 }}>All policies, terms, and legal commitments governing LabelNest products and services. Version 1.0, effective May–June 2026.</p>
 
           {GROUPS.map(group => (
             <div key={group.label} style={{ marginBottom: 32 }}>

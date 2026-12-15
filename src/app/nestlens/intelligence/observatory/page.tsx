@@ -15,9 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const FEATURES = [
-  { icon: '📰', badge: 'Browse free', badgeColor: '#1F3A5F', hoverColor: 'rgba(31,58,95,.4)', name: 'Open research library', desc: 'Every published report is browsable without a plan — headlines, summaries, and firm context are open to anyone.' },
-  { icon: '🔓', badge: 'Per-report', badgeColor: '#9A4B1F', hoverColor: 'rgba(154,75,31,.4)', name: 'Unlock individually', desc: 'Full reports unlock one at a time, on demand — no module subscription required to read the research you actually need.' },
-  { icon: '📈', badge: 'Trends', badgeColor: '#2C6B4B', hoverColor: 'rgba(44,107,75,.4)', name: 'Insights & trend layers', desc: 'Sector momentum, fund manager deep-dives, and market movement — the analytical layer sitting on top of Atlas\'s structured data.' },
+  { icon: '📰', badge: 'Browse free', badgeColor: '#1F3A5F', hoverColor: 'rgba(31,58,95,.4)', name: 'Open research library', desc: 'Every published report is browsable without a plan, headlines, summaries, and firm context are open to anyone.' },
+  { icon: '🔓', badge: 'Per-report', badgeColor: '#9A4B1F', hoverColor: 'rgba(154,75,31,.4)', name: 'Unlock individually', desc: 'Full reports unlock one at a time, on demand, no module subscription required to read the research you actually need.' },
+  { icon: '📈', badge: 'Trends', badgeColor: '#2C6B4B', hoverColor: 'rgba(44,107,75,.4)', name: 'Insights & trend layers', desc: 'Sector momentum, fund manager deep-dives, and market movement, the analytical layer sitting on top of Atlas\'s structured data.' },
 ]
 
 const BREADCRUMB_SCHEMA = breadcrumbSchema([
@@ -66,7 +66,7 @@ export default function ObservatoryPage() {
               <span style={{ background: 'linear-gradient(100deg,#1F3A5F,#5B3A6B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>for private markets.</span>
             </h1>
             <p style={{ fontSize: 'clamp(15px,1.8vw,17.5px)', lineHeight: 1.74, color: 'var(--text2)', marginBottom: 28, maxWidth: 620 }}>
-              Published research on real firms — <strong style={{ color: 'var(--text)', fontWeight: 600 }}>browse free, unlock full reports individually</strong>. No Atlas module plan required to start reading.
+              Published research on real firms, <strong style={{ color: 'var(--text)', fontWeight: 600 }}>browse free, unlock full reports individually</strong>. No Atlas module plan required to start reading.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <a href="https://atlas.labelnest.in/observatory" target="_blank" rel="noopener noreferrer"

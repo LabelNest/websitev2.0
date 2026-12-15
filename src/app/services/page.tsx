@@ -53,7 +53,7 @@ export default function ServicesPage() {
                 The hard data work.<br />
                 <span style={{ background: 'linear-gradient(100deg,#2C6B4B,#1F6F7A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Done correctly.</span>
               </h1>
-              <p style={{ fontSize: 'clamp(15px,1.8vw,18px)', lineHeight: 1.74, color: 'var(--text2)', marginBottom: 28 }}>Not everything should be automated. Some data problems require <strong style={{ color: 'var(--text)', fontWeight: 600 }}>expert human judgment at the edge cases</strong> — where models fail, where context matters, and where the cost of getting it wrong is higher than the cost of getting it right slowly.</p>
+              <p style={{ fontSize: 'clamp(15px,1.8vw,18px)', lineHeight: 1.74, color: 'var(--text2)', marginBottom: 28 }}>Not everything should be automated. Some data problems require <strong style={{ color: 'var(--text)', fontWeight: 600 }}>expert human judgment at the edge cases</strong>, where models fail, where context matters, and where the cost of getting it wrong is higher than the cost of getting it right slowly.</p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <a href="#contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#2C6B4B', color: '#fff', fontSize: 14.5, fontWeight: 600, padding: '13px 26px', borderRadius: 11 }}>Talk about your project</a>
                 <a href="#services" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(14,27,46,.06)', color: 'var(--text)', fontSize: 14.5, fontWeight: 500, padding: '13px 26px', borderRadius: 11, border: '1px solid rgba(14,27,46,.1)' }}>See what we do</a>
@@ -65,10 +65,10 @@ export default function ServicesPage() {
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg,#2C6B4B,#1F3A5F)' }} />
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 16 }}>What managed services means here</div>
               {[
-                { icon: '🧠', title: 'Human expertise, not just headcount', desc: 'Our team understands the domain — private markets, AI training data, document intelligence — not just the task format.' },
+                { icon: '🧠', title: 'Human expertise, not just headcount', desc: 'Our team understands the domain, private markets, AI training data, document intelligence, not just the task format.' },
                 { icon: '🔄', title: 'We run the workflow, you get the output', desc: 'No setup overhead. We design, run, and QA the pipeline. You receive structured, verified data.' },
                 { icon: '📈', title: 'Scales when you need it', desc: 'From a single research project to a standing operation. Same quality at any volume.' },
-                { icon: '🔗', title: 'Connected to the LabelNest stack', desc: 'Work feeds into DataNest and NestLens — or delivered as standalone output to your systems.' },
+                { icon: '🔗', title: 'Connected to the LabelNest stack', desc: 'Work feeds into DataNest and NestLens, or delivered as standalone output to your systems.' },
               ].map((item, i) => (
                 <div key={item.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '14px 0', borderBottom: i < 3 ? '1px solid rgba(14,27,46,.06)' : 'none' }}>
                   <span style={{ fontSize: 18, flexShrink: 0, marginTop: 1 }}>{item.icon}</span>
@@ -91,17 +91,17 @@ export default function ServicesPage() {
               {[
                 {
                   icon: '🗂️', border: '#2C6B4B', title: 'Data Sourcing and Enrichment',
-                  desc: 'We find, structure, and enrich data to the standard your systems expect. Private market entities, contacts, fund data — built from primary sources with full provenance.',
+                  desc: 'We find, structure, and enrich data to the standard your systems expect. Private market entities, contacts, fund data, built from primary sources with full provenance.',
                   items: ['Entity sourcing from regulatory filings and websites', 'Contact identification and verification', 'Cap table and ownership structure research', 'Company profile building to your field specification'],
                 },
                 {
                   icon: '✅', border: '#1F3A5F', title: 'Data Quality and Annotation',
-                  desc: 'Expert reviewers who understand context — not just label instructions. Human verification at the edge cases where models produce unreliable outputs.',
+                  desc: 'Expert reviewers who understand context, not just label instructions. Human verification at the edge cases where models produce unreliable outputs.',
                   items: ['AI training data annotation with domain expertise', 'Document extraction review and correction', 'Model output validation and QA sampling', 'Entity deduplication and conflict resolution'],
                 },
                 {
                   icon: '🔄', border: '#9A4B1F', title: 'Ongoing Data Operations',
-                  desc: 'Standing operations for data maintenance, refresh cycles, and pipeline QA — on a recurring basis so you do not have to build and staff it internally.',
+                  desc: 'Standing operations for data maintenance, refresh cycles, and pipeline QA, on a recurring basis so you do not have to build and staff it internally.',
                   items: ['Monthly and quarterly data refresh cycles', 'Ongoing entity monitoring and update tracking', 'Pipeline QA and exception handling'],
                 },
                 {
@@ -149,7 +149,7 @@ export default function ServicesPage() {
                 { num: '01', title: 'Brief and scope', desc: 'You describe the data problem. We define the workflow, timeline, and team.' },
                 { num: '02', title: 'Pilot run', desc: 'Small-scale pilot to validate the workflow and establish quality benchmarks.' },
                 { num: '03', title: 'Full delivery', desc: 'Scaled delivery with continuous QA, exception handling, and audit trails.' },
-                { num: '04', title: 'Standing ops', desc: 'For recurring work — refresh cycles, monitoring, ongoing enrichment at agreed cadence.' },
+                { num: '04', title: 'Standing ops', desc: 'For recurring work, refresh cycles, monitoring, ongoing enrichment at agreed cadence.' },
               ].map(step => (
                 <div key={step.num} style={{ background: 'var(--surface)', border: '1px solid rgba(14,27,46,.07)', borderRadius: 14, padding: 22, textAlign: 'center' }}>
                   <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: 32, color: '#2C6B4B', marginBottom: 10 }}>{step.num}</div>
@@ -167,7 +167,7 @@ export default function ServicesPage() {
             <div style={{ maxWidth: 500 }}>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 14 }}>Talk to us</div>
               <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(22px,3vw,36px)', fontWeight: 800, letterSpacing: '-.025em', color: 'var(--text)', marginBottom: 10 }}>Tell us what you are working on</h2>
-              <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.72 }}>Every engagement starts with a conversation. Describe the data problem, and we will tell you whether and how we can help — and what it would cost. No obligation, no sales cycle.</p>
+              <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.72 }}>Every engagement starts with a conversation. Describe the data problem, and we will tell you whether and how we can help, and what it would cost. No obligation, no sales cycle.</p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flexShrink: 0 }}>
               <Link href="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#2C6B4B', color: '#fff', fontSize: 14.5, fontWeight: 600, padding: '13px 26px', borderRadius: 11 }}>Start a conversation →</Link>

@@ -72,7 +72,7 @@ export default function DiyPromoPopup() {
         No sales call needed
       </div>
       <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 6, lineHeight: 1.4 }}>
-        Every brochure, price, and FAQ — one page.
+        Every brochure, price, and FAQ, one page.
       </div>
       <div style={{ fontSize: 12.5, color: 'var(--text2)', lineHeight: 1.55, marginBottom: 12 }}>
         The NestLens Resource Hub has everything: Atlas, Ascent, Command, Connect, Orbit, Exchange, and NestHR pricing and brochures.

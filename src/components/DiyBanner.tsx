@@ -7,7 +7,7 @@ export default function DiyBanner() {
         style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, rowGap: 4 }}
       >
         <span style={{ background: '#7A5217', color: '#fff', fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 99, letterSpacing: '.04em', textTransform: 'uppercase', flexShrink: 0 }}>New</span>
-        All brochures, pricing, and FAQs for every NestLens product — one page, no sales call
+        All brochures, pricing, and FAQs for every NestLens product, one page, no sales call
         <span style={{ color: '#7A5217', flexShrink: 0 }}>→</span>
       </a>
     </div>
