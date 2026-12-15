@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { submitSignup } from '@/lib/signupContext'
+import { toolHref, toolsIndexHref } from '@/lib/founderTools'
 
 const LOGO_URL = 'https://pub-a36a86a8b72a466f95980705b327476f.r2.dev/brand/labelnest-logo.png'
 
@@ -19,6 +20,16 @@ const COLUMNS = [
       { label: 'Connect', href: '/nestlens/connect' },
       { label: 'NestHR', href: '/nesthr' },
       { label: 'Sentinel', href: '/sentinel' },
+    ],
+  },
+  {
+    title: 'Free founder tools',
+    links: [
+      { label: 'All founder tools', href: toolsIndexHref('footer') },
+      { label: 'Investor readiness score', href: toolHref('score', 'footer') },
+      { label: 'Pitch deck analyzer', href: toolHref('deck', 'footer') },
+      { label: 'Founder market fit', href: toolHref('fit', 'footer') },
+      { label: 'Product market fit', href: toolHref('pmf', 'footer') },
     ],
   },
   {

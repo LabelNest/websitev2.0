@@ -117,7 +117,7 @@ export default function Nav() {
           <Link href="/" aria-label="LabelNest home" className="nv-brand">
             <Image
               src="/ln-mark.png"
-              alt=""
+              alt="LabelNest"
               width={109}
               height={97}
               style={{ objectFit: 'contain', display: 'block', width: 'auto', height: 40 }}

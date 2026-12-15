@@ -13,8 +13,8 @@ const LINKEDIN = 'https://www.linkedin.com/company/samaroh-events/'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/samaroh', {
-    title: 'Samaroh — event management software for meetups, conferences and communities',
-    description: 'Samaroh is event software from LabelNest: registration, ticketing, QR check-in, name badges, live quiz, photo wall, certificates and analytics in one place. Free to start. Made in Bengaluru.',
+    title: 'Samaroh: event management software',
+    description: 'Event software from LabelNest: registration, ticketing, QR check-in, name badges, live quiz, photo wall, certificates and analytics. Free to start.',
   })
 }
 

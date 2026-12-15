@@ -6,8 +6,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/connect', {
-    title: 'Connect — fund theses, mentors and audit partners, with founder consent first',
-    description: 'Funds publish a thesis, founders request mentors and audits from inside their data room, and contact details stay hidden until the founder agrees. Included with Ascent and Command.',
+    title: 'Connect: fund theses, mentors and audit partners',
+    description: 'Funds publish a thesis, founders request mentors and audits from their data room, and contact details stay hidden until the founder agrees.',
   })
 }
 

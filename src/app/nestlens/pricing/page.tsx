@@ -10,7 +10,7 @@ import { getPlans, inr, usd, num, unlimited, planBullets, unlockPrice, type ApiP
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/pricing', {
-    title: 'NestLens pricing — Atlas, Exchange, Command, Ascent, Orbit, Connect',
+    title: 'NestLens pricing for every product',
     description: 'Pricing for every NestLens product in rupees and dollars, read live from the NestLens plan catalog. Enterprise, bundle and group quotes on request.',
   })
 }

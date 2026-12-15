@@ -7,8 +7,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/capital', {
-    title: 'Ascent — startup data room with readiness score, controlled sharing and deal flow',
-    description: 'One structured data room per company with a readiness score, document reading, email-gated and watermarked sharing, and deal flow for programme admins. 30 days free.',
+    title: 'Ascent: startup data room and readiness score',
+    description: 'One structured data room per company with a readiness score, document reading, email-gated and watermarked sharing, and deal flow. 30 days free.',
   })
 }
 

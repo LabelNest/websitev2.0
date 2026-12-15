@@ -6,8 +6,8 @@ import { pageMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/services', {
-    title: 'Data Sourcing, Annotation, and Enrichment Services — LabelNest',
-    description: 'Expert human data operations. Data sourcing, AI training data annotation, entity enrichment, document extraction, custom workflows. Nine years of domain experience.',
+    title: 'Data sourcing and annotation services',
+    description: 'Expert human data operations: data sourcing, AI training data annotation, entity enrichment, document extraction and custom workflows.',
   })
 }
 

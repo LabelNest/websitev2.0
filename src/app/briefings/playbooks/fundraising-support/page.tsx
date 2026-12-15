@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { toolHref, toolsIndexHref } from '@/lib/founderTools'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
@@ -147,6 +148,7 @@ export default function FundraisingSupport() {
 
           <h2 style={H2}>Related</h2>
           <ul style={{ ...P, paddingLeft: 22 }}>
+            <li><a href={toolsIndexHref('fundraising-support')} style={{ color: '#0F766E', fontWeight: 600 }}>Free founder tools</a>: <a href={toolHref('score', 'fundraising-support')} style={{ color: '#0F766E' }}>investor readiness score</a>, <a href={toolHref('deck', 'fundraising-support')} style={{ color: '#0F766E' }}>pitch deck analyzer</a>, <a href={toolHref('fit', 'fundraising-support')} style={{ color: '#0F766E' }}>founder market fit</a>, <a href={toolHref('pmf', 'fundraising-support')} style={{ color: '#0F766E' }}>product market fit</a></li>
             <li><Link href="/briefings/avlokan" style={{ color: '#0F766E', fontWeight: 600 }}>Avlokan by NestLens</Link></li>
             <li><Link href="/briefings/playbooks" style={{ color: '#0F766E', fontWeight: 600 }}>Prompt playbooks</Link></li>
             <li><Link href="/nestlens/capital" style={{ color: '#0F766E', fontWeight: 600 }}>Ascent</Link> · <Link href="/nestlens/connect" style={{ color: '#0F766E', fontWeight: 600 }}>Connect</Link></li>

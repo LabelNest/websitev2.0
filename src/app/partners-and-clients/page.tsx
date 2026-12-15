@@ -56,7 +56,7 @@ export default function PartnersAndClientsPage() {
                       <Link key={p.slug} href={`/partners-and-clients/${p.slug}`} style={card}>
                         {p.logo && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.logo} alt="" style={{ maxWidth: '100%', maxHeight: 48, objectFit: 'contain', display: 'block', marginBottom: 14 }} />
+                          <img src={p.logo} alt={`${p.name} logo`} style={{ maxWidth: '100%', maxHeight: 48, objectFit: 'contain', display: 'block', marginBottom: 14 }} />
                         )}
                         <div style={{ fontFamily: 'var(--font-serif),Georgia,serif', fontSize: 22, color: 'var(--text)' }}>{p.name}</div>
                         <div style={{ fontSize: 14.5, color: 'var(--text2)', lineHeight: 1.45, marginTop: 6 }}>{p.summary}</div>
