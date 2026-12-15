@@ -6,8 +6,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/sentinel', {
-    title: 'Sentinel — risk monitoring for private markets portfolios and AI systems',
-    description: 'Sentinel Risk watches a private markets portfolio for concentration, valuation, exit and liquidity risk. Sentinel AI scores deployed AI systems for hallucination, dependency, compliance and cost. Early access.',
+    title: 'Sentinel: risk monitoring for portfolios and AI',
+    description: 'Sentinel Risk watches a portfolio for concentration, valuation, exit and liquidity risk. Sentinel AI scores deployed AI systems. Early access.',
   })
 }
 

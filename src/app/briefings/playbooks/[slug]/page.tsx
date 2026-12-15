@@ -5,6 +5,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 import { PLAYBOOKS, bySlug, CHECKED, CHECKED_LABEL, SETUP_URL } from '@/lib/playbooks'
+import { FOUNDER_TOOLS, PLAYBOOK_TOOLS, toolHref } from '@/lib/founderTools'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -108,6 +109,17 @@ export default async function PlaybookPage({ params }: Props) {
               <p style={{ margin: '8px 0 2px', fontSize: 14.5, lineHeight: 1.65, color: 'var(--text2)' }}>{a}</p>
             </details>
           ))}
+
+          {(PLAYBOOK_TOOLS[p.slug] ?? []).length > 0 && (
+            <>
+              <h2 style={h2}>Free founder tools</h2>
+              <ul style={{ margin: 0, paddingLeft: 20, fontSize: 15, lineHeight: 1.8 }}>
+                {(PLAYBOOK_TOOLS[p.slug] ?? []).map(k => (
+                  <li key={k}>{FOUNDER_TOOLS[k].blurb.split(FOUNDER_TOOLS[k].anchor)[0]}<a href={toolHref(k, p.slug)}>{FOUNDER_TOOLS[k].anchor}</a>{FOUNDER_TOOLS[k].blurb.split(FOUNDER_TOOLS[k].anchor)[1]}</li>
+                ))}
+              </ul>
+            </>
+          )}
 
           {related.length > 0 && (
             <>

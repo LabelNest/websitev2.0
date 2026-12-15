@@ -7,8 +7,8 @@ import { WhoWeServeCards, WhoWeServeAtlasNote, WhoWeServeTopBar } from '@/compon
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/who-we-serve', {
-    title: 'Who We Serve — GPs, LPs, Founders, Incubators & More | LabelNest',
-    description: 'Find your entry point into the LabelNest ecosystem. GP/Fund, LP/Investor, Founder, Incubator, Ecosystem Partner, Researcher, or Data Buyer/Seller — start with the product built for you.',
+    title: 'Who we serve: funds, founders and incubators',
+    description: 'Find your entry point into LabelNest: GP or fund, LP or investor, founder, incubator, ecosystem partner, researcher, or data buyer and seller.',
   })
 }
 

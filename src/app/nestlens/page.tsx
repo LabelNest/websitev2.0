@@ -10,8 +10,8 @@ import { getPlans, getAtlasStats, inr, usd, type PlanCatalog } from '@/lib/plans
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens', {
-    title: 'NestLens — Atlas, Exchange, Command, Ascent, Orbit, Connect',
-    description: 'NestLens is the LabelNest platform: reviewed private markets data, a data marketplace, a workspace for funds, data rooms for founders, programme management and fund scouting. One record, six products.',
+    title: 'NestLens: private markets data and software',
+    description: 'NestLens is the LabelNest platform: reviewed private markets data, a data marketplace, fund software, data rooms and programme tools. One record.',
   })
 }
 

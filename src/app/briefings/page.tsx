@@ -141,7 +141,7 @@ export default async function BriefingsPage() {
               <Link href={`/briefings/${featured.slug}`} className="briefing-featured" style={{ display: 'block', background: 'var(--surface)', border: '1px solid rgba(14,27,46,.07)', borderRadius: 18, overflow: 'hidden', marginBottom: 20, transition: 'border-color .2s, transform .2s' }}>
                 <div style={{ height: 180, background: 'linear-gradient(135deg,rgba(154,75,31,.1),rgba(122,82,23,.06))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 48, opacity: .3, borderBottom: '1px solid rgba(14,27,46,.06)', position: 'relative' }}>
                   {featured.cover_image
-                    ? <img src={featured.cover_image} alt="" style={{ ...imgFrameStyle(featured.cover_image_position || '50% 50%', featured.cover_image_zoom || 1), position: 'absolute', inset: 0, opacity: 1 }} />
+                    ? <img src={featured.cover_image} alt={featured.title} style={{ ...imgFrameStyle(featured.cover_image_position || '50% 50%', featured.cover_image_zoom || 1), position: 'absolute', inset: 0, opacity: 1 }} />
                     : scopeEmoji(featured.scope)
                   }
                   <span style={{ position: 'absolute', top: 14, left: 14, fontFamily: "'JetBrains Mono', monospace", fontSize: 9.5, letterSpacing: '.1em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: 5, background: '#9A4B1F', color: '#fff' }}>Featured</span>
