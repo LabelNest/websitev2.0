@@ -280,7 +280,7 @@ export const PLAYBOOKS: Playbook[] = [
       ['Agri-Startup Incubation Programme (AIP)', 'AFBIC IITKGP', 'Up to ₹25 lakh grant-in-aid']],
       note: 'Rolling deadlines show as rolling. Always confirm on the official page before applying.' },
     comes: ['Sponsor, funding type, eligible geography, sector and stage.', 'The amount exactly as the source states it, and the apply link.', 'Filters for sector, stage and status (active, upcoming or closed).'],
-    faqs: [['How current are the deadlines?', 'They are the dates held in Atlas. Confirm on the official page before applying.'], ['Can I filter by sector?', 'Yes, for example agritech or climate, and by stage.'], ['Is there a version without an AI assistant?', 'Yes. Atlas Go lists grants and competitions in a searchable directory.']],
+    faqs: [['How current are the deadlines?', 'They are the dates held in Atlas. Confirm on the official page before applying.'], ['Can I filter by sector?', 'Yes, for example agritech or climate, and by stage.'], ['Is there a version without an AI assistant?', 'Yes. Avlokan lists grants and competitions in a searchable directory.']],
     related: ['startup-competitions-open-in-india', 'climate-tech-funds-in-india', 'seed-rounds-in-india-this-month'],
   },
   {
