@@ -44,7 +44,7 @@ export default async function PartnerPage({ params }: Props) {
             {p.about.map((t, i) => <p key={i} style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--text2)', margin: '0 0 16px' }}>{t}</p>)}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 28, fontSize: 15 }}>
               {announcement && <Link href={`/announcements/${announcement.slug}`} style={{ color: 'var(--text)', fontWeight: 600 }}>Read the announcement</Link>}
-              {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)', fontWeight: 600 }}>Visit {p.name}</a>}
+              {p.url && <span>Website: <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)', fontWeight: 600 }}>{p.urlText ?? p.name}</a></span>}
             </div>
           </div>
         </section>
