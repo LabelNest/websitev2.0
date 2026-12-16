@@ -4,7 +4,7 @@
 export const ORBIT_URL = 'https://orbit.labelnest.in'
 export const AVLOKAN_URL = 'https://avlokan.labelnest.in'
 export const SAMAROH_URL = 'https://samaroh.labelnest.in'
-export const RESOURCES_CHECKED = '2026-12-15'
+export const RESOURCES_CHECKED = '2026-12-16'
 
 export const orbitHref = (campaign: string): string => `${ORBIT_URL}/?utm_source=labelnest&utm_medium=web&utm_campaign=${encodeURIComponent(campaign)}`
 
@@ -33,7 +33,7 @@ export const RESOURCES: Resource[] = [
       ['Can I use this log for a programme report?', 'Yes. Total the Hours column by startup and by mentor, and use the Outcome and Next step columns to describe what the mentoring changed.'],
       ['Is the template free?', 'Yes. Download it, change the columns to suit your programme and keep it.'],
     ],
-    related: ['incubator-cohort-tracking-sheet', 'incubator-application-evaluation-rubric'], orbitCampaign: 'mentor-session-log-template',
+    related: ['incubator-cohort-tracking-sheet', 'incubator-application-evaluation-rubric', 'incubator-impact-report-template'], orbitCampaign: 'mentor-session-log-template',
   },
   {
     slug: 'incubator-cohort-tracking-sheet',
@@ -49,7 +49,7 @@ export const RESOURCES: Resource[] = [
       ['How often should the sheet be updated?', 'At every cohort review, and whenever funding or a grant is confirmed. The Last updated column shows which rows are stale.'],
       ['Does this sheet follow a government reporting format?', 'No. It is a general tracking sheet. Check the format required by any scheme or grant you report to and add its columns.'],
     ],
-    related: ['mentor-session-log-template', 'incubator-application-evaluation-rubric'], orbitCampaign: 'incubator-cohort-tracking-sheet',
+    related: ['mentor-session-log-template', 'incubator-application-evaluation-rubric', 'incubator-impact-report-template'], orbitCampaign: 'incubator-cohort-tracking-sheet',
   },
   {
     slug: 'incubator-application-evaluation-rubric',
@@ -66,6 +66,23 @@ export const RESOURCES: Resource[] = [
       ['Can I collect the applications with a form?', 'Yes. Orbit has an incubator application form template with India-ready fields and a matching scoring sheet, and applications arrive in your programme there.'],
     ],
     related: ['mentor-session-log-template', 'incubator-cohort-tracking-sheet'], orbitCampaign: 'incubator-application-evaluation-rubric',
+  },
+  {
+    slug: 'incubator-impact-report-template',
+    title: 'Incubator Impact Report Template for India',
+    description: 'A free impact report template for incubators: cohort, mentoring, funding, jobs and programme spend, laid out for funders and boards.',
+    h1: 'Incubator impact report template',
+    lead: 'This incubator impact report template sets out what an incubator tells a funder or board at the end of a period: who the programme served, what support it gave, what changed for the startups, and how the programme money was used, with a place for each number and the evidence behind it.',
+    file: '/resources/incubator-impact-report-template.csv', fileLabel: 'Download the impact report template (CSV, opens in Excel and Google Sheets)',
+    columns: ['Section', 'Metric', 'What to count', 'Value', 'Period', 'Source or evidence', 'Note'],
+    steps: ['Fix the reporting period first, such as a financial year or a cohort, and use it on every row.', 'Fill Value only from records you can show: the cohort tracking sheet, the mentor session log and your bank and grant records.', 'Write where each number came from in Source or evidence, so a funder can ask and you can answer.', 'Count funding and grants only when they are confirmed, not expected.', 'Finish the Story rows last, with each startup\'s consent, and keep them short.'],
+    faqs: [
+      ['What goes in an incubator impact report?', 'Who the programme served, the support it gave, what the startups achieved, how the programme money was used, and a short account of what worked and what did not. Each number should have a source.'],
+      ['Where do the numbers come from?', 'From the records you already keep: the cohort tracking sheet for startups, funding, grants and jobs, the mentor session log for mentor hours, and your accounts for programme spend.'],
+      ['Does this follow a scheme or funder format?', 'No. It is a general template. Check the format any scheme or funder asks for and add its fields or rename the columns to match.'],
+      ['Can Orbit produce this report from programme data?', 'Orbit keeps the cohort, mentor sessions and milestones in one place, so the figures for this report come from the programme records instead of separate sheets.'],
+    ],
+    related: ['incubator-cohort-tracking-sheet', 'mentor-session-log-template', 'utilisation-certificate-incubator-grant'], orbitCampaign: 'incubator-impact-report-template',
   },
   {
     slug: 'utilisation-certificate-incubator-grant',
