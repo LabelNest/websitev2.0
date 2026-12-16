@@ -136,7 +136,7 @@ export default async function IncubatorPage() {
           </div>
         </section>
         <section className="ln-wrap" style={{ padding: '0 0 72px' }}>
-          <p style={{ margin: 0, fontSize: 15 }}>Free templates for programmes: <Link className="ln-tlink" href="/resources/mentor-session-log-template">mentor session log</Link>, <Link className="ln-tlink" href="/resources/incubator-cohort-tracking-sheet">cohort tracking sheet</Link> and <Link className="ln-tlink" href="/resources/incubator-application-evaluation-rubric">application evaluation rubric</Link>. See <Link className="ln-tlink" href="/for/incubators-and-ecosystem-builders">everything for incubators and ecosystem builders</Link>.</p>
+          <p style={{ margin: 0, fontSize: 15 }}>Free templates for programmes: <Link className="ln-tlink" href="/resources/mentor-session-log-template">mentor session log</Link>, <Link className="ln-tlink" href="/resources/incubator-cohort-tracking-sheet">cohort tracking sheet</Link>, <Link className="ln-tlink" href="/resources/incubator-application-evaluation-rubric">application evaluation rubric</Link> and <Link className="ln-tlink" href="/resources/incubator-impact-report-template">impact report template</Link>. See <Link className="ln-tlink" href="/for/incubators-and-ecosystem-builders">everything for incubators and ecosystem builders</Link>.</p>
         </section>
       </main>
       <Footer />
