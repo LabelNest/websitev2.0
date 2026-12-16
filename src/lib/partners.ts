@@ -20,6 +20,7 @@ export interface Partner {
   summary: string // one line, shown on the card
   about: string[] // paragraphs on the partner's own page
   url?: string // partner's website
+  urlText?: string // link text for url: the site's own name, for example deogharangels.in
   announcementSlug?: string // slug in src/lib/announcements.ts
 }
 
@@ -46,6 +47,32 @@ export const PARTNERS: Partner[] = [
       'LabelNest contributes product development, technology infrastructure, sales execution and channel distribution, and the two teams share in the growth through a revenue-sharing partnership. The venture will be named once it exits stealth.',
     ],
     announcementSlug: 'strategic-technology-product-growth-partnership',
+  },
+  {
+    slug: 'deoghar-angels',
+    name: 'Deoghar Angels',
+    group: 'strategic',
+    logo: '/logos/deoghar-angels.png',
+    summary: 'An independent community of angel investors with a Deoghar connection, backing early startups from Jharkhand and Bihar.',
+    about: [
+      'Deoghar Angels is an independent community of angel investors with a Deoghar connection, backing early startups from Jharkhand and Bihar. It is not a fund and not part of LabelNest.',
+      'LabelNest is its platform partner, and its applications and events run on NestLens Orbit.',
+    ],
+    url: 'https://www.deogharangels.in/',
+    urlText: 'deogharangels.in',
+  },
+  {
+    slug: 'ghar-ke-angels',
+    name: 'Ghar ke Angels',
+    group: 'strategic',
+    logo: '/logos/ghar-ke-angels.svg',
+    summary: 'The umbrella for hometown angel communities, one chapter per town. Deoghar Angels is the first chapter.',
+    about: [
+      'Ghar ke Angels is the umbrella for hometown angel communities, one chapter per town. Deoghar Angels is the first chapter.',
+      'LabelNest is the platform partner of Deoghar Angels, and its applications and events run on NestLens Orbit.',
+    ],
+    url: 'https://www.deogharangels.in/ghar-ke-angels',
+    urlText: 'deogharangels.in/ghar-ke-angels',
   },
 ]
 
