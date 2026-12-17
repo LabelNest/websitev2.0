@@ -9,7 +9,7 @@ const LOGO_URL = 'https://pub-a36a86a8b72a466f95980705b327476f.r2.dev/brand/labe
 
 // Five columns on one row. Legal sits in the bottom strip. The names come from siteLinks.ts, the same list the top bar uses.
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
-  { title: 'Products', links: [...CORE_PRODUCTS, ...MORE_PRODUCTS].map((p) => ({ label: p.name, href: p.href })) },
+  { title: 'Products', links: [...[...CORE_PRODUCTS, ...MORE_PRODUCTS].map((p) => ({ label: p.name, href: p.href })), { label: 'Samaroh by LabelNest', href: 'https://samaroh.labelnest.in' }] },
   { title: 'Free tools', links: freeToolLinks('footer') },
   { title: 'Who it is for', links: [...AUDIENCE_PAGES, AUDIENCE_INDEX] },
   { title: 'Learn', links: [{ label: 'How it connects', href: '/ecosystem' }, { label: 'Pricing', href: '/nestlens/pricing' }, ...LEARN_LINKS] },
