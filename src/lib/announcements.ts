@@ -56,6 +56,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
       'startup data room',
       'incubator and accelerator software',
       'deal flow management',
+      'startup mentor network',
       'NestLens',
       'Orbit',
       'Ascent',
@@ -66,10 +67,11 @@ export const ANNOUNCEMENTS: Announcement[] = [
 
 NestLens, the private markets platform built by LabelNest, has partnered with an angel network designed as a community of communities. The goal: angel communities in 50 cities, all on one playbook, all running on NestLens. The first community is already live.
 
-Every community runs on the same three NestLens products:
+Every community runs on the same four NestLens products:
 • Avlokan: the network's main directory, to find startups, investors and the wider ecosystem
 • Orbit: applications, transparent weighted scoring, evaluation rounds, shortlists and cohorts
-• Ascent: the founder's data room, with a readiness score and diligence prep
+• Ascent: the founder's data room and the community's deal flow board, with a readiness score and diligence prep
+• Connect: the NestLens mentor network, so every startup can reach experienced mentors
 
 A founder applying in the twentieth city gets the same process and the same rigour as a founder in the first. An angel can trust how a startup from another community was screened and prepared. And every new city starts on day one with a process that already works.
 
@@ -85,11 +87,12 @@ Read the full announcement: ${SITE_URL}/announcements/nestlens-angel-network-50-
         items: [
           { label: 'Goal', value: 'Angel communities in 50 cities' },
           { label: 'Live today', value: '1 community' },
-          { label: 'Operations', value: 'Orbit and Ascent, in every community' },
+          { label: 'Operations', value: 'Orbit and Ascent, with the Ascent deal flow board' },
           { label: 'Main directory', value: 'Avlokan, shared by the whole network' },
+          { label: 'Mentors', value: 'The NestLens mentor network, through Connect' },
         ],
       },
-      { t: 'p', text: 'The network’s goal is angel communities in 50 cities, all playing by one playbook, all running on NestLens. The first community is already live. Every community in the network runs its operations on Orbit and Ascent, and uses Avlokan as its main directory. Same tools, same process, same standard, from the first city to the fiftieth.' },
+      { t: 'p', text: 'The network’s goal is angel communities in 50 cities, all playing by one playbook, all running on NestLens. The first community is already live. Every community in the network runs its operations on Orbit and Ascent, tracks its deal flow on the Ascent deal flow board, brings in mentors through Connect, and uses Avlokan as its main directory. Same tools, same process, same standard, from the first city to the fiftieth.' },
       { t: 'quote', text: 'A great founder should not need to live in a metro to meet the right angel. We built this network so that every city can back its own founders, on a playbook that already works, and on a platform that is ready from day one.', name: 'Ankit Kumar Suman', role: 'Founder and Director, LabelNest India Private Limited' },
       { t: 'h2', text: 'Why city angel communities matter' },
       { t: 'p', text: 'A city angel community puts local capital, local knowledge and local founders in the same room. That one change helps three groups at once.' },
@@ -113,15 +116,16 @@ Read the full announcement: ${SITE_URL}/announcements/nestlens-angel-network-50-
         ],
       },
       { t: 'p', text: 'NestLens is the partner that makes the playbook real. The playbook says how a community should run. NestLens is where it actually runs.' },
-      { t: 'quote', text: 'Our community went live on a process we did not have to invent. Applications, scoring and data rooms sit in one place, so our angels spend their time on founders, not on paperwork.', name: '[Community head name]', role: 'Head of the first community in the network' },
+      { t: 'quote', text: 'We exist to back early founders from Jharkhand and Bihar, and to keep the jobs they create close to home. NestLens gives us the rails to do it properly: every application gets a clear answer, every startup arrives with a data room, and every decision is made on substance, on one deal flow board.', name: 'Community Head', role: 'Ghar ke Angels, the first community in the network' },
       { t: 'h2', text: 'How every community runs on NestLens' },
-      { t: 'p', text: 'Every community in the network uses the same three NestLens products. Together they cover the whole journey, from finding a startup to an investor’s decision.' },
+      { t: 'p', text: 'Every community in the network uses the same four NestLens products. Together they cover the whole journey, from finding a startup to mentoring it and reaching an investor’s decision.' },
       {
         t: 'cards',
         items: [
           { title: 'Avlokan', text: 'The network’s main directory. Communities use it to find and source startups, investors and the wider ecosystem, all from one shared view.' },
           { title: 'Orbit', text: 'Runs the community’s operations: applications, transparent weighted scoring, evaluation rounds, shortlists and cohorts, in one pipeline.' },
-          { title: 'Ascent', text: 'The founder’s data room. Pitch deck, numbers and documents in one structured place, with a readiness score and diligence prep, so investors decide on substance.' },
+          { title: 'Ascent', text: 'The founder’s data room and the community’s deal flow board. Pitch deck, numbers and documents in one structured place, with a readiness score and diligence prep. Angels follow every startup on the Ascent deal flow board, so they decide on substance.' },
+          { title: 'Connect', text: 'The NestLens mentor network. Communities bring experienced mentors to their startups through Connect, so founders are guided as well as funded.' },
         ],
       },
       { t: 'h3', text: 'A startup’s path through any community looks the same' },
@@ -131,7 +135,8 @@ Read the full announcement: ${SITE_URL}/announcements/nestlens-angel-network-50-
           { label: 'Step 1', title: 'Source or apply', bullets: ['The community sources the startup through Avlokan, or the founder applies through Orbit.'] },
           { label: 'Step 2', title: 'Screen and score', bullets: ['Orbit screens and scores the application, and moves the best ones forward.'] },
           { label: 'Step 3', title: 'Build the data room', bullets: ['The founder builds a structured data room in Ascent.'] },
-          { label: 'Step 4', title: 'Decide', bullets: ['Angels review a prepared company and decide, individually or together.'] },
+          { label: 'Step 4', title: 'Get mentored', bullets: ['Experienced mentors from the NestLens mentor network, reached through Connect, guide the founder.'] },
+          { label: 'Step 5', title: 'Decide on the deal flow board', bullets: ['Angels follow each startup on the Ascent deal flow board, review a prepared company and decide, individually or together.'] },
         ],
       },
       { t: 'p', text: 'No spreadsheets passed around on WhatsApp. No decks lost in inboxes. Every deal moves on the same rails.' },
