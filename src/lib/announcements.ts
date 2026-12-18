@@ -101,7 +101,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
         },
       },
       { t: 'p', text: 'In practice, LabelNest will tell its startup community about LaunchPadX, including in welcome and group emails, and LaunchPadX will present Ascent to its cohorts as part of its investment-readiness framework. Neither company presents the other\u2019s products, fees or outcomes as its own, and every introduction needs the founder\u2019s consent.' },
-      { t: 'quote', text: 'At LaunchPadX, we believe that successful startups are built through a combination of strong technology, market validation, strategic execution and the right ecosystem support. Our partnership with LabelNest brings structured investment readiness into this journey, enabling founders to focus on building commercially viable, scalable and sustainable businesses.', name: 'Sathya Naga Sai V.', role: 'Founder & CEO, VetriaAI Innovation Private Limited' },
+      { t: 'quote', text: 'At LaunchPadX, we don\'t just advise founders, our own team builds their product with them. Our partnership with LabelNest adds structured investment readiness to that journey, so founders leave with both a working product and the proof investors look for.', name: 'Sathya Naga Sai V.', role: 'Founder & CEO, VetriaAI Innovation Private Limited' },
       { t: 'h2', text: 'How It Works' },
       {
         t: 'steps',
