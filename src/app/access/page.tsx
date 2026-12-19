@@ -7,7 +7,7 @@ import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/access', {
-    title: 'How to Get Access — NestLens',
+    title: 'How to Get Access | NestLens',
     description: 'Two ways to get into any NestLens module: buy a plan yourself and start immediately, or request access and hear back within a business day. Plus how to manage who on your team has access.',
   })
 }
@@ -18,16 +18,16 @@ const BREADCRUMB_SCHEMA = breadcrumbSchema([
 ])
 
 const MODULES = [
-  { name: 'Atlas', color: '#1F3A5F', selfServe: 'Individual and firm plans', enterprise: '1,000+ firms, custom seats & SLA — includes all Observatory reports' },
+  { name: 'Atlas', color: '#1F3A5F', selfServe: 'Individual and firm plans', enterprise: '1,000+ firms, custom seats & SLA, includes all Observatory reports' },
   { name: 'Exchange', color: '#5B3A6B', selfServe: 'Free to browse; Priority for active sellers', enterprise: 'High-volume buyer or seller, custom credit arrangements' },
   { name: 'Orbit', color: '#5B3A6B', selfServe: 'Programme Management, up to 1,00,000 applications', enterprise: 'Multiple simultaneous programmes, custom volume & SLA' },
   { name: 'Ascent', color: '#2C6B4B', selfServe: 'Founder Data Room, or Cohort/Group for accelerators', enterprise: 'Cohort access at accelerator/incubator scale' },
   { name: 'Command', color: '#9A4B1F', selfServe: 'Fund Data Room', enterprise: 'Multiple funds, custom LP/portfolio room counts & SLA' },
-  { name: 'Connect', color: '#1F6F7A', selfServe: 'Included with an active Ascent or Command plan', enterprise: '—' },
+  { name: 'Connect', color: '#1F6F7A', selfServe: 'Included with an active Ascent or Command plan', enterprise: '-' },
 ]
 
 const ROLES = [
-  { role: 'Owner', can: 'Everything — the original account, can’t be removed by anyone else' },
+  { role: 'Owner', can: 'Everything, the original account, can’t be removed by anyone else' },
   { role: 'Admin', can: 'Invite people, change anyone’s role, remove members' },
   { role: 'Member', can: 'Full workspace access, can’t manage other people' },
   { role: 'Viewer', can: 'Read-only access' },
@@ -58,7 +58,7 @@ export default function AccessPage() {
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: '#1F3A5F', marginBottom: 10 }}>Instant</div>
               <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 22, fontWeight: 800, color: 'var(--text)', marginBottom: 12 }}>Buy a plan yourself</h2>
               <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.7, marginBottom: 16 }}>
-                Every module has at least one self-serve tier — pick it, pay through Razorpay, and your access opens the moment payment clears. No form, no waiting on anyone.
+                Every module has at least one self-serve tier, pick it, pay through Razorpay, and your access opens the moment payment clears. No form, no waiting on anyone.
               </p>
               <Link href="/nestlens/pricing" style={{ fontSize: 13.5, fontWeight: 600, color: '#1F3A5F' }}>See what&apos;s self-serve on each module →</Link>
             </div>
@@ -67,7 +67,7 @@ export default function AccessPage() {
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 10 }}>~1 business day</div>
               <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 22, fontWeight: 800, color: 'var(--text)', marginBottom: 12 }}>Request access</h2>
               <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.7, marginBottom: 16 }}>
-                Need Enterprise pricing, a custom volume or SLA, or just want to talk to someone first? Requesting access opens a real support ticket with our team (via NestResolve) and you get an email confirmation right away — we typically respond within a business day.
+                Need Enterprise pricing, a custom volume or SLA, or just want to talk to someone first? Requesting access opens a real support ticket with our team (via NestResolve) and you get an email confirmation right away, we typically respond within a business day.
               </p>
               <a href="https://nestlens.labelnest.in/enterprise-enquiry" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>Enquire about Enterprise or Bundle ↗</a>
             </div>
@@ -79,7 +79,7 @@ export default function AccessPage() {
         <section style={{ padding: '56px 48px', borderBottom: '1px solid var(--border)' }}>
           <div style={{ maxWidth: 1000, margin: '0 auto' }}>
             <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(20px,2.5vw,28px)', fontWeight: 800, color: 'var(--text)', marginBottom: 8 }}>What&apos;s self-serve, module by module</h2>
-            <p style={{ fontSize: 13.5, color: 'var(--text3)', marginBottom: 28 }}>Every module below has a real self-serve tier. Enterprise is request-only everywhere — that&apos;s by design, not a limitation of any one module.</p>
+            <p style={{ fontSize: 13.5, color: 'var(--text3)', marginBottom: 28 }}>Every module below has a real self-serve tier. Enterprise is request-only everywhere, that&apos;s by design, not a limitation of any one module.</p>
             <div style={{ border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden' }}>
               {MODULES.map((m, i) => (
                 <div key={m.name} className="grid grid-cols-1 sm:grid-cols-[120px_1fr_1fr]" style={{
@@ -107,7 +107,7 @@ export default function AccessPage() {
           <div style={{ maxWidth: 1000, margin: '0 auto' }}>
             <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(20px,2.5vw,28px)', fontWeight: 800, color: 'var(--text)', marginBottom: 8 }}>Once you&apos;re in: managing who else has access</h2>
             <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.7, maxWidth: 700, marginBottom: 28 }}>
-              Every workspace has a real Members page. Invite a colleague by email — the link expires in 7 days — and assign their role. Admins can change anyone&apos;s role or remove them; other roles can only view who&apos;s there.
+              Every workspace has a real Members page. Invite a colleague by email, the link expires in 7 days, and assign their role. Admins can change anyone&apos;s role or remove them; other roles can only view who&apos;s there.
             </p>
             <div style={{ border: '1px solid var(--border)', borderRadius: 14, overflow: 'hidden', maxWidth: 700 }}>
               <div className="hidden sm:grid" style={{ gridTemplateColumns: '110px 1fr', padding: '10px 20px', background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>

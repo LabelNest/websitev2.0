@@ -72,7 +72,7 @@ export default function CareersClient({ roles }: { roles: OpenRole[] }) {
           <div className="grid grid-cols-1 sm:grid-cols-3" style={{ maxWidth: 1200, margin: '0 auto', gap: 14 }}>
             {[
               { icon: '🧠', title: 'Potential over pedigree', desc: 'We do not filter by institution or communication style. We care about what you can do with hard problems.' },
-              { icon: '🏗️', title: 'Real problems, not simulated ones', desc: 'Everyone here works on the actual systems that power LabelNest products — not practice exercises.' },
+              { icon: '🏗️', title: 'Real problems, not simulated ones', desc: 'Everyone here works on the actual systems that power LabelNest products, not practice exercises.' },
               { icon: '🌱', title: 'Built to grow, not just perform', desc: 'The environment is honest, the feedback is direct, and the trajectory is yours to define.' },
             ].map(b => (
               <div key={b.title} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, padding: 24 }}>
@@ -106,7 +106,7 @@ export default function CareersClient({ roles }: { roles: OpenRole[] }) {
             {/* Always looking banner */}
             <div style={{ background: 'var(--surface)', border: '1px solid rgba(122,82,23,.25)', borderLeft: '3px solid #7A5217', borderRadius: 14, padding: '20px 24px', marginBottom: 28, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}>
               <div>
-                <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700, fontSize: 15, color: 'var(--text)', marginBottom: 4 }}>Rolling applications — always on</div>
+                <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700, fontSize: 15, color: 'var(--text)', marginBottom: 4 }}>Rolling applications, always on</div>
                 <div style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.6 }}>Tell us what you work on and what you want to build. We read every application personally.</div>
               </div>
               <button onClick={() => applyFor('Open Application')}
@@ -154,7 +154,7 @@ export default function CareersClient({ roles }: { roles: OpenRole[] }) {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '14px 16px' }}>
                   <span style={{ fontSize: 16, flexShrink: 0 }}>⏱️</span>
-                  <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.55 }}>We read every application and respond to every fit — typically within 3 to 5 business days.</div>
+                  <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.55 }}>We read every application and respond to every fit, typically within 3 to 5 business days.</div>
                 </div>
               </div>
             </div>

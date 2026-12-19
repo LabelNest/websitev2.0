@@ -4,6 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo'
 import { AREAS, PLAYBOOKS, CHECKED_LABEL } from '@/lib/playbooks'
+import { toolHref, toolsIndexHref } from '@/lib/founderTools'
 
 export const revalidate = 3600
 
@@ -34,6 +35,11 @@ export default function PlaybooksHub() {
           </h1>
           <p style={{ fontSize: 16, color: 'var(--text2)', lineHeight: 1.7, maxWidth: 680 }}>
             Short guides to doing one task from your AI assistant. Each shows the prompt to type, what comes back and how to set it up. They use the NestLens connector, which works with assistants that support MCP, such as Claude, ChatGPT, Gemini and Cursor. Where a guide shows results, they are real, from {CHECKED_LABEL}.
+          </p>
+        </section>
+        <section style={{ maxWidth: 920, margin: '0 auto', padding: '0 24px 8px' }}>
+          <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.7, margin: '0 0 18px' }}>
+            Raising money? Try the <a href={toolsIndexHref('playbooks-hub')} style={{ color: '#0F766E', fontWeight: 600 }}>free founder tools</a>: your <a href={toolHref('score', 'playbooks-hub')} style={{ color: '#0F766E' }}>investor readiness score</a>, the <a href={toolHref('deck', 'playbooks-hub')} style={{ color: '#0F766E' }}>pitch deck analyzer</a>, <a href={toolHref('fit', 'playbooks-hub')} style={{ color: '#0F766E' }}>founder market fit</a> and <a href={toolHref('pmf', 'playbooks-hub')} style={{ color: '#0F766E' }}>product market fit</a>.
           </p>
         </section>
         <section style={{ maxWidth: 920, margin: '0 auto', padding: '0 24px' }}>

@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/efront', {
-    title: 'NestLens Capital Readiness vs eFront — Investment Lifecycle Platform vs Fundraise Readiness',
-    description: 'How NestLens Capital Readiness compares to eFront (a part of BlackRock) — a full alternative-investment lifecycle platform vs a fundraise-ready data room and LP-GP matching for emerging managers.',
+    title: 'NestLens Capital Readiness vs eFront | Investment Lifecycle Platform vs Fundraise Readiness',
+    description: 'How NestLens Capital Readiness compares to eFront (a part of BlackRock): a full alternative-investment lifecycle platform vs a fundraise-ready data room and LP-GP matching for emerging managers.',
   })
 }
 
@@ -15,7 +15,7 @@ const DATA: VsPageData = {
   competitorName: 'eFront',
   ourName: 'Capital Readiness',
   h1: 'Capital Readiness vs eFront: Investment Lifecycle Platform vs Fundraise Readiness',
-  subhead: 'eFront, a part of BlackRock since 2019, is an end-to-end investment management platform for private equity, real estate, infrastructure, and private debt — six modular products spanning fundraising through fund accounting, quote-based. Capital Readiness solves one specific, earlier step: getting raise-ready and matched to LPs.',
+  subhead: 'eFront, a part of BlackRock since 2019, is an end-to-end investment management platform for private equity, real estate, infrastructure, and private debt, six modular products spanning fundraising through fund accounting, quote-based. Capital Readiness solves one specific, earlier step: getting raise-ready and matched to LPs.',
   primaryCta: { href: '/nestlens/capital', label: 'Explore Capital Readiness →' },
   secondaryCta: { href: '/contact', label: 'Talk to a real person' },
   tldrHeading: 'eFront runs the full investment lifecycle. Capital Readiness gets you funded.',
@@ -44,8 +44,8 @@ const DATA: VsPageData = {
     { feature: 'Pricing', competitor: { text: 'Quote-based, scoped by complexity and AUM', verdict: 'no' }, labelnest: { text: 'Credit-based, INR-friendly', verdict: 'win' } },
     { feature: 'India-specific structures', competitor: { text: 'Not a specialization', verdict: 'no' }, labelnest: { text: 'Native Indian founder context', verdict: 'win' } },
   ],
-  calloutTitle: 'What eFront does better than us — honestly.',
-  calloutBody: 'eFront\'s six modular products, backed by BlackRock\'s scale, cover the full alternative-investment lifecycle — deal flow, portfolio monitoring, risk analytics, and fund accounting — for firms already operating real portfolios. Capital Readiness doesn\'t manage a portfolio or a fund\'s books at all. If you\'re already at that scale, eFront is built for it.',
+  calloutTitle: 'What eFront does better than us, honestly.',
+  calloutBody: 'eFront\'s six modular products, backed by BlackRock\'s scale, cover the full alternative-investment lifecycle, deal flow, portfolio monitoring, risk analytics, and fund accounting, for firms already operating real portfolios. Capital Readiness doesn\'t manage a portfolio or a fund\'s books at all. If you\'re already at that scale, eFront is built for it.',
   extra: {
     tag: 'The philosophical difference',
     heading: 'Managing the investment lifecycle vs. getting funded to start one.',

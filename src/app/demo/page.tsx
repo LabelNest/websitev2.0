@@ -8,7 +8,7 @@ import { DEMOS, demoUrl } from '@/lib/demos'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/demo', {
-    title: 'Product demos — LabelNest',
+    title: 'Product demos',
     description: 'Watch short walkthroughs of NestLens Orbit and Ascent.',
   })
 }

@@ -20,12 +20,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const a = getAnnouncement(slug)
-  if (!a) return { title: 'Announcement — LabelNest' }
+  if (!a) return { title: 'Announcement' }
   const base = await pageMetadata(`/announcements/${slug}`, {
-    title: `${a.title} — LabelNest`,
+    title: `${a.title}`,
     description: a.summary,
   })
-  return { ...base, openGraph: { ...base.openGraph, type: 'article', publishedTime: a.date } }
+  return { ...base, keywords: [...(a.keywords ?? []), ...(Array.isArray(base.keywords) ? base.keywords : [])], openGraph: { ...base.openGraph, type: 'article', publishedTime: a.date } }
 }
 
 export default async function AnnouncementPage({ params }: Props) {
@@ -50,6 +50,7 @@ export default async function AnnouncementPage({ params }: Props) {
     headline: a.title,
     description: a.summary,
     datePublished: a.date,
+    ...(a.keywords ? { keywords: a.keywords.join(', ') } : {}),
     publisher: {
       '@type': 'Organization',
       name: 'LabelNest India Private Limited',

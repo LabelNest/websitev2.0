@@ -29,7 +29,7 @@ export function WhoWeServeTopBar() {
     <div style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg2)', padding: '14px 48px' }}>
       <div className="flex items-center flex-wrap" style={{ maxWidth: 1300, margin: '0 auto', gap: 14, justifyContent: 'center' }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', flexShrink: 0, whiteSpace: 'nowrap' }}>
-          Different players, one ecosystem — <span style={{ fontWeight: 400, color: 'var(--text2)' }}>find yourself:</span>
+          Different players, one ecosystem, <span style={{ fontWeight: 400, color: 'var(--text2)' }}>find yourself:</span>
         </div>
         <div className="flex items-center flex-wrap justify-center" style={{ gap: 8 }}>
           {PERSONAS.map(p => (

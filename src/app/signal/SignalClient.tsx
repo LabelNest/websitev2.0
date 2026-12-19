@@ -61,7 +61,7 @@ export default function SignalClient() {
               We are building something for private markets that does not exist yet.
             </p>
             <p style={{ fontSize: 15, lineHeight: 1.72, color: 'var(--text3)', marginBottom: 36, maxWidth: 420, marginLeft: 'auto', marginRight: 'auto' }}>
-              If you are in the room when capital decisions get made — you will want to know about this first.
+              If you are in the room when capital decisions get made, you will want to know about this first.
             </p>
 
             <div style={{ display: 'flex', gap: 10, maxWidth: 420, margin: '0 auto 16px' }}>

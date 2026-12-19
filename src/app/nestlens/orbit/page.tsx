@@ -7,8 +7,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/orbit', {
-    title: 'Orbit — incubator and accelerator management software with data rooms included',
-    description: 'Applications, screening, evaluation rounds, cohorts, mentors, grants and compliance in one place, with grant reports in NIDHI-SSS, DST-TBI, BIRAC and RKVY-RAFTAR formats.',
+    title: 'Orbit: incubator and accelerator software',
+    description: 'Applications, evaluation, cohorts, mentors, grants and compliance in one place, with grant reports in NIDHI-SSS, DST-TBI, BIRAC and RKVY-RAFTAR formats.',
   })
 }
 

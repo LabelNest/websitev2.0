@@ -1,6 +1,6 @@
 import { cleanAddress, validUnsubscribeToken } from '@/lib/unsubscribe'
 
-export const metadata = { title: 'Unsubscribe — LabelNest', robots: { index: false } }
+export const metadata = { title: 'Unsubscribe', robots: { index: false } }
 
 // A confirm button (not an automatic unsubscribe on open), so mail scanners that pre-open links cannot unsubscribe anyone.
 export default async function UnsubscribePage({ searchParams }: { searchParams: Promise<{ e?: string; t?: string; done?: string }> }) {

@@ -7,8 +7,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nesthr', {
-    title: 'NestHR — HR software for startups and campus placement software for colleges',
-    description: 'Nine modules in one workspace: people, placements, performance, expenses, learning, analytics, lifecycle, documents and discussion. Campus and corporate hiring in one funnel. Priced in rupees.',
+    title: 'NestHR: HR and campus placement software',
+    description: 'Nine modules in one workspace: people, placements, performance, expenses, learning, analytics, lifecycle, documents and discussion. Priced in rupees.',
   })
 }
 

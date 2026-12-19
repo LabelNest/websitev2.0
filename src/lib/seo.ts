@@ -15,7 +15,9 @@ export async function pageMetadata(
   const seo = await getPageSEO(path).catch(() => null)
   // {{entities}}, {{funds}}, {{companies}} and {{people}} in any title or description become the live NestLens figures.
   const stats = await getAtlasStats()
-  const title = fillStats(seo?.title?.trim() || fallback.title, stats)
+  const fullTitle = fillStats(seo?.title?.trim() || fallback.title, stats)
+  // The layout template adds " | LabelNest" to the page title, so a title that already ends with it must not carry it twice.
+  const title = fullTitle.replace(/\s*\|\s*LabelNest$/, '')
   const description = fillStats(seo?.description?.trim() || fallback.description, stats)
   const keywords = seo?.keywords?.trim()
     ? seo.keywords.split(',').map(k => k.trim()).filter(Boolean)
@@ -28,13 +30,13 @@ export async function pageMetadata(
     keywords,
     alternates: { canonical: path },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: path,
       ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
     },
     twitter: {
-      title,
+      title: fullTitle,
       description,
       ...(ogImage ? { images: [ogImage] } : {}),
     },

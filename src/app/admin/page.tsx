@@ -2,7 +2,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Admin — LabelNest',
+  title: 'Admin',
   robots: { index: false, follow: false },
 }
 

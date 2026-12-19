@@ -23,7 +23,7 @@ export interface Demo {
 export const DEMOS: Demo[] = [
   {
     slug: 'orbit',
-    title: 'NestLens Orbit — product demo',
+    title: 'NestLens Orbit: product demo',
     summary: 'A walkthrough of Orbit, the NestLens workspace for running your capital relationships and pipeline.',
     product: 'NestLens Orbit',
     productHref: '/nestlens/orbit',
@@ -32,7 +32,7 @@ export const DEMOS: Demo[] = [
   },
   {
     slug: 'ascent',
-    title: 'NestLens Ascent — product demo',
+    title: 'NestLens Ascent: product demo',
     summary: 'A walkthrough of Ascent, the NestLens programme for founders preparing to raise.',
     product: 'NestLens Ascent',
     productHref: '/nestlens',

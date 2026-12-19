@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { year, section } = await params
   const r = getReview(year)
   const sec = getSectionBySlug(section)
-  if (!r || !sec || !isVisible(r)) return { title: 'Annual Review — LabelNest' }
+  if (!r || !sec || !isVisible(r)) return { title: 'Annual Review' }
   const base = await pageMetadata(`/annual-review/${year}/${section}`, {
     title: `${sec.title}, ${r.title}: LabelNest Annual Review ${r.edition.split(" · ")[0]}`,
     description: `${sec.title} from the LabelNest Annual Review ${r.edition.split(" · ")[0]}, ${r.title}.`,

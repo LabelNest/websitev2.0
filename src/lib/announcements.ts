@@ -26,6 +26,8 @@ export interface Announcement {
   date: string // YYYY-MM-DD
   tag: string
   readTime: string
+  // Search keywords for the page's meta tags and structured data.
+  keywords?: string[]
   body: AnnouncementBlock[]
   // Ready-to-paste text for LinkedIn and other social posts.
   social: string
@@ -173,6 +175,138 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
     cta: { title: 'Meet our partners', text: 'See LaunchPadX and the other organisations LabelNest works with.', label: 'Partners and clients', href: '/partners-and-clients/launchpadx' },
   },
   {
+    slug: 'nestlens-angel-network-50-cities',
+    title: 'NestLens partners with a community of angel communities, with a goal of 50 cities on one playbook',
+    summary:
+      'An angel network built as a community of communities is running on NestLens, with the goal of angel communities in 50 cities on one playbook. The first community is live. Every community runs operations on Orbit and Ascent and uses Avlokan as its main directory.',
+    date: '2026-12-17',
+    tag: 'Partnership',
+    readTime: '6 min read',
+    keywords: [
+      'angel network India',
+      'angel investor community',
+      'angel investing in tier 2 cities',
+      'angel investor platform',
+      'startup funding India',
+      'early stage investors India',
+      'angel network software',
+      'angel community platform',
+      'startup data room',
+      'incubator and accelerator software',
+      'deal flow management',
+      'startup mentor network',
+      'NestLens',
+      'Orbit',
+      'Ascent',
+      'Avlokan',
+      'LabelNest',
+    ],
+    social: `India's next great companies are not only being built in the big metros. Today we are announcing how we help fix that.
+
+NestLens, the private markets platform built by LabelNest, has partnered with an angel network designed as a community of communities. The goal: angel communities in 50 cities, all on one playbook, all running on NestLens. The first community is already live.
+
+Every community runs on the same four NestLens products:
+• Avlokan: the network's main directory, to find startups, investors and the wider ecosystem
+• Orbit: applications, transparent weighted scoring, evaluation rounds, shortlists and cohorts
+• Ascent: the founder's data room and the community's deal flow board, with a readiness score and diligence prep
+• Connect: the NestLens mentor network, so every startup can reach experienced mentors
+
+A founder applying in the twentieth city gets the same process and the same rigour as a founder in the first. An angel can trust how a startup from another community was screened and prepared. And every new city starts on day one with a process that already works.
+
+NestLens is not just another SaaS. It is the playground where angel communities, incubators, accelerators, funds and founders all play by the same rules.
+
+Read the full announcement: ${SITE_URL}/announcements/nestlens-angel-network-50-cities
+
+#AngelInvesting #AngelNetwork #StartupIndia #EarlyStageInvesting #NestLens #LabelNest #Orbit #Ascent #Avlokan #VentureCapital #Founders #PrivateMarkets`,
+    body: [
+      { t: 'lead', text: 'India’s next great companies are not only being built in the big metros. They are being built in cities where capital is thin, investor networks are informal, and a good founder can go years without meeting the right angel. NestLens, the private markets platform built by LabelNest, has partnered with an angel network designed as a community of communities, to change that one city at a time.' },
+      {
+        t: 'facts',
+        items: [
+          { label: 'Goal', value: 'Angel communities in 50 cities' },
+          { label: 'Live today', value: '1 community' },
+          { label: 'Operations', value: 'Orbit and Ascent, with the Ascent deal flow board' },
+          { label: 'Main directory', value: 'Avlokan, shared by the whole network' },
+          { label: 'Mentors', value: 'The NestLens mentor network, through Connect' },
+        ],
+      },
+      { t: 'p', text: 'The network’s goal is angel communities in 50 cities, all playing by one playbook, all running on NestLens. The first community is already live. Every community in the network runs its operations on Orbit and Ascent, tracks its deal flow on the Ascent deal flow board, brings in mentors through Connect, and uses Avlokan as its main directory. Same tools, same process, same standard, from the first city to the fiftieth.' },
+      { t: 'quote', text: 'A great founder should not need to live in a metro to meet the right angel. We built this network so that every city can back its own founders, on a playbook that already works, and on a platform that is ready from day one.', name: 'Ankit Kumar Suman', role: 'Founder and Director, LabelNest India Private Limited' },
+      { t: 'h2', text: 'Why city angel communities matter' },
+      { t: 'p', text: 'A city angel community puts local capital, local knowledge and local founders in the same room. That one change helps three groups at once.' },
+      {
+        t: 'cards',
+        items: [
+          { title: 'Founders', text: 'Capital close to home, from investors who understand their market and their customers. A clear, structured path to a decision, instead of cold emails into the void.' },
+          { title: 'Investors', text: 'Curated deal flow from their own city, startups that arrive prepared, and peers to diligence and co-invest with. Angels who are new to startup investing learn by doing, alongside people they trust.' },
+          { title: 'Cities', text: 'Startups that grow where they started, jobs that stay local, and local wealth backing local businesses. Talent no longer has to leave to build something.' },
+        ],
+      },
+      { t: 'p', text: 'A single community helps one city. A network of communities on a shared playbook lets the best founders from any city reach investors across all of them.' },
+      { t: 'h2', text: 'The partnership: 50 cities, one playbook' },
+      { t: 'p', text: 'Each community is local and independent. What they share is the playbook, and the platform it runs on.' },
+      {
+        t: 'ul',
+        items: [
+          'One process for every founder. A founder applying in the twentieth city gets the same process and the same rigour as a founder in the first.',
+          'Trust across communities. An angel can look at a startup from another community and trust how it was screened and prepared.',
+          'A running start for every new city. Each new community begins on day one with a process that already works, instead of building one from scratch.',
+        ],
+      },
+      { t: 'p', text: 'NestLens is the partner that makes the playbook real. The playbook says how a community should run. NestLens is where it actually runs.' },
+      { t: 'quote', text: 'We exist to back early founders from Jharkhand and Bihar, and to keep the jobs they create close to home. NestLens gives us the rails to do it properly: every application gets a clear answer, every startup arrives with a data room, and every decision is made on substance, on one deal flow board.', name: 'Community Head', role: 'Ghar ke Angels, the first community in the network' },
+      { t: 'h2', text: 'How every community runs on NestLens' },
+      { t: 'p', text: 'Every community in the network uses the same four NestLens products. Together they cover the whole journey, from finding a startup to mentoring it and reaching an investor’s decision.' },
+      {
+        t: 'cards',
+        items: [
+          { title: 'Avlokan', text: 'The network’s main directory. Communities use it to find and source startups, investors and the wider ecosystem, all from one shared view.' },
+          { title: 'Orbit', text: 'Runs the community’s operations: applications, transparent weighted scoring, evaluation rounds, shortlists and cohorts, in one pipeline.' },
+          { title: 'Ascent', text: 'The founder’s data room and the community’s deal flow board. Pitch deck, numbers and documents in one structured place, with a readiness score and diligence prep. Angels follow every startup on the Ascent deal flow board, so they decide on substance.' },
+          { title: 'Connect', text: 'The NestLens mentor network. Communities bring experienced mentors to their startups through Connect, so founders are guided as well as funded.' },
+        ],
+      },
+      { t: 'h3', text: 'A startup’s path through any community looks the same' },
+      {
+        t: 'steps',
+        items: [
+          { label: 'Step 1', title: 'Source or apply', bullets: ['The community sources the startup through Avlokan, or the founder applies through Orbit.'] },
+          { label: 'Step 2', title: 'Screen and score', bullets: ['Orbit screens and scores the application, and moves the best ones forward.'] },
+          { label: 'Step 3', title: 'Build the data room', bullets: ['The founder builds a structured data room in Ascent.'] },
+          { label: 'Step 4', title: 'Get mentored', bullets: ['Experienced mentors from the NestLens mentor network, reached through Connect, guide the founder.'] },
+          { label: 'Step 5', title: 'Decide on the deal flow board', bullets: ['Angels follow each startup on the Ascent deal flow board, review a prepared company and decide, individually or together.'] },
+        ],
+      },
+      { t: 'p', text: 'No spreadsheets passed around on WhatsApp. No decks lost in inboxes. Every deal moves on the same rails.' },
+      { t: 'h2', text: 'NestLens is the playground, not just another SaaS' },
+      { t: 'p', text: 'Most software sells a login and leaves you to figure out the rest. NestLens is built differently. It is the ground where angel communities, incubators, accelerators, funds and founders all play, by the same rules.' },
+      {
+        t: 'cards',
+        items: [
+          { title: 'One ground, not ten tools', text: 'Sourcing, screening, data rooms and the directory live in one place. Nobody stitches together forms, spreadsheets and shared folders.' },
+          { title: 'Shared rules of the game', text: 'Every institution on NestLens works the same way, so a startup prepared in one place is understood everywhere else.' },
+          { title: 'Built for every city', text: 'A brand new community in a small city gets the same infrastructure as an established network in a metro, from day one.' },
+          { title: 'Better as the network grows', text: 'Every new community that joins the playbook makes the network more valuable for the ones already in it.' },
+        ],
+      },
+      { t: 'p', text: 'That is why this network chose NestLens. Not as a vendor, but as the place where it plays. If you run an institution that backs early stage founders, this is the playground you should be playing in.' },
+      { t: 'h2', text: 'Bring your city, institution or startup to the network' },
+      { t: 'p', text: 'The network is growing city by city, and there is room for the people who will build it.' },
+      {
+        t: 'ul',
+        items: [
+          'Angels and community builders: want an angel community in your city, on a playbook that already works? Register your interest.',
+          'Incubators, accelerators and funds: run your programmes and your deal flow on the same ground as the network. Book a NestLens demo.',
+          'Founders: get your company ready for investors with an Ascent data room.',
+        ],
+      },
+      { t: 'h2', text: 'About NestLens and LabelNest' },
+      { t: 'p', text: 'NestLens is the private markets platform built by LabelNest India Private Limited. It brings together Avlokan (directory and data), Orbit (programme operations), Ascent (founder data rooms and readiness), Command (fund operations), Connect (investor theses and mentors) and Exchange (data marketplace) on one platform, built for use in India and around the world.' },
+      { t: 'p', text: 'Ankit Kumar Suman, Founder and Director, LabelNest India Private Limited.' },
+    ],
+    cta: { title: 'Bring your city to the network', text: 'Book a NestLens demo to see Avlokan, Orbit and Ascent working together, or write to us about starting a community in your city.', label: 'Book a NestLens demo', href: 'https://nestlens.labelnest.in' },
+  },
+  {
     slug: 'nestlens-connect-ai',
     title: 'NestLens now works inside your AI assistant: 92 tools, read only, shaped by your plan',
     summary:
@@ -206,9 +340,9 @@ Setup for each assistant: https://nestlens.labelnest.in/connect-ai
     title: 'LabelNest and Soft Skill Technology partner to help founders build and get investor ready',
     summary:
       'LabelNest and Soft Skill Technology sign a strategic partnership: technology roadmaps, MVPs and Fractional CTO advice with investor-ready data rooms and readiness support for startups.',
-    date: '2026-12-11',
+    date: '2026-12-14',
     tag: 'Strategic Partnership',
-    readTime: '3 min read',
+    readTime: '4 min read',
     social: `LabelNest and Soft Skill Technology (SST) have signed a strategic partnership to help founders build and get investor ready.
 
 SST brings technology: roadmaps, MVP development and Fractional CTO advisory.
@@ -220,72 +354,65 @@ Read more: ${SITE_URL}/announcements/labelnest-sst-strategic-partnership
 
 #StrategicPartnership #LabelNest #SST #StartupEcosystem #VentureTechnology #StartupGrowth`,
     body: [
-      { t: 'lead', text: 'Bengaluru and Nagpur, 11 December 2026. LabelNest India Private Limited and Soft Skill Technology (OPC) Private Limited (SST) have signed a strategic partnership to support startups, founders, incubators and the wider entrepreneurial ecosystem.' },
+      { t: 'lead', text: 'Bengaluru and Nagpur, 14 December 2026. LabelNest India Private Limited and Soft Skill Technology (OPC) Private Limited (SST) have signed a strategic partnership to support startups, founders, incubators and the wider entrepreneurial ecosystem.' },
+      { t: 'quote', text: 'As a Venture Technology Partner, our mandate at Soft Skill Technology (SST) is to eliminate technical blind spots before they become fundraising roadblocks. Joining forces with LabelNest unites hands-on product architecture and scaling with structured investor readiness raising the bar for how early-stage ventures prepare for capital.', name: 'Ritesh Selote', role: 'Founder & CEO, Soft Skill Technology' },
+      { t: 'facts', items: [{ label: 'Partners', value: 'LabelNest and Soft Skill Technology' }, { label: 'Focus', value: 'Build the product, then get investor ready' }, { label: 'Based in', value: 'Bengaluru and Nagpur' }, { label: 'Principle', value: 'Introductions only with consent' }] },
       { t: 'p', text: 'SST brings technology: roadmaps, MVP development and Fractional CTO advisory. LabelNest brings investment readiness: investor-ready data rooms, readiness scoring and ecosystem connections through its NestLens platform. Together, the two companies will introduce founders and incubators to the right help at the right stage, from building the product to preparing for investors.' },
+      { t: 'h2', text: 'One journey, two specialists' },
+      { t: 'p', text: 'Technical gaps often show up late, in diligence, when they are most expensive. The partnership puts the right help in front of founders earlier, from the first roadmap to the first investor conversation.' },
+      {
+        t: 'steps',
+        items: [
+          { label: 'Build', title: 'Technology that can scale', bullets: ['SST validates the architecture, plans the roadmap and builds from MVP to scale.', 'Fractional CTO advisory gives founders a senior technical voice without a full-time hire.'] },
+          { label: 'Prepare', title: 'Investor-ready information', bullets: ['LabelNest helps founders build a structured, investor-ready data room and a readiness score through Ascent.', 'Gaps are visible and tracked before an investor finds them.'] },
+          { label: 'Connect', title: 'The right people at the right stage', bullets: ['Connections with relevant investors and ecosystem stakeholders, where appropriate.', 'Networking, partnership opportunities and programme participation.'] },
+        ],
+      },
+      { t: 'quote', text: 'Startups need more than just access to technology or networks; they need the right enablers at every stage of their journey. This partnership brings together technology execution and ecosystem access to help founders move from vision to scalable ventures.', name: 'Suganya Gautam', role: 'Led this partnership at LabelNest' },
+      { t: 'h2', text: 'What the partnership covers' },
+      { t: 'p', text: "Each company supports the other's startup network, subject to service terms and availability." },
+      { t: 'h3', text: 'SST supports with' },
+      { t: 'pillars', items: [
+        { tag: 'Diligence', title: 'Technical due diligence', text: 'Technology assessments that show where a product stands before investors ask.' },
+        { tag: 'Product', title: 'Product development and consulting', text: 'Technology consulting and product development for early-stage ventures.' },
+        { tag: 'Roadmap', title: 'Roadmap planning and execution', text: 'Technology roadmap planning, with support through execution.' },
+        { tag: 'Advisory', title: 'Fractional CTO services', text: 'Technical advisory from a senior technology leader, on a fractional basis.' },
+        { tag: 'Learning', title: 'Workshops and mentoring', text: 'Technical workshops and mentoring sessions for startups and incubators.' },
+      ] },
+      { t: 'h3', text: 'LabelNest supports with' },
+      { t: 'pillars', items: [
+        { tag: 'NestLens', title: 'Access to Ascent, Connect, Atlas and Orbit', text: 'Relevant NestLens solutions for readiness, investor access, data and cohort management.' },
+        { tag: 'Readiness', title: 'Fundraising-readiness support', text: 'Investor-ready data rooms and support to close gaps before fundraising.' },
+        { tag: 'Investors', title: 'Relevant connections', text: 'Connections with relevant investors and ecosystem stakeholders, where appropriate.' },
+        { tag: 'Network', title: 'Ecosystem networking', text: 'Networking, partnership opportunities and programme participation.' },
+      ] },
+      { t: 'h2', text: 'How it works' },
+      { t: 'p', text: 'The partnership runs on introductions, not obligations.' },
+      { t: 'pillars', items: [
+        { tag: 'Introduce', title: 'Introductions where there is a fit', text: 'Each company introduces startups, founders, incubators and other organisations to the other.' },
+        { tag: 'Consent', title: 'Consent first', text: 'Introductions go ahead only with the consent of the person or company being introduced.' },
+        { tag: 'Direct', title: 'Direct engagements', text: 'Scope, pricing and delivery for any project are agreed directly between the service provider and the startup or incubator.' },
+        { tag: 'Honest', title: 'No guarantees', text: 'Neither company guarantees that an introduction leads to a sale, engagement or investment.' },
+      ] },
+      { t: 'h2', text: 'Who it is for' },
+      { t: 'pillars', items: [
+        { tag: 'Founders', title: 'Building a product and preparing for investors', text: 'Founders who need help building a product or getting ready for investors.' },
+        { tag: 'Incubators', title: 'Programmes that want more for their startups', text: 'Incubators and programmes that want technology support and readiness tools for their startups.' },
+        { tag: 'Investors', title: 'Prepared, well-documented startups', text: 'Investors and venture networks who want to see startups that are prepared and well documented.' },
+      ] },
       { t: 'h2', text: 'About Soft Skill Technology (SST)' },
       { t: 'p', text: 'SST bridges the gap between ambitious startup vision and scalable technology execution. As a dedicated Venture Technology Partner for founders, incubators and venture networks, SST delivers strategic technology roadmaps, architecture validation, MVP-to-scale engineering and Fractional CTO advisory. It helps turn early-stage concepts into market-ready, fundable ventures. SST is based in Nagpur, Maharashtra.' },
       { t: 'h2', text: 'About LabelNest and NestLens' },
-      { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform brings together:' },
-      {
-        t: 'cards',
-        items: [
-          { title: 'Ascent', text: 'Investment-readiness support for startups, with an investor-ready data room and a readiness score.' },
-          { title: 'Connect', text: 'A way for startups to reach relevant investors and ecosystem stakeholders.' },
-          { title: 'Atlas', text: 'A database of funds, limited partners and ecosystem builders.' },
-          { title: 'Orbit', text: 'Cohort management for incubators and programmes.' },
-        ],
-      },
-      { t: 'p', text: 'LabelNest works with incubators and their portfolio startups, and with fund managers and investors.' },
-      { t: 'h2', text: 'What the partners say' },
-      { t: 'note', text: '\u201cAs a Venture Technology Partner, our mandate at Soft Skill Technology (SST) is to eliminate technical blind spots before they become fundraising roadblocks. Joining forces with LabelNest unites hands-on product architecture and scaling with structured investor readiness raising the bar for how early-stage ventures prepare for capital.\u201d Ritesh Selote, Founder & CEO, Soft Skill Technology' },
-      { t: 'note', text: '\u201cStartups need more than just access to technology or networks; they need the right enablers at every stage of their journey. This partnership brings together technology execution and ecosystem access to help founders move from vision to scalable ventures.\u201d Suganya Gautam, who led this partnership at LabelNest' },
-      { t: 'facts', items: [{ label: 'SST contact', value: 'ritesh@sstamdt.com' }] },
-      { t: 'h2', text: 'What the partnership covers' },
-      { t: 'p', text: "Each company supports the other's startup network, subject to service terms and availability." },
-      {
-        t: 'compare',
-        left: {
-          title: 'SST supports with',
-          bullets: [
-            'Technical due diligence and technology assessments',
-            'Product development and technology consulting',
-            'Technology roadmap planning and execution support',
-            'Fractional CTO services and technical advisory',
-            'Technical workshops and mentoring sessions for startups and incubators',
-          ],
-        },
-        right: {
-          title: 'LabelNest supports with',
-          bullets: [
-            'Access to relevant NestLens solutions: Ascent, Connect, Atlas and Orbit',
-            'Fundraising-readiness support and investor-ready data rooms',
-            'Connections with relevant investors and ecosystem stakeholders, where appropriate',
-            'Ecosystem networking, partnership opportunities and programme participation',
-          ],
-        },
-      },
-      { t: 'h2', text: 'How it works' },
-      { t: 'p', text: 'The partnership runs on introductions, not obligations.' },
-      {
-        t: 'ul',
-        items: [
-          'Introductions. Each company introduces startups, founders, incubators and other organisations to the other where there is a fit.',
-          'Consent first. Introductions go ahead only with the consent of the person or company being introduced.',
-          'Direct engagements. Scope, pricing and delivery for any project are agreed directly between the service provider and the startup or incubator.',
-          'No guarantees. Neither company guarantees that an introduction leads to a sale, engagement or investment.',
-        ],
-      },
-      { t: 'h2', text: 'Who it is for' },
-      {
-        t: 'ul',
-        items: [
-          'Founders who need help building a product or getting ready for investors.',
-          'Incubators and programmes that want technology support and readiness tools for their startups.',
-          'Investors and venture networks who want to see startups that are prepared and well documented.',
-        ],
-      },
+      { t: 'p', text: 'LabelNest India Private Limited, based in Bengaluru, builds data and software for the private capital ecosystem in India. Its NestLens platform brings founders, investors and ecosystem builders onto one source of structured information. LabelNest works with incubators and their portfolio startups, and with fund managers and investors.' },
+      { t: 'pillars', items: [
+        { tag: 'Ascent', title: 'Investment readiness for startups', text: 'An investor-ready data room and a readiness score.' },
+        { tag: 'Connect', title: 'Reaching investors', text: 'A way for startups to reach relevant investors and ecosystem stakeholders.' },
+        { tag: 'Atlas', title: 'Data on private capital', text: 'A database of funds, limited partners and ecosystem builders.' },
+        { tag: 'Orbit', title: 'Cohort management', text: 'Tools for incubators and programmes.' },
+      ] },
       { t: 'h2', text: 'Get in touch' },
-      { t: 'p', text: 'Founders, incubators and investors who want to know how this works can write to LabelNest at ankit@labelnest.in.' },
+      { t: 'p', text: 'Founders, incubators and investors who want to know how this works can write to either company.' },
+      { t: 'contact', title: 'Find out more', items: [{ label: 'Ritesh Selote, Soft Skill Technology', value: 'ritesh@sstamdt.com', href: 'mailto:ritesh@sstamdt.com' }, { label: 'LabelNest', value: 'ankit@labelnest.in', href: 'mailto:ankit@labelnest.in' }] },
     ],
     cta: { title: 'Meet our partners', text: 'See SST and the other organisations LabelNest builds with.', label: 'Partners and clients', href: '/partners-and-clients/soft-skill-technology' },
   },

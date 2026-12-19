@@ -8,7 +8,7 @@ import { PARTNERS, PARTNER_GROUPS } from '@/lib/partners'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/partners-and-clients', {
-    title: 'Partners and clients — LabelNest',
+    title: 'Partners and clients',
     description: 'The partners LabelNest builds with and the clients who use it, and how to become a partner or work with us.',
   })
 }
@@ -53,15 +53,18 @@ export default function PartnersAndClientsPage() {
                   <p style={{ fontSize: 15, color: 'var(--text3)', margin: '0 0 18px' }}>{g.text}</p>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(250px,1fr))', gap: 16 }}>
                     {list.map((p) => (
-                      <Link key={p.slug} href={`/partners-and-clients/${p.slug}`} style={card}>
+                      <div key={p.slug} style={card}>
+                      <Link href={`/partners-and-clients/${p.slug}`} style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>
                         {p.logo && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.logo} alt="" style={{ maxWidth: '100%', maxHeight: 48, objectFit: 'contain', display: 'block', marginBottom: 14 }} />
+                          <img src={p.logo} alt={`${p.name} logo`} style={{ maxWidth: '100%', maxHeight: 48, objectFit: 'contain', display: 'block', marginBottom: 14 }} />
                         )}
                         <div style={{ fontFamily: 'var(--font-serif),Georgia,serif', fontSize: 22, color: 'var(--text)' }}>{p.name}</div>
                         <div style={{ fontSize: 14.5, color: 'var(--text2)', lineHeight: 1.45, marginTop: 6 }}>{p.summary}</div>
                         {p.announcementSlug && <div style={{ fontSize: 13, color: 'var(--pink)', fontWeight: 600, marginTop: 10 }}>Read the announcement</div>}
                       </Link>
+                      {p.url && <div style={{ fontSize: 13.5, marginTop: 12 }}>Website: <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)', fontWeight: 600 }}>{p.urlText ?? p.name}</a></div>}
+                      </div>
                     ))}
                   </div>
                 </div>

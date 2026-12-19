@@ -15,7 +15,7 @@ import { getBriefings, getTeamMembers } from '@/lib/db'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/', {
-    title: 'LabelNest — Private market data you can trace to its source',
+    title: 'LabelNest | Private market data you can trace to its source',
     description: 'LabelNest is a private markets data company in Bengaluru. Reviewed data on funds, companies and people, and the software to run a fund, a programme or a raise on top of it.',
   })
 }

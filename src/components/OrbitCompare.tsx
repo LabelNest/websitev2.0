@@ -23,8 +23,8 @@ const ROWS: Row[] = [
 
 export default function OrbitCompare({ plans, suited, extra }: { plans: readonly (readonly [string, ApiPlan])[]; suited?: (name: string) => string; extra?: (name: string) => string }) {
   const bullets = plans.map(([, p]) => planBullets(p))
-  const rows = ROWS.map((r) => ({ label: r.label, cells: bullets.map((b, i) => r.pick(b) ?? (/enterprise/i.test(plans[i][1].name) ? 'Custom' : '—')) }))
-    .filter((r) => r.cells.some((c) => c !== '—' && c !== 'Custom'))
+  const rows = ROWS.map((r) => ({ label: r.label, cells: bullets.map((b, i) => r.pick(b) ?? (/enterprise/i.test(plans[i][1].name) ? 'Custom' : '-')) }))
+    .filter((r) => r.cells.some((c) => c !== '-' && c !== 'Custom'))
   return (
     <div className="ln-scroll">
       <table className="ln-tbl" style={{ minWidth: 760 }}>

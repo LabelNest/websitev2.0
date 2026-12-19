@@ -4,20 +4,15 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { AUDIENCE_INDEX, COMPANY_LINKS, CORE_PRODUCTS, LEARN_LINKS, MORE_PRODUCTS, WHO_CHOICES, freeToolLinks, isExternal } from '@/lib/siteLinks'
 
 // The menu bar. Two large dropdowns (Products, Who it is for) say what each product works with,
 // because how they connect is the point of NestLens. Fixed 64px high, so page content keeps its 64px top padding.
 
-type Menu = 'products' | 'who' | 'company' | null
+type Menu = 'products' | 'who' | 'tools' | 'company' | null
 
-const PRODUCTS = [
-  { name: 'Atlas', text: 'Reviewed data on funds, companies and people.', works: 'Feeds Command, Ascent, Orbit', href: '/nestlens/intelligence' },
-  { name: 'Command', text: "The fund's workspace, from pipeline to LP reports.", works: 'Reads Ascent rooms · sourced from Atlas', href: '/nestlens/command' },
-  { name: 'Ascent', text: "A founder's data room, and deal flow for programmes.", works: 'Syncs to Command · switched on by Orbit', href: '/nestlens/capital' },
-  { name: 'Orbit', text: 'Run a programme from application to alumni.', works: 'Gives every startup an Ascent room', href: '/nestlens/orbit' },
-  { name: 'Connect', text: 'Mentors, audit partners and fund scouting.', works: 'Reached from Ascent and Command', href: '/nestlens/connect' },
-  { name: 'Exchange', text: 'Buy and sell structured datasets, with escrow.', works: 'Context from Atlas', href: '/nestlens/exchange' },
-]
+const PRODUCTS = CORE_PRODUCTS
+const WHO = WHO_CHOICES
 
 const PAIRS = [
   { name: 'Command + Ascent', text: 'Portfolio updates arrive on their own' },
@@ -25,40 +20,27 @@ const PAIRS = [
   { name: 'Atlas + Command + Ascent', text: 'One record from sourcing to reporting' },
 ]
 
-const WHO = [
-  { name: 'I run a fund', text: 'Source, diligence, committee, LP reports.', uses: 'Command · Atlas · Ascent', href: '/who-we-serve/gp' },
-  { name: 'I invest as an LP', text: 'Research managers, then follow your own portfolio.', uses: 'Atlas · Command', href: '/who-we-serve/lp' },
-  { name: 'I am raising', text: 'One data room, shared only with consent.', uses: 'Ascent · Connect', href: '/who-we-serve/founder' },
-  { name: 'I run a programme', text: 'Applications to alumni, with a room for every startup.', uses: 'Orbit · Ascent', href: '/who-we-serve/incubator' },
-  { name: 'I advise founders and funds', text: 'Be found, or join as a vetted mentor.', uses: 'Atlas · Connect', href: '/who-we-serve/partner' },
-  { name: 'I research private markets', text: 'Reviewed records with their sources.', uses: 'Atlas', href: '/who-we-serve/researcher' },
-  { name: 'I buy or sell data', text: 'Verified sellers, escrow, quality scores.', uses: 'Exchange', href: '/who-we-serve/exchange' },
-]
+// The Company menu: the same names as the footer's Company and Learn columns (siteLinks.ts).
+const COMPANY = [...COMPANY_LINKS.filter((l) => ['About', 'Team', 'Careers'].includes(l.label)), ...LEARN_LINKS]
 
-const COMPANY = [
-  { name: 'About', href: '/about' },
-  { name: 'Team', href: '/team' },
-  { name: 'Careers', href: '/careers' },
-  { name: 'Samaroh', href: '/samaroh' },
-  { name: 'Pricing', href: '/nestlens/pricing' },
-  { name: 'Announcements', href: '/announcements' },
-  { name: 'Briefings and newsletters', href: '/briefings' },
-  { name: 'Research reports', href: '/reports' },
-  { name: 'Observatory', href: '/nestlens/intelligence/observatory' },
-]
+function A({ href, children, className, style }: { href: string; children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  return isExternal(href)
+    ? <a href={href} className={className} style={style}>{children}</a>
+    : <Link href={href} className={className} style={style}>{children}</Link>
+}
 
 const CSS = `
 .nv-wrap{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .nv-bar{max-width:1240px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.nv-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+.nv-links{display:flex;align-items:center;gap:20px;list-style:none;margin:0;padding:0}
 .nv-brand{display:flex;align-items:center;gap:10px;height:56px;flex-shrink:0;text-decoration:none;color:var(--text)}
 .nv-brandname{font-family:var(--font-serif),Georgia,serif;font-size:24px;line-height:1;letter-spacing:-.01em;color:var(--text)}
-.nv-btn,.nv-link{background:none;border:0;padding:0;font:500 14.5px var(--font-sans),system-ui,sans-serif;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.nv-btn,.nv-link{background:none;border:0;padding:0;font:500 14px var(--font-sans),system-ui,sans-serif;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
 .nv-btn:hover,.nv-link:hover{text-decoration:underline;text-decoration-color:var(--brass-line);text-underline-offset:7px;text-decoration-thickness:2px}
 .nv-on{text-decoration:underline;text-decoration-color:var(--brass-line);text-underline-offset:7px;text-decoration-thickness:2px}
 .nv-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;background:var(--text);color:var(--bg);font:600 14px var(--font-sans),system-ui,sans-serif;text-decoration:none;border-radius:2px}
 .nv-cta:hover{opacity:.9}
-.nv-panel{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--bord2);box-shadow:0 40px 60px -40px rgba(14,27,46,.35)}
+.nv-panel{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--bord2);box-shadow:0 40px 60px -40px rgba(14,27,46,.35);max-height:calc(100vh - 64px);overflow-y:auto}
 .nv-in{max-width:1240px;margin:0 auto;padding:34px 28px 40px;display:grid;grid-template-columns:2.4fr 1fr;gap:56px}
 .nv-eyebrow{font:600 12px var(--font-sans),sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:0 0 12px}
 .nv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}
@@ -73,10 +55,12 @@ const CSS = `
 .nv-pair small{display:block;font:400 13.5px var(--font-sans),sans-serif;color:var(--text3);margin-top:3px}
 .nv-pair:hover{text-decoration:underline;text-decoration-color:var(--brass-line);text-underline-offset:6px}
 .nv-drop{position:absolute;top:64px;background:var(--bg);border:1px solid var(--bord2);box-shadow:0 24px 40px -28px rgba(14,27,46,.4);min-width:230px;padding:8px 0}
+.nv-drop.wide{min-width:300px}
+.nv-drop hr{border:0;border-top:1px solid var(--border);margin:6px 0}
 .nv-drop a{display:block;padding:10px 20px;font:500 14.5px var(--font-sans),sans-serif;color:var(--text);text-decoration:none}
 .nv-drop a:hover{background:var(--bg2)}
 .nv-m{display:none}
-@media (max-width:980px){
+@media (max-width:1239px){
   .nv-links,.nv-desk{display:none!important}
   .nv-m{display:inline-flex}
   .nv-bar{padding:0 20px}
@@ -117,7 +101,7 @@ export default function Nav() {
           <Link href="/" aria-label="LabelNest home" className="nv-brand">
             <Image
               src="/ln-mark.png"
-              alt=""
+              alt="LabelNest"
               width={109}
               height={97}
               style={{ objectFit: 'contain', display: 'block', width: 'auto', height: 40 }}
@@ -128,12 +112,26 @@ export default function Nav() {
 
           <ul className="nv-links" aria-label="Main">
             <li><button className={`nv-btn ${open === 'products' || is('/nestlens') ? 'nv-on' : ''}`} onClick={() => toggle('products')} aria-expanded={open === 'products'}>Products {chev}</button></li>
-            <li><button className={`nv-btn ${open === 'who' || is('/who-we-serve') ? 'nv-on' : ''}`} onClick={() => toggle('who')} aria-expanded={open === 'who'}>Who it is for {chev}</button></li>
+            <li><button className={`nv-btn ${open === 'who' || is('/who-we-serve') || is('/for') ? 'nv-on' : ''}`} onClick={() => toggle('who')} aria-expanded={open === 'who'}>Who it is for {chev}</button></li>
             <li><Link href="/ecosystem" className={`nv-link ${is('/ecosystem') ? 'nv-on' : ''}`}>How it connects</Link></li>
+            <li><Link href="/nestlens/pricing" className={`nv-link ${is('/nestlens/pricing') ? 'nv-on' : ''}`}>Pricing</Link></li>
+            <li style={{ position: 'relative' }}>
+              <button className={`nv-btn ${open === 'tools' || is('/resources') ? 'nv-on' : ''}`} onClick={() => toggle('tools')} aria-expanded={open === 'tools'}>Free tools {chev}</button>
+              {open === 'tools' && (
+                <div className="nv-drop wide" style={{ top: 34, left: -20 }}>
+                  {freeToolLinks('top-bar').map((l, i) => (
+                    <span key={l.label}>
+                      {(i === 5 || i === 7) && <hr />}
+                      <A href={l.href}>{l.label}</A>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </li>
             <li><Link href="/partners-and-clients" className={`nv-link ${is('/partners-and-clients') || is('/partners') ? 'nv-on' : ''}`}>Partners &amp; Clients</Link></li>
             <li style={{ position: 'relative' }}>
-              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/samaroh') || is('/nestlens/pricing') || is('/announcements') || is('/briefings') || is('/reports') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
-              {open === 'company' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{COMPANY.map((r) => <Link key={r.href} href={r.href}>{r.name}</Link>)}</div>}
+              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/announcements') || is('/briefings') || is('/reports') || is('/demo') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
+              {open === 'company' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{COMPANY.map((r) => <A key={r.href} href={r.href}>{r.label}</A>)}</div>}
             </li>
           </ul>
 
@@ -158,11 +156,16 @@ export default function Nav() {
                     <Link key={p.name} href={p.href} className="nv-item"><div className="t">{p.name}</div><div className="d">{p.text}</div><div className="w">{p.works}</div></Link>
                   ))}
                 </div>
+                <p className="nv-eyebrow" style={{ marginTop: 26 }}>Also from LabelNest</p>
+                <div className="nv-grid">
+                  {MORE_PRODUCTS.map((p) => (
+                    <A key={p.name} href={p.href} className="nv-item"><div className="t">{p.name}</div><div className="d">{p.text}</div></A>
+                  ))}
+                </div>
               </div>
               <div className="nv-side">
                 <p className="nv-eyebrow">How they work together</p>
                 {PAIRS.map((p) => <Link key={p.name} href="/ecosystem" className="nv-pair">{p.name}<small>{p.text}</small></Link>)}
-                <p style={{ margin: '16px 0 0', fontSize: 13.5, color: 'var(--text3)' }}>Also: <Link href="/nesthr" style={{ color: 'inherit' }}>NestHR</Link>, <Link href="/sentinel" style={{ color: 'inherit' }}>Sentinel</Link> and <Link href="/services" style={{ color: 'inherit' }}>managed data services</Link>.</p>
               </div>
             </div>
           </div>
@@ -183,6 +186,7 @@ export default function Nav() {
                 <p className="nv-eyebrow">Not sure?</p>
                 <p style={{ margin: '0 0 18px', fontSize: 16, color: 'var(--text2)' }}>See the whole ecosystem and where each product hands over to the next.</p>
                 <Link href="/ecosystem" className="nv-cta">How it connects</Link>
+                <p style={{ margin: '18px 0 0', fontSize: 14 }}><Link href={AUDIENCE_INDEX.href} style={{ color: 'inherit' }}>{AUDIENCE_INDEX.label}</Link></p>
               </div>
             </div>
           </div>
@@ -192,15 +196,16 @@ export default function Nav() {
           <div className="nv-mobile">
             <h4>Products</h4>
             {PRODUCTS.map((p) => <Link key={p.name} href={p.href} className="row">{p.name}<small>{p.works}</small></Link>)}
+            {MORE_PRODUCTS.map((p) => <A key={p.name} href={p.href} className="row">{p.name}<small>{p.text}</small></A>)}
             <h4>Who it is for</h4>
             {WHO.map((w) => <Link key={w.name} href={w.href} className="row">{w.name}<small>{w.uses}</small></Link>)}
+            <h4>Free tools</h4>
+            {freeToolLinks('top-bar-mobile').map((l) => <A key={l.label} href={l.href} className="row">{l.label}</A>)}
             <h4>More</h4>
             <Link href="/ecosystem" className="row">How it connects</Link>
             <Link href="/nestlens/pricing" className="row">Pricing</Link>
-            <Link href="/briefings" className="row">Research</Link>
-            <Link href="/about" className="row">Company</Link>
-            <Link href="/careers" className="row">Careers</Link>
             <Link href="/partners-and-clients" className="row">Partners &amp; Clients</Link>
+            {COMPANY.map((r) => <A key={r.href} href={r.href} className="row">{r.label}</A>)}
             <div style={{ display: 'grid', gap: 12, marginTop: 28 }}>
               <Link href="/contact" className="nv-cta" style={{ justifyContent: 'center' }}>Talk to us</Link>
               <a href="https://nestlens.labelnest.in" className="nv-cta" style={{ justifyContent: 'center', background: 'transparent', color: 'var(--text)', border: '1px solid var(--text)' }}>NestLens</a>

@@ -9,8 +9,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/intelligence', {
-    title: 'Atlas — private markets data on funds, managers, companies and people',
-    description: 'Atlas holds reviewed data on {{entities}} private market entities: fund managers, AIF and PMS registers, capital providers, companies and people. Every field has a source and a review date. Search, slice by register, export.',
+    title: 'Atlas: private markets data on funds and people',
+    description: 'Reviewed data on {{entities}} private market entities: managers, funds, capital providers, companies and people. Every field has a source and a date.',
   })
 }
 

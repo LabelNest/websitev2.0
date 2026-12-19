@@ -61,10 +61,10 @@ export default function PricingPreview() {
                   {Object.entries(d.plans[g.key]).map(([k, p]) => (
                     <tr key={k}>
                       <td style={{ ...td, color: 'var(--text)', fontWeight: 600 }}>{p.name}{p.popular ? ' ·  most chosen' : ''}</td>
-                      <td style={td}>{p.isCustomPricing ? 'Custom' : inr(p.priceINR) || '—'}</td>
-                      <td style={td}>{p.isCustomPricing ? 'Custom' : usd(p.priceUSD) || '—'}</td>
+                      <td style={td}>{p.isCustomPricing ? 'Custom' : inr(p.priceINR) || '-'}</td>
+                      <td style={td}>{p.isCustomPricing ? 'Custom' : usd(p.priceUSD) || '-'}</td>
                       <td style={td}>{p.billing === 'month' ? 'Monthly' : p.billing === 'custom' ? 'Quote' : 'Yearly'}</td>
-                      <td style={td}>{p.dataRoomsIncluded ? (p.dataRoomsIncluded >= 999999 ? 'Unlimited' : p.dataRoomsIncluded) : '—'}</td>
+                      <td style={td}>{p.dataRoomsIncluded ? (p.dataRoomsIncluded >= 999999 ? 'Unlimited' : p.dataRoomsIncluded) : '-'}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -24,8 +24,8 @@ const hanken = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: 'LabelNest — Private market data you can trace to its source',
-    template: '%s — LabelNest',
+    default: 'LabelNest | Private market data you can trace to its source',
+    template: '%s | LabelNest',
   },
   description:
     'LabelNest is a private markets data company in Bengaluru. We make reviewed data, and the software to use it, for the managers, founders and institutions that global platforms treat as an afterthought.',
@@ -86,7 +86,7 @@ const ORGANIZATION_SCHEMA = {
         name: 'NestHR',
         url: 'https://nesthr.labelnest.in',
         applicationCategory: 'BusinessApplication',
-        description: 'HR and placement OS — 7 modules including PlacementOS for campus recruitment.',
+        description: 'HR and placement OS: 7 modules including PlacementOS for campus recruitment.',
       },
     },
   ],

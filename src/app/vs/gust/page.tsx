@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/gust', {
-    title: 'Gust Alternatives for Startups — NestLens Capital Readiness vs Gust',
+    title: 'Gust Alternatives for Startups | NestLens Capital Readiness vs Gust',
     description: 'Looking for a Gust alternative? How NestLens Capital Readiness compares for building an investor-ready data room and getting matched to LPs, not just formation and cap table setup.',
   })
 }
@@ -15,7 +15,7 @@ const DATA: VsPageData = {
   competitorName: 'Gust',
   ourName: 'Capital Readiness',
   h1: 'Gust Alternatives for Startups: Capital Readiness vs Gust',
-  subhead: 'Gust Launch handles company formation and cap table setup — from $450/year, up to $3,500/year for option issuance and 409A valuations, no free trial. Capital Readiness is a different tool: building the fundraise-ready data room and getting matched to investors.',
+  subhead: 'Gust Launch handles company formation and cap table setup, from $450/year, up to $3,500/year for option issuance and 409A valuations, no free trial. Capital Readiness is a different tool: building the fundraise-ready data room and getting matched to investors.',
   primaryCta: { href: '/nestlens/capital', label: 'Explore Capital Readiness →' },
   secondaryCta: { href: '/contact', label: 'Talk to a real person' },
   tldrHeading: 'Gust handles formation. Capital Readiness handles readiness.',
@@ -28,7 +28,7 @@ const DATA: VsPageData = {
     'You have $450-$3,500/year budget with no free trial',
   ],
   tldrRightPoints: [
-    'Formation is already done — you need to get raise-ready and matched to investors',
+    'Formation is already done, you need to get raise-ready and matched to investors',
     'You need investor tier scoring against angel to institutional',
     'You want LP-GP matching, not cap table or SAFE administration',
     'You are an Indian or emerging market founder',
@@ -38,18 +38,18 @@ const DATA: VsPageData = {
     { feature: 'Fundraise data room', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: '10 sections, 51 items, structured', verdict: 'win' } },
     { feature: 'Investor tier scoring', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'Angel, Accelerator, Seed VC, Institutional', verdict: 'win' } },
     { feature: 'LP-GP matching', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'Live matching engine', verdict: 'win' } },
-    { feature: 'Company formation / registered agent', competitor: { text: 'Included on Start plan ($450/year)', verdict: 'win' }, labelnest: { text: 'Not offered — assumes you\'re already formed', verdict: 'no' } },
+    { feature: 'Company formation / registered agent', competitor: { text: 'Included on Start plan ($450/year)', verdict: 'win' }, labelnest: { text: 'Not offered, assumes you\'re already formed', verdict: 'no' } },
     { feature: 'SAFE / convertible note issuance', competitor: { text: 'Included on Accelerate plan ($1,250/year)', verdict: 'win' }, labelnest: { text: 'Not offered', verdict: 'no' } },
     { feature: 'Free trial', competitor: { text: 'None', verdict: 'no' }, labelnest: { text: 'Free to start', verdict: 'win' } },
     { feature: 'India-specific structures', competitor: { text: 'Not a specialization', verdict: 'no' }, labelnest: { text: 'Native Indian founder context', verdict: 'win' } },
     { feature: 'Grant and competition discovery', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'Included', verdict: 'win' } },
   ],
-  calloutTitle: 'What Gust does better than us — honestly.',
-  calloutBody: 'Gust Launch\'s formation-through-fundraise tooling — incorporation, SAFE issuance, option administration — covers legal and cap table mechanics Capital Readiness doesn\'t touch. If you need those mechanics handled alongside your raise, Gust is built for that.',
+  calloutTitle: 'What Gust does better than us, honestly.',
+  calloutBody: 'Gust Launch\'s formation-through-fundraise tooling, incorporation, SAFE issuance, option administration, covers legal and cap table mechanics Capital Readiness doesn\'t touch. If you need those mechanics handled alongside your raise, Gust is built for that.',
   extra: {
     tag: 'Better together?',
     heading: 'Different layers of the same fundraise.',
-    body: 'Gust handles the legal and equity mechanics of forming and raising. Capital Readiness handles the readiness and matching layer — the data room and investor-fit scoring that gets you to a term sheet. Many founders will use tools like Gust for mechanics and Capital Readiness for readiness and matching.',
+    body: 'Gust handles the legal and equity mechanics of forming and raising. Capital Readiness handles the readiness and matching layer, the data room and investor-fit scoring that gets you to a term sheet. Many founders will use tools like Gust for mechanics and Capital Readiness for readiness and matching.',
   },
   finalTag: 'Start where you are',
   finalHeading: 'Not raised yet? Build your data room first.',

@@ -8,7 +8,7 @@ import { ANNOUNCEMENTS, announcementUrl, formatDate } from '@/lib/announcements'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/announcements', {
-    title: 'Announcements — LabelNest',
+    title: 'Announcements',
     description: 'Partnerships, launches and company news from LabelNest.',
   })
 }

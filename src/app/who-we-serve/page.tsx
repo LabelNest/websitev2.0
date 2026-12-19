@@ -7,8 +7,8 @@ import { WhoWeServeCards, WhoWeServeAtlasNote, WhoWeServeTopBar } from '@/compon
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/who-we-serve', {
-    title: 'Who We Serve — GPs, LPs, Founders, Incubators & More | LabelNest',
-    description: 'Find your entry point into the LabelNest ecosystem. GP/Fund, LP/Investor, Founder, Incubator, Ecosystem Partner, Researcher, or Data Buyer/Seller — start with the product built for you.',
+    title: 'Who we serve: funds, founders and incubators',
+    description: 'Find your entry point into LabelNest: GP or fund, LP or investor, founder, incubator, ecosystem partner, researcher, or data buyer and seller.',
   })
 }
 
@@ -66,6 +66,9 @@ export default function WhoWeServePage() {
           </div>
         </section>
 
+        <section className="ln-wrap" style={{ padding: '0 0 72px' }}>
+          <p style={{ margin: 0, fontSize: 15 }}>Start from your group: <Link className="ln-tlink" href="/for/founders">founders</Link>, <Link className="ln-tlink" href="/for/incubators-and-ecosystem-builders">incubators and ecosystem builders</Link>, <Link className="ln-tlink" href="/for/investors-and-fund-managers">investors and fund managers</Link>, <Link className="ln-tlink" href="/for/companies-and-colleges">companies and colleges</Link>.</p>
+        </section>
       </main>
       <Footer />
     </>

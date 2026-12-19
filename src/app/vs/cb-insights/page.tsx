@@ -4,7 +4,7 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/cb-insights', {
-    title: 'LabelNest vs CB Insights — Market Intelligence Comparison',
+    title: 'LabelNest vs CB Insights | Market Intelligence Comparison',
     description: 'How LabelNest compares to CB Insights on pricing, coverage, and access model for VC, corporate strategy, and M&A teams tracking private markets.',
   })
 }
@@ -36,22 +36,22 @@ const DATA: VsPageData = {
   tableRows: [
     { feature: 'Pricing model', competitor: { text: 'Custom-quoted, seats bundled and limited; typically $50K-$85K/year, up to $265K+ for full enterprise deployments', verdict: 'no' }, labelnest: { text: 'Credit-based, no seat penalties, pay for what you use', verdict: 'win' } },
     { feature: 'Free access', competitor: { text: '10-day free trial only, full access requires a sales call', verdict: 'mid' }, labelnest: { text: 'Self-serve free tier, no credit card, no sales call', verdict: 'win' } },
-    { feature: 'Coverage focus', competitor: { text: 'Global company/investor signals, funding data, valuations — broad, enterprise-oriented', verdict: 'win' }, labelnest: { text: '{{entities}} entities, India, SE Asia, and Gulf focus', verdict: 'mid' } },
-    { feature: 'India private markets depth', competitor: { text: 'Present as part of global coverage, not a specialization', verdict: 'no' }, labelnest: { text: 'Deep — companies, funds, deals, LPs, service providers', verdict: 'win' } },
+    { feature: 'Coverage focus', competitor: { text: 'Global company/investor signals, funding data, valuations, broad, enterprise-oriented', verdict: 'win' }, labelnest: { text: '{{entities}} entities, India, SE Asia, and Gulf focus', verdict: 'mid' } },
+    { feature: 'India private markets depth', competitor: { text: 'Present as part of global coverage, not a specialization', verdict: 'no' }, labelnest: { text: 'Deep, companies, funds, deals, LPs, service providers', verdict: 'win' } },
     { feature: 'AI research tools', competitor: { text: 'ChatCBI, Personal Briefing agent, Commercial Due Diligence Accelerator, Acquisition Hunter', verdict: 'win' }, labelnest: { text: 'AI-assisted extraction and entity resolution behind the data, not a standalone research agent yet', verdict: 'mid' } },
-    { feature: 'Data marketplace', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'NestLens Exchange — buy and sell data with KYC and escrow', verdict: 'win' } },
+    { feature: 'Data marketplace', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'NestLens Exchange, buy and sell data with KYC and escrow', verdict: 'win' } },
     { feature: 'Investor data rooms', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: '10 sections, 51 items, investor tier scoring', verdict: 'win' } },
     { feature: 'CRM/BI integrations', competitor: { text: 'Native Salesforce, Microsoft 365 Copilot, Snowflake', verdict: 'win' }, labelnest: { text: 'API available, expanding', verdict: 'mid' } },
     { feature: 'Human verification', competitor: { text: 'Analyst-produced reports on top of automated signals', verdict: 'win' }, labelnest: { text: 'Human review at every low-confidence flag', verdict: 'win' } },
     { feature: 'Ownership and lock-in', competitor: { text: 'Annual contract, module add-ons renegotiated separately', verdict: 'no' }, labelnest: { text: 'Month-to-month possible, credits do not expire', verdict: 'win' } },
     { feature: 'Support', competitor: { text: 'Dedicated onboarding specialist on enterprise plans', verdict: 'win' }, labelnest: { text: 'Direct team access, same-day response', verdict: 'win' } },
   ],
-  calloutTitle: 'What CB Insights does better than us — honestly.',
-  calloutBody: 'CB Insights has genuinely useful AI research tooling — ChatCBI, a due-diligence accelerator, and native integrations into Salesforce and Snowflake that plug straight into an enterprise corporate-strategy workflow. If you are a large team with that budget and those integration needs, it does things LabelNest does not do yet. That is not who LabelNest is built for.',
+  calloutTitle: 'What CB Insights does better than us, honestly.',
+  calloutBody: 'CB Insights has genuinely useful AI research tooling, ChatCBI, a due-diligence accelerator, and native integrations into Salesforce and Snowflake that plug straight into an enterprise corporate-strategy workflow. If you are a large team with that budget and those integration needs, it does things LabelNest does not do yet. That is not who LabelNest is built for.',
   extra: {
     tag: 'The philosophical difference',
     heading: 'Enterprise signal platform vs. emerging-manager intelligence tool.',
-    body: "CB Insights' assumption: corporate strategy, M&A, and enterprise VC teams with dedicated budget for AI-assisted research at global scale, priced accordingly. LabelNest's assumption: emerging managers, boutique funds, and analysts who need real depth on companies, funds, deals, and LPs in India, SE Asia, and the Gulf — without a $50K+ annual commitment. If a CB Insights quote is out of reach or its coverage doesn't match where you actually operate, LabelNest was built for you.",
+    body: "CB Insights' assumption: corporate strategy, M&A, and enterprise VC teams with dedicated budget for AI-assisted research at global scale, priced accordingly. LabelNest's assumption: emerging managers, boutique funds, and analysts who need real depth on companies, funds, deals, and LPs in India, SE Asia, and the Gulf, without a $50K+ annual commitment. If a CB Insights quote is out of reach or its coverage doesn't match where you actually operate, LabelNest was built for you.",
   },
   finalTag: 'See LabelNest for yourself',
   finalHeading: '{{entities}} entities. Credit-based. Free tier available.',

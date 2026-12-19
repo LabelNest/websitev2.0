@@ -8,7 +8,7 @@ import EcosystemTabs, { type TabData } from './EcosystemTabs'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/ecosystem', {
-    title: 'How the LabelNest products connect — Atlas, Command, Ascent, Orbit, Connect',
+    title: 'How the LabelNest products connect | Atlas, Command, Ascent, Orbit, Connect',
     description: 'One record, every product reads it. How Command and Ascent, Orbit and Ascent, and Atlas with Command and Ascent work together, step by step.',
   })
 }

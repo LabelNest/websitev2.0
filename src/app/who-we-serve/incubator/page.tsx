@@ -9,7 +9,7 @@ import { getPlans, inr, unlimited, planBullets } from '@/lib/plans'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/who-we-serve/incubator', {
-    title: 'For incubators and accelerators — Orbit with Ascent deal flow',
+    title: 'For incubators and accelerators | Orbit with Ascent deal flow',
     description: 'Run the programme in Orbit, give every selected startup an Ascent data room, and turn ready rooms into consented introductions. Data rooms are included in every Orbit plan.',
   })
 }
@@ -134,6 +134,9 @@ export default async function IncubatorPage() {
             <h2 className="ln-h2" style={{ maxWidth: '16em' }}>{text(c, 'incubator.cta.title')}</h2>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}><Link className="ln-btn light" href="/contact">Book a walkthrough</Link><Link className="ln-btn lightline" href="/contact">Ask for a group quote</Link></div>
           </div>
+        </section>
+        <section className="ln-wrap" style={{ padding: '0 0 72px' }}>
+          <p style={{ margin: 0, fontSize: 15 }}>Free templates for programmes: <Link className="ln-tlink" href="/resources/mentor-session-log-template">mentor session log</Link>, <Link className="ln-tlink" href="/resources/incubator-cohort-tracking-sheet">cohort tracking sheet</Link>, <Link className="ln-tlink" href="/resources/incubator-application-evaluation-rubric">application evaluation rubric</Link> and <Link className="ln-tlink" href="/resources/incubator-impact-report-template">impact report template</Link>. See <Link className="ln-tlink" href="/for/incubators-and-ecosystem-builders">everything for incubators and ecosystem builders</Link>.</p>
         </section>
       </main>
       <Footer />

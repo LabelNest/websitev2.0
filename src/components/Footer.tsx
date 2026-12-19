@@ -3,58 +3,17 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { submitSignup } from '@/lib/signupContext'
+import { AUDIENCE_INDEX, AUDIENCE_PAGES, COMPANY_LINKS, CORE_PRODUCTS, LEARN_LINKS, LEGAL_LINKS, LINKEDIN_URL, MORE_PRODUCTS, freeToolLinks, isExternal } from '@/lib/siteLinks'
 
 const LOGO_URL = 'https://pub-a36a86a8b72a466f95980705b327476f.r2.dev/brand/labelnest-logo.png'
 
-const COLUMNS = [
-  {
-    title: 'Products',
-    links: [
-      { label: 'Atlas', href: '/nestlens/intelligence' },
-      { label: 'Avlokan', href: 'https://avlokan.labelnest.in' },
-      { label: 'Exchange', href: '/nestlens/exchange' },
-      { label: 'Command', href: '/nestlens/command' },
-      { label: 'Ascent', href: '/nestlens/capital' },
-      { label: 'Orbit', href: '/nestlens/orbit' },
-      { label: 'Connect', href: '/nestlens/connect' },
-      { label: 'NestHR', href: '/nesthr' },
-      { label: 'Sentinel', href: '/sentinel' },
-    ],
-  },
-  {
-    title: 'Learn',
-    links: [
-      { label: 'How it connects', href: '/ecosystem' },
-      { label: 'Pricing', href: '/nestlens/pricing' },
-      { label: 'Who it is for', href: '/who-we-serve' },
-      { label: 'Announcements', href: '/announcements' },
-      { label: 'Briefings', href: '/briefings' },
-      { label: 'Research reports', href: '/reports' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About', href: '/about' },
-      { label: 'Team', href: '/team' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Partners & Clients', href: '/partners-and-clients' },
-      { label: 'Samaroh', href: '/samaroh' },
-      { label: 'Managed services', href: '/services' },
-      { label: 'Demo and Guides', href: '/demo' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
-  {
-    title: 'Legal',
-    links: [
-      { label: 'Privacy', href: '/legal/privacy' },
-      { label: 'Terms', href: '/legal/terms' },
-      { label: 'Cookies', href: '/legal/cookies' },
-      { label: 'Security', href: '/legal/security' },
-      { label: 'All legal documents', href: '/legal' },
-    ],
-  },
+// Five columns on one row. Legal sits in the bottom strip. The names come from siteLinks.ts, the same list the top bar uses.
+const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: 'Products', links: [...[...CORE_PRODUCTS, ...MORE_PRODUCTS].map((p) => ({ label: p.name, href: p.href })), { label: 'Samaroh by LabelNest', href: 'https://samaroh.labelnest.in' }] },
+  { title: 'Free tools', links: freeToolLinks('footer') },
+  { title: 'Who it is for', links: [...AUDIENCE_PAGES, AUDIENCE_INDEX] },
+  { title: 'Learn', links: [{ label: 'How it connects', href: '/ecosystem' }, { label: 'Pricing', href: '/nestlens/pricing' }, ...LEARN_LINKS] },
+  { title: 'Company', links: [...COMPANY_LINKS, { label: 'LinkedIn', href: LINKEDIN_URL }] },
 ]
 
 function Newsletter() {
@@ -102,35 +61,40 @@ function Newsletter() {
 }
 
 export default function Footer() {
+  const linkStyle = { display: 'block', padding: '5px 0', color: 'var(--onnight)', textDecoration: 'none' } as const
   return (
     <footer style={{ background: 'var(--night)', color: 'var(--mutenight)', fontSize: 15 }}>
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '72px 28px 36px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,190px),1fr))', gap: '44px 40px' }}>
-          <div style={{ gridColumn: 'span 2', minWidth: 0 }}>
-            <Link href="/" aria-label="LabelNest home" style={{ display: 'inline-block', marginBottom: 22 }}>
-              <Image src={LOGO_URL} alt="LabelNest" width={118} height={36} style={{ objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 0.92, width: 'auto', height: 36 }} />
-            </Link>
-            <Newsletter />
-          </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '32px 56px', marginBottom: 52 }}>
+          <Link href="/" aria-label="LabelNest home" style={{ display: 'inline-block' }}>
+            <Image src={LOGO_URL} alt="LabelNest" width={118} height={36} style={{ objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 0.92, width: 'auto', height: 36 }} />
+          </Link>
+          <Newsletter />
+        </div>
+
+        <nav aria-label="Footer" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,190px),1fr))', gap: '40px 32px' }}>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h4 style={{ font: '600 12px var(--font-sans),sans-serif', letterSpacing: '.14em', textTransform: 'uppercase', color: '#B58A3C', margin: '0 0 14px' }}>{col.title}</h4>
+              <h2 style={{ font: '600 12px var(--font-sans),sans-serif', letterSpacing: '.14em', textTransform: 'uppercase', color: '#B58A3C', margin: '0 0 14px' }}>{col.title}</h2>
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 2 }}>
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    {l.href.startsWith('http')
-                      ? <a href={l.href} style={{ display: 'block', padding: '5px 0', color: 'var(--onnight)', textDecoration: 'none' }}>{l.label}</a>
-                      : <Link href={l.href} style={{ display: 'block', padding: '5px 0', color: 'var(--onnight)', textDecoration: 'none' }}>{l.label}</Link>}
+                    {isExternal(l.href)
+                      ? <a href={l.href} style={linkStyle} {...(l.href === LINKEDIN_URL ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'LabelNest on LinkedIn (opens in a new tab)' } : {})}>{l.label}</a>
+                      : <Link href={l.href} style={linkStyle}>{l.label}</Link>}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-        </div>
+        </nav>
 
-        <div style={{ marginTop: 56, paddingTop: 24, borderTop: '1px solid #1f3149', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '10px 24px', fontSize: 13.5 }}>
-          <span>© 2026 LabelNest India Private Limited · CIN U63111KA2025PTC211812 · No. 33, 4th Floor, 1st Main, CBI Main Rd, HMT Layout, Ganganagar, Bengaluru 560032</span>
-          <span>Data, done right.</span>
+        <div style={{ marginTop: 56, paddingTop: 24, borderTop: '1px solid #1f3149', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '14px 32px', fontSize: 13.5 }}>
+          <span style={{ maxWidth: 640 }}>© 2026 LabelNest India Private Limited · CIN U63111KA2025PTC211812 · No. 33, 4th Floor, 1st Main, CBI Main Rd, HMT Layout, Ganganagar, Bengaluru 560032</span>
+          <nav aria-label="Legal" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 20px', alignItems: 'center' }}>
+            {LEGAL_LINKS.map((l) => <Link key={l.href} href={l.href} style={{ color: 'var(--onnight)', textDecoration: 'none' }}>{l.label}</Link>)}
+            <span>Data, done right.</span>
+          </nav>
         </div>
       </div>
     </footer>

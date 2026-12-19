@@ -11,8 +11,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/about', {
-    title: 'About LabelNest — a private markets data company in Bengaluru',
-    description: 'LabelNest makes reviewed private markets data, sourced from registers and primary documents and dated field by field, and the software that fund managers, founders and programmes run on it. Founded 2025, Bengaluru.',
+    title: 'About LabelNest: private markets data',
+    description: 'LabelNest makes reviewed private markets data, dated field by field, and the software fund managers, founders and programmes run on it. Bengaluru, 2025.',
   })
 }
 

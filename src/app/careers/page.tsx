@@ -7,8 +7,8 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/careers', {
-    title: "Careers at LabelNest — Join the Team Building India's Data Infrastructure",
-    description: 'Open roles at LabelNest. Data analysts, engineers, sales, and BD across NestLens, NestHR, and managed services. Built by people with the right potential, not the right degree.',
+    title: "Careers at LabelNest",
+    description: 'Open roles at LabelNest: data analysts, engineers, sales and BD across NestLens, NestHR and managed services. We hire for potential, not the right degree.',
   })
 }
 

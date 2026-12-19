@@ -4,8 +4,8 @@ import VsPageLayout, { VsPageData } from '@/components/VsPageLayout'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/vs/dropbox', {
-    title: 'Dropbox Alternatives for Fundraising — NestLens Capital Readiness vs Dropbox',
-    description: 'Looking for a Dropbox alternative for your fundraise data room? How NestLens Capital Readiness compares — a structured, investor-scored data room vs general file storage.',
+    title: 'Dropbox Alternatives for Fundraising | NestLens Capital Readiness vs Dropbox',
+    description: 'Looking for a Dropbox alternative for your fundraise data room? How NestLens Capital Readiness compares: a structured, investor-scored data room vs general file storage.',
   })
 }
 
@@ -15,7 +15,7 @@ const DATA: VsPageData = {
   competitorName: 'Dropbox',
   ourName: 'Capital Readiness',
   h1: 'Dropbox Alternatives for Fundraising: Capital Readiness vs Dropbox',
-  subhead: 'Dropbox Business ($15-$30/user/month) added data-room-style features — access requests, NDA gating, branded portals — on top of general file storage. Capital Readiness is a data room built for fundraising specifically, with investor tier scoring and LP-GP matching Dropbox doesn\'t offer.',
+  subhead: 'Dropbox Business ($15-$30/user/month) added data-room-style features, access requests, NDA gating, branded portals, on top of general file storage. Capital Readiness is a data room built for fundraising specifically, with investor tier scoring and LP-GP matching Dropbox doesn\'t offer.',
   primaryCta: { href: '/nestlens/capital', label: 'Explore Capital Readiness →' },
   secondaryCta: { href: '/contact', label: 'Talk to a real person' },
   tldrHeading: 'Dropbox is general storage with data-room features bolted on. Capital Readiness is built for the raise.',
@@ -38,17 +38,17 @@ const DATA: VsPageData = {
     { feature: 'Fundraise data room structure', competitor: { text: 'Generic folders with access requests and NDA gating, not fundraise-specific', verdict: 'mid' }, labelnest: { text: '10 sections, 51 items, purpose-built for fundraising', verdict: 'win' } },
     { feature: 'Investor tier scoring', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'Angel, Accelerator, Seed VC, Institutional', verdict: 'win' } },
     { feature: 'LP-GP matching', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'Live matching engine', verdict: 'win' } },
-    { feature: 'General file storage', competitor: { text: '9-15 TB shared storage depending on plan', verdict: 'win' }, labelnest: { text: 'Not a general storage tool — fundraise-document focused', verdict: 'no' } },
+    { feature: 'General file storage', competitor: { text: '9-15 TB shared storage depending on plan', verdict: 'win' }, labelnest: { text: 'Not a general storage tool, fundraise-document focused', verdict: 'no' } },
     { feature: 'Pricing', competitor: { text: '$15-$30/user/month, 3-user minimum on paid plans', verdict: 'mid' }, labelnest: { text: 'Credit-based, INR-friendly', verdict: 'win' } },
     { feature: 'India-specific structures', competitor: { text: 'Not a specialization', verdict: 'no' }, labelnest: { text: 'Native Indian founder context', verdict: 'win' } },
     { feature: 'Grant and competition discovery', competitor: { text: 'Not offered', verdict: 'no' }, labelnest: { text: 'Included', verdict: 'win' } },
   ],
-  calloutTitle: 'What Dropbox does better than us — honestly.',
-  calloutBody: 'Dropbox is a mature, general-purpose storage platform your whole team already knows how to use, with genuinely useful access-request and NDA-gating features layered on for sharing sensitive documents. If you just need secure file sharing and already run on Dropbox, repurposing it is a reasonable low-effort choice — it\'s just not built specifically for what an investor expects from a fundraise data room.',
+  calloutTitle: 'What Dropbox does better than us, honestly.',
+  calloutBody: 'Dropbox is a mature, general-purpose storage platform your whole team already knows how to use, with genuinely useful access-request and NDA-gating features layered on for sharing sensitive documents. If you just need secure file sharing and already run on Dropbox, repurposing it is a reasonable low-effort choice, it\'s just not built specifically for what an investor expects from a fundraise data room.',
   extra: {
     tag: 'The philosophical difference',
     heading: 'General storage repurposed vs. a data room built for the raise.',
-    body: 'Dropbox\'s assumption: one storage platform can be adapted to almost any sharing need, including fundraising, with the right folder structure and permissions. Capital Readiness\'s assumption: a fundraise data room should be structured the way investors actually evaluate a company — sections, completeness signals, and investor-fit scoring — not a generic folder tree.',
+    body: 'Dropbox\'s assumption: one storage platform can be adapted to almost any sharing need, including fundraising, with the right folder structure and permissions. Capital Readiness\'s assumption: a fundraise data room should be structured the way investors actually evaluate a company, sections, completeness signals, and investor-fit scoring, not a generic folder tree.',
   },
   finalTag: 'Start where you are',
   finalHeading: 'Not raised yet? Build your data room first.',

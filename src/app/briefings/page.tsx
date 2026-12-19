@@ -8,7 +8,7 @@ import { imgFrameStyle } from '@/lib/image'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/briefings', {
-    title: 'Briefings — LabelNest on Private Markets, Data, and Building',
+    title: 'Briefings on private markets, data and building',
     description: "Direct writing from the LabelNest team on private markets, India's data infrastructure, and building products that work. Read the briefings.",
   })
 }
@@ -141,7 +141,7 @@ export default async function BriefingsPage() {
               <Link href={`/briefings/${featured.slug}`} className="briefing-featured" style={{ display: 'block', background: 'var(--surface)', border: '1px solid rgba(14,27,46,.07)', borderRadius: 18, overflow: 'hidden', marginBottom: 20, transition: 'border-color .2s, transform .2s' }}>
                 <div style={{ height: 180, background: 'linear-gradient(135deg,rgba(154,75,31,.1),rgba(122,82,23,.06))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 48, opacity: .3, borderBottom: '1px solid rgba(14,27,46,.06)', position: 'relative' }}>
                   {featured.cover_image
-                    ? <img src={featured.cover_image} alt="" style={{ ...imgFrameStyle(featured.cover_image_position || '50% 50%', featured.cover_image_zoom || 1), position: 'absolute', inset: 0, opacity: 1 }} />
+                    ? <img src={featured.cover_image} alt={featured.title} style={{ ...imgFrameStyle(featured.cover_image_position || '50% 50%', featured.cover_image_zoom || 1), position: 'absolute', inset: 0, opacity: 1 }} />
                     : scopeEmoji(featured.scope)
                   }
                   <span style={{ position: 'absolute', top: 14, left: 14, fontFamily: "'JetBrains Mono', monospace", fontSize: 9.5, letterSpacing: '.1em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: 5, background: '#9A4B1F', color: '#fff' }}>Featured</span>
@@ -206,7 +206,7 @@ export default async function BriefingsPage() {
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg,#1F3A5F,#1F6F7A)' }} />
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9.5, letterSpacing: '.12em', textTransform: 'uppercase', color: '#1F3A5F', marginBottom: 6 }}>NestLens Observatory</div>
               <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: 15, color: 'var(--text)', marginBottom: 4 }}>📡 Free intelligence reports</div>
-              <div style={{ fontSize: 12.5, color: 'var(--text2)', marginBottom: 14, lineHeight: 1.5 }}>Full relationship-intelligence reads on real venture studios, funds, and firms — no signup required to start reading.</div>
+              <div style={{ fontSize: 12.5, color: 'var(--text2)', marginBottom: 14, lineHeight: 1.5 }}>Full relationship-intelligence reads on real venture studios, funds, and firms, no signup required to start reading.</div>
               <a href="https://nestlens.labelnest.in/observatory" target="_blank" rel="noopener noreferrer" style={{ display: 'block', textAlign: 'center', background: '#1F3A5F', color: '#fff', fontSize: 13, fontWeight: 600, padding: 10, borderRadius: 8 }}>Explore Observatory ↗</a>
             </div>
 

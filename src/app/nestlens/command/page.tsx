@@ -7,8 +7,8 @@ export const revalidate = 300
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/nestlens/command', {
-    title: 'Command — fund management workspace for pipeline, portfolio and LP reporting',
-    description: 'Run a fund in one record: deal pipeline, diligence, investment committee, portfolio, cap tables, valuation, LP capital accounts and reports. Ascent data rooms keep portfolio numbers current.',
+    title: 'Command: fund management workspace',
+    description: 'Run a fund in one record: deal pipeline, diligence, investment committee, portfolio, cap tables, valuation, LP capital accounts and reports.',
   })
 }
 
