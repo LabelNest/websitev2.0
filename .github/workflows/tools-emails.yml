@@ -1,0 +1,15 @@
+name: Free tools follow-up emails
+# Every 30 minutes: sends the free tools follow-up emails that are due (Day 1, Day 2, Day 5) and the group milestone emails (3, 10, 25 responses).
+# Needs repository secrets TOOLS_CRON_KEY (same value as the website env var of the same name) and SITE_URL (https://labelnest.in).
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the cron route
+        run: |
+          curl --fail --silent --show-error -X POST "${{ secrets.SITE_URL }}/api/tools/cron" -H "x-cron-key: ${{ secrets.TOOLS_CRON_KEY }}"
