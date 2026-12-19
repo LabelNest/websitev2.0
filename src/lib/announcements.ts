@@ -33,11 +33,15 @@ export interface Announcement {
   social: string
   // Closing box at the foot of the page. Omit it for the default "Partner with us".
   cta?: { title: string; text: string; label: string; href: string }
+  // Link-only: the page works for anyone with the link, but it is left out of the
+  // announcements list, the sitemap and "more announcements", and search engines are told not to index it.
+  unlisted?: boolean
 }
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     slug: 'labelnest-launchpadx-startup-readiness-partnership',
+    unlisted: true,
     title: 'LabelNest and LaunchPadX partner to guide founders from idea to market and investment readiness',
     summary:
       'LabelNest and VetriaAI Innovation, through its LaunchPadX Startup Acceleration Programme, partner to guide founders from idea to market and investment readiness: build and validate the product, get investor ready with Ascent, and connect with mentors and investors through both networks.',
@@ -791,3 +795,5 @@ export function formatDate(iso: string): string {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   })
 }
+
+export const LISTED_ANNOUNCEMENTS: Announcement[] = ANNOUNCEMENTS.filter((a) => !a.unlisted)

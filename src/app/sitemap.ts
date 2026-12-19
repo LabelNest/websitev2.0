@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next'
 import { getBriefings, getLegalDocuments, getTeamMembers } from '@/lib/db'
-import { ANNOUNCEMENTS } from '@/lib/announcements'
+import { LISTED_ANNOUNCEMENTS } from '@/lib/announcements'
 import { publicReviews, SECTIONS } from '@/lib/annualReviews'
-import { PARTNERS } from '@/lib/partners'
+import { LISTED_PARTNERS } from '@/lib/partners'
 import { DEMOS } from '@/lib/demos'
 import { getTeamData } from '@/lib/team-feed'
 import { PLAYBOOKS, CHECKED } from '@/lib/playbooks'
@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/ecosystem`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/briefings`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.85 },
     { url: `${baseUrl}/announcements`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    ...ANNOUNCEMENTS.map((a) => ({ url: `${baseUrl}/announcements/${a.slug}`, lastModified: new Date(a.date), changeFrequency: 'monthly' as const, priority: 0.75 })),
+    ...LISTED_ANNOUNCEMENTS.map((a) => ({ url: `${baseUrl}/announcements/${a.slug}`, lastModified: new Date(a.date), changeFrequency: 'monthly' as const, priority: 0.75 })),
     { url: `${baseUrl}/annual-review`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     ...publicReviews().map((r) => ({ url: `${baseUrl}/annual-review/${r.slug}`, lastModified: new Date(r.published ?? new Date()), changeFrequency: 'yearly' as const, priority: 0.7 })),
     ...publicReviews().flatMap((r) => SECTIONS.map((s) => ({ url: `${baseUrl}/annual-review/${r.slug}/${s.slug}`, lastModified: new Date(r.published ?? new Date()), changeFrequency: 'yearly' as const, priority: 0.6 }))),
@@ -54,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...DEMOS.map((d) => ({ url: `${baseUrl}/demo/${d.slug}`, lastModified: new Date(d.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${baseUrl}/partners`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/partners-and-clients`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    ...PARTNERS.map((p) => ({ url: `${baseUrl}/partners-and-clients/${p.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...LISTED_PARTNERS.map((p) => ({ url: `${baseUrl}/partners-and-clients/${p.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/about/ankit`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/team`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },

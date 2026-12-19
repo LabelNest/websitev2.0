@@ -22,11 +22,13 @@ export interface Partner {
   url?: string // partner's website
   urlText?: string // link text for url: the site's own name, for example deogharangels.in
   announcementSlug?: string // slug in src/lib/announcements.ts
+  unlisted?: boolean // link-only: left out of the partners list and sitemap, and not indexed
 }
 
 export const PARTNERS: Partner[] = [
   {
     slug: 'launchpadx',
+    unlisted: true,
     name: 'LaunchPadX',
     group: 'ecosystem',
     logo: '/logos/launchpadx.jpg',
@@ -92,3 +94,5 @@ export const PARTNERS: Partner[] = [
 export function getPartner(slug: string): Partner | undefined {
   return PARTNERS.find((p) => p.slug === slug)
 }
+
+export const LISTED_PARTNERS: Partner[] = PARTNERS.filter((p) => !p.unlisted)

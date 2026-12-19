@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const p = getPartner(slug)
   if (!p) return { title: 'Partner' }
-  return pageMetadata(`/partners-and-clients/${slug}`, { title: `${p.name}, LabelNest partner`, description: p.summary })
+  const base = await pageMetadata(`/partners-and-clients/${slug}`, { title: `${p.name}, LabelNest partner`, description: p.summary })
+  return p.unlisted ? { ...base, robots: { index: false, follow: false } } : base
 }
 
 export default async function PartnerPage({ params }: Props) {

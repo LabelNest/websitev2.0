@@ -4,7 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { pageMetadata } from '@/lib/seo'
 import { CLIENTS } from '@/lib/clients'
-import { PARTNERS, PARTNER_GROUPS } from '@/lib/partners'
+import { LISTED_PARTNERS, PARTNER_GROUPS } from '@/lib/partners'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/partners-and-clients', {
@@ -39,13 +39,13 @@ export default function PartnersAndClientsPage() {
         <section style={{ padding: '24px 28px 48px' }}>
           <div style={{ maxWidth: 1100, margin: '0 auto' }}>
             <p style={eyebrow}>Our partners</p>
-            {PARTNERS.length === 0 && (
+            {LISTED_PARTNERS.length === 0 && (
               <p style={{ fontSize: 16, color: 'var(--text2)', margin: 0 }}>
                 We are announcing our partners as they agree to be named. <Link href="/announcements" style={{ color: 'inherit' }}>See announcements</Link>.
               </p>
             )}
             {PARTNER_GROUPS.map((g) => {
-              const list = PARTNERS.filter((p) => p.group === g.key)
+              const list = LISTED_PARTNERS.filter((p) => p.group === g.key)
               if (list.length === 0) return null
               return (
                 <div key={g.key} style={{ marginTop: 32 }}>
