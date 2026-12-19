@@ -80,9 +80,9 @@ export const PARTNERS: Partner[] = [
     name: 'Ghar ke Angels',
     group: 'strategic',
     logo: '/logos/ghar-ke-angels.svg',
-    summary: 'The umbrella for hometown angel communities, one chapter per town. Deoghar Angels is the first chapter.',
+    summary: 'The network of angel communities for non-metro cities, one community per town. Deoghar Angels is the first community.',
     about: [
-      'Ghar ke Angels is the umbrella for hometown angel communities, one chapter per town. Deoghar Angels is the first chapter.',
+      'Ghar ke Angels is the network of angel communities for non-metro cities, one community per town. Deoghar Angels is the first community, and it is limited to founders from Jharkhand and Bihar.',
       'LabelNest is the platform partner of Deoghar Angels, and its applications and events run on NestLens Orbit.',
     ],
     url: 'https://www.deogharangels.in/ghar-ke-angels',
