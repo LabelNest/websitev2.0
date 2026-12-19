@@ -22,9 +22,24 @@ export interface Partner {
   url?: string // partner's website
   urlText?: string // link text for url: the site's own name, for example deogharangels.in
   announcementSlug?: string // slug in src/lib/announcements.ts
+  unlisted?: boolean // link-only: left out of the partners list and sitemap, and not indexed
 }
 
 export const PARTNERS: Partner[] = [
+  {
+    slug: 'launchpadx',
+    unlisted: true,
+    name: 'LaunchPadX',
+    group: 'ecosystem',
+    logo: '/logos/launchpadx.jpg',
+    summary: 'A 12-month startup acceleration programme from VetriaAI Innovation: incubation, MVP development and investor-mentors, with Ascent for investment readiness.',
+    about: [
+      'LaunchPadX is an initiative of VetriaAI Innovation Private Limited, a DPIIT-recognised and MSME-registered AI, HR tech and EdTech company in Hyderabad. Its 12-month Startup Acceleration Programme gives students and early-stage founders incubation, MVP development as per the scope agreed with each startup, investor-mentors and an investor track.',
+      'Together with LabelNest, LaunchPadX introduces structured profiling and investment-readiness preparation early in the startup journey: LaunchPadX evaluates and supports its startups, and LabelNest provides Ascent, access to mentors through Connect and, where a founder consents, introductions to suitable investors. NestLens Ascent users can in turn step into LaunchPadX to become market ready.',
+    ],
+    url: 'https://launchpadxv.in/',
+    announcementSlug: 'labelnest-launchpadx-startup-readiness-partnership',
+  },
   {
     slug: 'soft-skill-technology',
     name: 'Soft Skill Technology',
@@ -79,3 +94,5 @@ export const PARTNERS: Partner[] = [
 export function getPartner(slug: string): Partner | undefined {
   return PARTNERS.find((p) => p.slug === slug)
 }
+
+export const LISTED_PARTNERS: Partner[] = PARTNERS.filter((p) => !p.unlisted)

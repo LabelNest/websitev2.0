@@ -7,7 +7,7 @@ import CopyLink from '@/components/CopyLink'
 import AtlasLaunch from '@/components/AtlasLaunch'
 import NestLensConnectLaunch from '@/components/NestLensConnectLaunch'
 import { pageMetadata } from '@/lib/seo'
-import { ANNOUNCEMENTS, SITE_URL, announcementUrl, formatDate, getAnnouncement } from '@/lib/announcements'
+import { ANNOUNCEMENTS, LISTED_ANNOUNCEMENTS, SITE_URL, announcementUrl, formatDate, getAnnouncement } from '@/lib/announcements'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${a.title}`,
     description: a.summary,
   })
-  return { ...base, keywords: [...(a.keywords ?? []), ...(Array.isArray(base.keywords) ? base.keywords : [])], openGraph: { ...base.openGraph, type: 'article', publishedTime: a.date } }
+  return { ...base, ...(a.unlisted ? { robots: { index: false, follow: false } } : {}), keywords: [...(a.keywords ?? []), ...(Array.isArray(base.keywords) ? base.keywords : [])], openGraph: { ...base.openGraph, type: 'article', publishedTime: a.date } }
 }
 
 export default async function AnnouncementPage({ params }: Props) {
@@ -36,7 +36,7 @@ export default async function AnnouncementPage({ params }: Props) {
   if (slug === 'atlas-what-you-can-do') return <AtlasLaunch />
   if (slug === 'nestlens-connect-ai') return <NestLensConnectLaunch />
   const url = announcementUrl(a.slug)
-  const others = ANNOUNCEMENTS.filter((x) => x.slug !== a.slug).slice(0, 3)
+  const others = LISTED_ANNOUNCEMENTS.filter((x) => x.slug !== a.slug).slice(0, 3)
   const cta = a.cta ?? {
     title: 'Want to build with LabelNest?',
     text: 'We work with partners who bring a sector and a market. We bring the technology, product and growth.',
@@ -130,7 +130,7 @@ export default async function AnnouncementPage({ params }: Props) {
               if (b.t === 'contact') {
                 return (
                   <aside key={i} style={{ margin: '12px 0 26px', padding: '20px 24px', background: 'var(--surface)', border: '1px solid var(--border)', borderTop: '3px solid var(--brass-line)', borderRadius: 14 }}>
-                    <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 12 }}>{b.title}</div>
+                    {b.title && <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 12 }}>{b.title}</div>}
                     <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16 }}>
                       {b.items.map((f) => (
                         <div key={f.label}>

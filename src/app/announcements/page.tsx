@@ -4,7 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CopyLink from '@/components/CopyLink'
 import { pageMetadata } from '@/lib/seo'
-import { ANNOUNCEMENTS, announcementUrl, formatDate } from '@/lib/announcements'
+import { LISTED_ANNOUNCEMENTS, announcementUrl, formatDate } from '@/lib/announcements'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/announcements', {
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AnnouncementsPage() {
-  const items = [...ANNOUNCEMENTS].sort((a, b) => b.date.localeCompare(a.date))
+  const items = [...LISTED_ANNOUNCEMENTS].sort((a, b) => b.date.localeCompare(a.date))
   return (
     <>
       <Nav />
