@@ -52,6 +52,7 @@ export const WHO_CHOICES = [
 /** Free tools and templates. `campaign` tags the Ascent and Orbit links by where they were clicked. */
 export function freeToolLinks(campaign: string): NamedLink[] {
   return [
+    { label: 'Free tools hub: score your operations', href: '/tools' },
     { label: 'All free founder tools', href: toolsIndexHref(campaign) },
     { label: 'Investor readiness score', href: toolHref('score', campaign) },
     { label: 'Pitch deck analyzer', href: toolHref('deck', campaign) },
