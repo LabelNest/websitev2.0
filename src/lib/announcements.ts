@@ -174,7 +174,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
       ] },
       { t: 'h2', text: 'Get in Touch' },
       { t: 'p', text: 'Founders who want to build with LaunchPadX, and anyone who wants to know how the partnership works, can write to the right team directly.' },
-      { t: 'contact', items: [{ label: 'Startup Acceleration and Technology Development (LaunchPadX)', value: 'Email Aditya', href: 'mailto:aditya@vetriaai.com' }, { label: 'Investment Readiness, Ascent and Connect (LabelNest)', value: 'Email Ankit', href: 'mailto:ankit@labelnest.in' }] },
+      { t: 'contact', items: [{ label: 'Startup Acceleration and Technology Development (LaunchPadX)', value: 'Email Challa Aditya', href: 'mailto:aditya@vetriaai.com' }, { label: 'Investment Readiness, Ascent and Connect (LabelNest)', value: 'Email Ankit', href: 'mailto:ankit@labelnest.in' }] },
     ],
     cta: { title: 'Meet our partners', text: 'See LaunchPadX and the other organisations LabelNest works with.', label: 'Partners and clients', href: '/partners-and-clients/launchpadx' },
   },
