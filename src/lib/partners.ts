@@ -28,7 +28,6 @@ export interface Partner {
 export const PARTNERS: Partner[] = [
   {
     slug: 'launchpadx',
-    unlisted: true,
     name: 'LaunchPadX',
     group: 'ecosystem',
     logo: '/logos/launchpadx.jpg',
