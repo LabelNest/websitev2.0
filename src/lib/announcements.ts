@@ -179,9 +179,9 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
   },
   {
     slug: 'nestlens-angel-network-50-cities',
-    title: 'NestLens partners with a community of angel communities, with a goal of 50 cities on one playbook',
+    title: 'NestLens partners with Ghar ke Angels, a network of angel communities for non-metro cities, with a goal of 50 cities on one playbook',
     summary:
-      'An angel network built as a community of communities is running on NestLens, with the goal of angel communities in 50 cities on one playbook. The first community is live. Every community runs operations on Orbit and Ascent and uses Avlokan as its main directory.',
+      'Ghar ke Angels, a network of angel communities for non-metro cities, is running on NestLens, with the goal of communities in 50 cities on one playbook. The first community, Deoghar Angels, is live. Every community runs operations on Orbit and Ascent and uses Avlokan as its main directory.',
     date: '2026-12-17',
     tag: 'Partnership',
     readTime: '6 min read',
@@ -206,7 +206,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
     ],
     social: `India's next great companies are not only being built in the big metros. Today we are announcing how we help fix that.
 
-NestLens, the private markets platform built by LabelNest, has partnered with an angel network designed as a community of communities. The goal: angel communities in 50 cities, all on one playbook, all running on NestLens. The first community is already live.
+NestLens, the private markets platform built by LabelNest, has partnered with Ghar ke Angels, an angel network designed as a community of communities for India's non-metro cities. The goal: angel communities in 50 cities, all on one playbook, all running on NestLens. The first community, Deoghar Angels, is already live and backs founders from Jharkhand and Bihar.
 
 Every community runs on the same four NestLens products:
 • Avlokan: the network's main directory, to find startups, investors and the wider ecosystem
@@ -222,18 +222,19 @@ Read the full announcement: ${SITE_URL}/announcements/nestlens-angel-network-50-
 
 #AngelInvesting #AngelNetwork #StartupIndia #EarlyStageInvesting #NestLens #LabelNest #Orbit #Ascent #Avlokan #VentureCapital #Founders #PrivateMarkets`,
     body: [
-      { t: 'lead', text: 'India’s next great companies are not only being built in the big metros. They are being built in cities where capital is thin, investor networks are informal, and a good founder can go years without meeting the right angel. NestLens, the private markets platform built by LabelNest, has partnered with an angel network designed as a community of communities, to change that one city at a time.' },
+      { t: 'lead', text: 'India’s next great companies are not only being built in the big metros. They are being built in cities where capital is thin, investor networks are informal, and a good founder can go years without meeting the right angel. NestLens, the private markets platform built by LabelNest, has partnered with Ghar ke Angels, an angel network built as a community of communities for non-metro cities, to change that one city at a time.' },
       {
         t: 'facts',
         items: [
           { label: 'Goal', value: 'Angel communities in 50 cities' },
-          { label: 'Live today', value: '1 community' },
+          { label: 'Network', value: 'Ghar ke Angels, for non-metro cities' },
+          { label: 'Live today', value: '1 community: Deoghar Angels, for Jharkhand and Bihar' },
           { label: 'Operations', value: 'Orbit and Ascent, with the Ascent deal flow board' },
           { label: 'Main directory', value: 'Avlokan, shared by the whole network' },
           { label: 'Mentors', value: 'The NestLens mentor network, through Connect' },
         ],
       },
-      { t: 'p', text: 'The network’s goal is angel communities in 50 cities, all playing by one playbook, all running on NestLens. The first community is already live. Every community in the network runs its operations on Orbit and Ascent, tracks its deal flow on the Ascent deal flow board, brings in mentors through Connect, and uses Avlokan as its main directory. Same tools, same process, same standard, from the first city to the fiftieth.' },
+      { t: 'p', text: 'The network’s goal is angel communities in 50 cities, all playing by one playbook, all running on NestLens. The first community, Deoghar Angels, is already live. Every community in the network runs its operations on Orbit and Ascent, tracks its deal flow on the Ascent deal flow board, brings in mentors through Connect, and uses Avlokan as its main directory. Same tools, same process, same standard, from the first city to the fiftieth.' },
       { t: 'quote', text: 'A great founder should not need to live in a metro to meet the right angel. We built this network so that every city can back its own founders, on a playbook that already works, and on a platform that is ready from day one.', name: 'Ankit Kumar Suman', role: 'Founder and Director, LabelNest India Private Limited' },
       { t: 'h2', text: 'Why city angel communities matter' },
       { t: 'p', text: 'A city angel community puts local capital, local knowledge and local founders in the same room. That one change helps three groups at once.' },
@@ -257,7 +258,7 @@ Read the full announcement: ${SITE_URL}/announcements/nestlens-angel-network-50-
         ],
       },
       { t: 'p', text: 'NestLens is the partner that makes the playbook real. The playbook says how a community should run. NestLens is where it actually runs.' },
-      { t: 'quote', text: 'We exist to back early founders from Jharkhand and Bihar, and to keep the jobs they create close to home. NestLens gives us the rails to do it properly: every application gets a clear answer, every startup arrives with a data room, and every decision is made on substance, on one deal flow board.', name: 'Community Head', role: 'Ghar ke Angels, the first community in the network' },
+      { t: 'quote', text: 'We exist to back early founders from Jharkhand and Bihar, and to keep the jobs they create close to home. NestLens gives us the rails to do it properly: every application gets a clear answer, every startup arrives with a data room, and every decision is made on substance, on one deal flow board.', name: 'Community Head', role: 'Deoghar Angels, the first community in the Ghar ke Angels network' },
       { t: 'h2', text: 'How every community runs on NestLens' },
       { t: 'p', text: 'Every community in the network uses the same four NestLens products. Together they cover the whole journey, from finding a startup to mentoring it and reaching an investor’s decision.' },
       {
