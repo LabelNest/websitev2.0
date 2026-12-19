@@ -41,11 +41,10 @@ export interface Announcement {
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     slug: 'labelnest-launchpadx-startup-readiness-partnership',
-    unlisted: true,
     title: 'LabelNest and LaunchPadX partner to guide founders from idea to market and investment readiness',
     summary:
       'LabelNest and VetriaAI Innovation, through its LaunchPadX Startup Acceleration Programme, partner to guide founders from idea to market and investment readiness: build and validate the product, get investor ready with Ascent, and connect with mentors and investors through both networks.',
-    date: '2026-12-14',
+    date: '2026-12-19',
     tag: 'Ecosystem Partnership',
     readTime: '3 min read',
     social: `LabelNest and LaunchPadX, the startup acceleration programme of VetriaAI Innovation, are partnering to guide founders from idea to market and investment readiness.
@@ -61,7 +60,7 @@ Read more: ${SITE_URL}/announcements/labelnest-launchpadx-startup-readiness-part
 
 #Partnership #LabelNest #LaunchPadX #StartupEcosystem #InvestmentReadiness #Startups`,
     body: [
-      { t: 'lead', text: 'Bengaluru and Hyderabad, 14 December 2026. LabelNest India Private Limited and VetriaAI Innovation Private Limited, through its LaunchPadX Startup Acceleration Programme, are partnering to guide founders along one journey: from idea to market and investment readiness.' },
+      { t: 'lead', text: 'Bengaluru and Hyderabad, 19 December 2026. LabelNest India Private Limited and VetriaAI Innovation Private Limited, through its LaunchPadX Startup Acceleration Programme, are partnering to guide founders along one journey: from idea to market and investment readiness.' },
       { t: 'p', text: 'Investment follows readiness, not the other way round. LaunchPadX helps founders build and validate the product and the business, with incubation, technology development and investor-mentors. LabelNest helps them prove it is ready, with structured profiling, a data room and a readiness score, and opens the door to relevant mentors and investors through its network and LaunchPadX\u2019s. Together they cover each stage a founder passes through on the way to being ready for the market and for investors.' },
       { t: 'quote', text: 'Young entrepreneurs need support, and it is not only funding. What they need is whatever makes them fundable: a product that works, numbers that hold up, documents an investor can trust, and a clear view of what to fix next. Funding follows readiness, not the other way round. With LaunchPadX we are bringing the two together, so founders build the company and prepare it for capital in the same journey.', name: 'Ankit Kumar Suman', role: 'Founder & Director, LabelNest India Private Limited' },
       { t: 'facts', items: [{ label: 'Partners', value: 'LabelNest and LaunchPadX (VetriaAI Innovation)' }, { label: 'Programme', value: '12-month startup acceleration' }, { label: 'For', value: 'Students and early-stage founders' }, { label: 'Principle', value: 'Founder consent first' }] },
