@@ -20,7 +20,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
   const g = await getGroupByDashToken(token)
   if (!g) {
     return (
-      <div className="tl"><ToolsStyle /><Nav /><main className="ln-page"><section className="ln-sec"><div className="ln-wrap" style={{ maxWidth: 640 }}>
+      <div className="tlx"><ToolsStyle /><Nav /><main className="ln-page"><section className="ln-sec"><div className="ln-wrap" style={{ maxWidth: 640 }}>
         <div className="tl-card"><h1 className="ln-h2" style={{ fontSize: 32 }}>This dashboard link is not valid</h1><p>It may have been replaced by a fresher link. Ask for a new one-time link to your verified email.</p><Link className="ln-btn" href="/d/recover" style={{ alignSelf: 'flex-start' }}>Get a fresh link</Link></div>
       </div></section></main><Footer /></div>
     )
@@ -28,7 +28,7 @@ export default async function Dashboard({ params, searchParams }: Props) {
   const d = await groupDashboardData(g, sp.tool)
   const exportHref = `/api/tools/groups/export?d=${encodeURIComponent(token)}&tool=${encodeURIComponent(d.tool.id)}`
   return (
-    <div className="tl">
+    <div className="tlx">
       <ToolsStyle />
       <Nav />
       <DashTrack code={g.code} />

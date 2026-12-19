@@ -129,7 +129,7 @@ export default async function AdminTools({ searchParams }: Props) {
   }
 
   return (
-    <div className="tl" style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 20px 64px', color: 'var(--text2)' }}>
+    <div className="tlx" style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 20px 64px', color: 'var(--text2)' }}>
       <ToolsStyle />
       <p className="ln-small"><Link href="/admin" className="ln-tlink">Admin</Link> / free tools</p>
       <h1 className="ln-h2" style={{ fontSize: 36, margin: '8px 0 16px' }}>Free tools</h1>

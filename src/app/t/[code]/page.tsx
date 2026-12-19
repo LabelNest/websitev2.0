@@ -18,7 +18,7 @@ export default async function GroupLanding({ params }: Props) {
   const g = /^[a-z0-9-]{4,60}$/.test(code) ? await getGroupByCode(code) : null
   const live = g && g.status === 'active'
   return (
-    <div className="tl">
+    <div className="tlx">
       <ToolsStyle />
       <Nav />
       <main className="ln-page"><section className="ln-sec" style={{ paddingTop: 48 }}><div className="ln-wrap" style={{ maxWidth: 680 }}>

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Get a fresh dashboard link', robots:
 
 export default function RecoverPage() {
   return (
-    <div className="tl"><ToolsStyle /><Nav />
+    <div className="tlx"><ToolsStyle /><Nav />
       <main className="ln-page"><section className="ln-sec" style={{ paddingTop: 48 }}><div className="ln-wrap" style={{ maxWidth: 560 }}>
         <div className="tl-card">
           <h1 className="ln-h2" style={{ fontSize: 34 }}>Get a fresh dashboard link</h1>
