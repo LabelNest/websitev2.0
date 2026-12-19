@@ -1,6 +1,11 @@
 // Styles for the free tools hub. Uses the site tokens (--text, --bg, --border, --night) so the pages match the rest of labelnest.in.
 const CSS = `
 .tlx{--low:#A82B2B;--lowbg:#F8E1E1;--mid:#B25E09;--midbg:#FBEBD3;--high:#1E6B3A;--highbg:#DDF0E3;--teal:#12706A;--tealbg:#E2F1EF}
+.tlx-chips{margin:0 0 8px;display:grid;gap:12px}.tlx-chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tlx-chiplabel{font:600 13px var(--font-sans),sans-serif;color:var(--text3);min-width:74px;text-transform:uppercase;letter-spacing:.06em}
+.tlx-chip{font:500 15px var(--font-sans),sans-serif;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.tlx-chip:hover{border-color:var(--teal)}.tlx-chip.on{background:var(--teal);border-color:var(--teal);color:#fff}.tlx-chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tlx-chipnote{margin:0;font-size:14px;color:var(--text2)}.tlx-chipclear{background:none;border:0;padding:0;color:var(--teal);font:inherit;text-decoration:underline;cursor:pointer}
+[hidden]{display:none!important}
 .tl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .tl-card{border:1px solid var(--border);background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:10px}
 .tl-card h3{font-family:var(--font-serif),serif;font-weight:400;font-size:24px;line-height:1.2;color:var(--text);margin:0}
