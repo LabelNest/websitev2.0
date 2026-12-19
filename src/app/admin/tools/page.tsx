@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: 'Free tools admin', robots: { index: 
 interface AdminGroup { id: string; created_at: string; code: string; name: string; group_type: string; status: string; creator_name: string; creator_role: string; creator_org: string; creator_email: string; creator_site: string; creator_location: string; expected_size: string; contact_consent: boolean; trust_flags: { personalMail?: boolean; domainMatchesSite?: boolean; repeatCreator?: boolean } | null; verified_at: string | null; utm_source: string | null; responses: number }
 type SP = { tab?: string; tool?: string; band?: string; group?: string; source?: string }
 type Props = { searchParams: Promise<SP> }
-const TABS = [['results', 'Results'], ['emails', 'People and emails'], ['groups', 'Groups'], ['waitlist', 'Orbit v2.0 waitlist'], ['benchmarks', 'Benchmarks'], ['events', 'Events'], ['deletions', 'Deletions']] as const
+const TABS = [['results', 'Results'], ['emails', 'People and emails'], ['groups', 'Groups'], ['waitlist', 'Orbit v2.0 waitlist'], ['benchmarks', 'Benchmarks'], ['events', 'Events'], ['deletions', 'Deletions'], ['tables', 'Data tables']] as const
 const when = (d: unknown) => (d ? new Date(String(d)).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) : '')
 const title = (id: string) => TOOL_BY_ID[id]?.title ?? id
 
@@ -29,7 +29,31 @@ export default async function AdminTools({ searchParams }: Props) {
   const c = counts[0]
 
   let body: React.ReactNode = null
-  if (tab === 'results') {
+  if (tab === 'tables') {
+    const cols = (await sql`SELECT table_name, column_name, data_type FROM information_schema.columns WHERE table_schema = 'public' AND table_name LIKE 'website_tool_%' ORDER BY table_name, ordinal_position`) as Array<{ table_name: string; column_name: string; data_type: string }>
+    const notes: Record<string, string> = {
+      website_tool_results: 'One row per completed test. Anonymous unless the person gave a name and email in the email box. answers is the raw Yes/Partly/No (2/1/0) per area and question; area_scores is the score per area.',
+      website_tool_events: 'Anonymous usage events: tool_started, tool_completed, result_viewed, email_given, cta_clicked, group_created, group_link_opened, group_dashboard_viewed, waitlist_joined.',
+      website_tool_groups: 'One row per group link: creator identity, trust flags, status, hashed dashboard token.',
+      website_tool_emails: 'The follow-up queue (d0, d1, d2, d5 and group milestones) with send time and sent time.',
+      website_tool_waitlist: 'Orbit v2.0 early-access waitlist.',
+      website_tool_deletions: 'Deletion requests (the email is cleared once confirmed).',
+      website_tool_rate: 'Rate limiter counters. No personal data.',
+    }
+    const names = [...new Set(cols.map((c) => c.table_name))]
+    body = (
+      <>
+        <p>Where the free tools data is saved: the Neon database, tables below (field names read live from the database).</p>
+        {names.map((n) => (
+          <div key={n} style={{ marginTop: 18 }}>
+            <b style={{ color: 'var(--text)' }}><code>{n}</code></b>
+            <p className="ln-small" style={{ margin: '4px 0 8px' }}>{notes[n] ?? ''}</p>
+            <div className="tl-scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody>{cols.filter((c) => c.table_name === n).map((c) => <tr key={c.column_name}><td><code>{c.column_name}</code></td><td>{c.data_type}</td></tr>)}</tbody></table></div>
+          </div>
+        ))}
+      </>
+    )
+  } else if (tab === 'results') {
     const rows = (await sql`
       SELECT r.created_at, r.tool_id, r.total, r.max_score, r.band, r.name, r.email, r.benchmark_consent, g.code AS group_code, r.utm->>'source' AS utm_source, r.utm->>'campaign' AS utm_campaign
       FROM website_tool_results r LEFT JOIN website_tool_groups g ON g.id = r.group_id
