@@ -1,18 +1,12 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { useFestive } from '@/components/FestiveToggle'
 
-// Christmas and New Year dressing, switched on and off by date (IST) so nothing needs removing later:
-//   8 Dec 2026 - 31 Dec 2026: Christmas (pine garland with lights and swinging baubles, snowflakes, lit trees, Santa's sleigh)
-//   1 Jan 2027 - 7 Jan 2027: New Year (gold garland, sparkles, "Happy 2027")   After that: nothing.
+// Christmas and New Year dressing. The dates, the pages it skips and the visitor's on/off choice live in src/lib/festive.ts;
+// the switch is FestiveToggle in the header, and the strip below has its own "Turn off effects" button for pages without one.
 // Decoration never takes a click (pointer-events none), sits below dialogs, and stands still for reduced motion.
 // `top` is the height of a fixed header the garland should hang under (the site's nav is 64px); `gift` adds a link to /gift in the strip.
-const FROM = Date.parse('2026-12-08T00:00:00+05:30')
-const XMAS_UNTIL = Date.parse('2027-01-01T00:00:00+05:30')
-const TO = Date.parse('2027-01-08T00:00:00+05:30')
-const HIDE_ON = ['/gift', '/admin', '/unsubscribe']
-
 const XMAS_FLAKES = ['❄', '❅', '❆']
 const NY_FLAKES = ['✦', '✧', '✨']
 const FLAKES = Array.from({ length: 34 }, (_, i) => {
@@ -36,20 +30,15 @@ const BULBS = Array.from({ length: 24 }, (_, i) => {
 })
 
 export default function Festive({ top = 64, gift = true }: { top?: number; gift?: boolean }) {
-  const path = usePathname() ?? ''
-  const [mode, setMode] = useState<'xmas' | 'ny' | null>(null)
+  const { on, mode, set } = useFestive()
   const [closed, setClosed] = useState(false)
 
   useEffect(() => {
-    const t = setTimeout(() => {
-      const now = Date.now()
-      setMode(now < FROM || now >= TO ? null : now < XMAS_UNTIL ? 'xmas' : 'ny')
-      try { setClosed(sessionStorage.getItem('festive-closed') === '1') } catch { /* private mode */ }
-    }, 0)
+    const t = setTimeout(() => { try { setClosed(sessionStorage.getItem('festive-closed') === '1') } catch { /* private mode */ } }, 0)
     return () => clearTimeout(t)
   }, [])
 
-  if (!mode || HIDE_ON.some(p => path === p || path.startsWith(`${p}/`))) return null
+  if (!on || !mode) return null
   const ny = mode === 'ny'
   return (
     <div className={`fx ${ny ? 'ny' : ''}`} style={{ ['--fx-top' as string]: `${top}px` }} aria-hidden={false}>
@@ -78,6 +67,7 @@ export default function Festive({ top = 64, gift = true }: { top?: number; gift?
                 ? <>🎄 Merry Christmas from LabelNest. A year-end gift is waiting for you. <Link href="/gift">Open it →</Link></>
                 : <>🎄 Merry Christmas and happy holidays from the LabelNest team.</>}
           </span>
+          <button type="button" className="fx-off" onClick={() => set(false)}>Turn off effects</button>
           <button className="fx-x" aria-label="Close" onClick={() => { setClosed(true); try { sessionStorage.setItem('festive-closed', '1') } catch { /* private mode */ } }}>×</button>
         </div>
       )}
@@ -129,6 +119,7 @@ const CSS = `
 .fx-strip *{pointer-events:auto}
 .fx.ny .fx-strip{background:linear-gradient(135deg,#101a3f,#27337a);outline-color:rgba(242,201,76,.7)}
 .fx-strip a{color:#ffd166;font-style:normal;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-left:6px;white-space:nowrap}
+.fx-off{background:none;border:0;padding:0;margin-left:4px;color:#fff;font:500 13px var(--font-sans),system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;opacity:.85;cursor:pointer;white-space:nowrap}.fx-off:hover{opacity:1}
 .fx-x{position:absolute;right:12px;top:6px;background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.75}.fx-x:hover{opacity:1}
 .fx-snow{position:absolute;inset:0;overflow:hidden}
 .fx-snow span{position:absolute;top:-30px;animation:fx-fall linear infinite}

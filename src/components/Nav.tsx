@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import FestiveToggle from '@/components/FestiveToggle'
 import { AUDIENCE_INDEX, COMPANY_LINKS, CORE_PRODUCTS, LEARN_LINKS, MORE_PRODUCTS, WHO_CHOICES, freeToolLinks, isExternal } from '@/lib/siteLinks'
 
 // The menu bar. Two large dropdowns (Products, Who it is for) say what each product works with,
@@ -136,6 +137,7 @@ export default function Nav() {
           </ul>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+            <FestiveToggle />
             <a className="nv-link nv-desk" href="https://nestlens.labelnest.in" style={{ fontSize: 14.5 }}>NestLens</a>
             <Link className="nv-cta nv-desk" href="/contact">Talk to us</Link>
             <button className="nv-btn nv-m" onClick={() => setMobile((m) => !m)} aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} style={{ width: 44, height: 44, justifyContent: 'center', marginRight: -10 }}>
