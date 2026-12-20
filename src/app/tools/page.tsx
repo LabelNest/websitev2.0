@@ -21,8 +21,8 @@ const GOALS = [
 const GOAL_OF: Record<string, string> = { 'incubator-operations-score': 'score', 'fund-operations-score': 'score', 'state-ecosystem-scorecard': 'score', 'assessment-readiness-check': 'assess', 'portfolio-reporting-check-fund': 'report', 'portfolio-reporting-check-company': 'report raise', 'fundability-score': 'raise score', 'spreadsheet-cost-calculator': 'cost' }
 
 export const metadata: Metadata = {
-  title: 'Free tools for incubators, funds, state bodies and founders',
-  description: 'Free five-minute tests that show where your operations leak: incubator operations, assessment readiness, fund operations, portfolio reporting, state ecosystem and fundability. Get a score, your three biggest gaps and a fix for each. No sign-up.',
+  title: 'Free tools for incubators, funds and founders',
+  description: 'Free five-minute tests for incubators, funds, state bodies and founders. Get a score, your three biggest gaps and a fix for each.',
   alternates: { canonical: '/tools' },
 }
 

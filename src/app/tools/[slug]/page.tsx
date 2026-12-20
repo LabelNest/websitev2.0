@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
-import { AUDIENCES, AUDIENCE_IDS, CALCULATOR, TOOL_BY_ID, toolsForAudience } from '@/lib/tools/configs'
+import { AUDIENCES, AUDIENCE_FAQ, AUDIENCE_IDS, CALCULATOR, TOOL_BY_ID, toolsForAudience } from '@/lib/tools/configs'
 import { questionCount } from '@/lib/tools/engine'
 import { breadcrumbSchema } from '@/lib/seo'
 import { AssessmentNotice, Edge, Shift } from '@/components/tools/Notices'
@@ -95,10 +95,20 @@ export default async function ToolsSlugPage({ params }: Props) {
         <StartButton toolId={t.id} />
         <h2 className="ln-h3" style={{ margin: '36px 0 12px' }}>What you get</h2>
         <div className="tl-card">
-          <p><b>1.</b> Your score out of {questionCount(t) * 2} and a band: {t.bands.map((b) => b.label).join(', ')}.</p>
-          <p><b>2.</b> A breakdown across {t.areas.length} areas: {t.areas.map((x) => x.name).join(', ')}.</p>
-          <p><b>3.</b> Your three biggest gaps, with one fix for each.</p>
-          <p><b>4.</b> One next step: {t.cta.primary.toLowerCase()}.</p>
+          <p><b>1.</b> Your score out of {questionCount(t) * 2} and a band ({t.bands.map((b) => b.label).join(', ')}), shown at once.</p>
+          <p><b>2.</b> The full report when you give your email: your score in each of {t.areas.length} areas, your three biggest gaps and one fix for each.</p>
+          <p><b>3.</b> One next step: {t.cta.primary.toLowerCase()}.</p>
+        </div>
+        <h2 className="ln-h3" style={{ margin: '36px 0 12px' }}>What the test checks</h2>
+        <div style={{ display: 'grid', gap: 14 }}>
+          {t.areas.map((x) => (
+            <div className="tl-card" key={x.name}>
+              <h3>{x.name}</h3>
+              <p>{x.why}</p>
+              <p className="ln-small">Sample questions:</p>
+              <ul style={{ margin: 0, paddingLeft: 20 }}>{x.questions.slice(0, Math.max(1, Math.min(2, x.questions.length - 1))).map((q) => <li key={q}>{q}</li>)}</ul>
+            </div>
+          ))}
         </div>
       </ToolShell>
     )
@@ -109,9 +119,12 @@ export default async function ToolsSlugPage({ params }: Props) {
   const own = toolsForAudience(id)
   const cards = founderToolCards(id)
   const schema = breadcrumbSchema([{ name: 'Free tools', path: '/tools' }, { name: a.short, path: `/tools/${id}` }])
+  const afaq = AUDIENCE_FAQ[id]
+  const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: afaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   return (
     <>
       {ld(schema)}
+      {ld(faqSchema)}
       <Nav />
       <main className="ln-page">
         <section className="ln-sec" style={{ paddingTop: 48 }}>
@@ -138,6 +151,23 @@ export default async function ToolsSlugPage({ params }: Props) {
               ))}
               {id === 'incubators' && <div className="tl-card"><h3>{CALCULATOR.title}</h3><p>{CALCULATOR.hook}</p><p className="tl-meta">6 inputs · 1 minute</p><Link href={`/tools/${CALCULATOR.id}`} className="ln-btn" style={{ alignSelf: 'flex-start' }}>Calculate</Link></div>}
               {cards.map((c) => <div className="tl-card" key={c.href}><span className="tl-tag ex">Existing tool</span><h3>{c.title}</h3><p className="tl-meta">{c.note}</p><a href={c.href} className="ln-btn line" style={{ alignSelf: 'flex-start' }}>Open</a></div>)}
+            </div>
+            <h2 className="ln-h2" style={{ fontSize: 'clamp(26px,3vw,36px)', margin: '40px 0 12px' }}>What each test checks</h2>
+            <div style={{ display: 'grid', gap: 14 }}>
+              {own.map((t) => (
+                <div className="tl-card" key={`d-${t.id}`}>
+                  <h3><Link href={`/tools/${t.id}`} style={{ color: 'inherit' }}>{t.title}</Link></h3>
+                  <p>{t.measures}</p>
+                  <p className="tl-meta">For {a.name.toLowerCase()} · {questionCount(t)} questions · about 5 minutes · areas: {t.areas.map((x) => x.name).join(', ')}</p>
+                </div>
+              ))}
+              {id === 'incubators' && (
+                <div className="tl-card"><h3><Link href={`/tools/${CALCULATOR.id}`} style={{ color: 'inherit' }}>{CALCULATOR.title}</Link></h3><p>{CALCULATOR.measures}</p><p className="tl-meta">For incubators · 6 inputs · about 1 minute</p></div>
+              )}
+            </div>
+            <div className="tl-faq" style={{ marginTop: 32 }}>
+              <h2 className="ln-h3" style={{ marginBottom: 8 }}>Questions {a.short.toLowerCase()} ask</h2>
+              {afaq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
             </div>
             <div className="tl-notice"><b>Send it to your people.</b> Create one group link and see how {id === 'state-bodies' ? 'your incubators and startups' : id === 'incubators' ? 'your startups' : id === 'funds' ? 'your portfolio companies' : 'others'} score together. <Link href="/tools/groups/new" className="ln-tlink">Create a group link</Link></div>
             <Shift />

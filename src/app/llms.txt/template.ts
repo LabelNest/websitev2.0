@@ -30,6 +30,14 @@ export const LLMS_TEMPLATE = `# LabelNest
   shortlisting accuracy from every selection/rejection signal), Performance, Expense, Learning,
   Analytics, Admin. INR pricing, built for India. Live at nesthr.labelnest.in.
 
+## Free tools
+
+- [Free tools hub](https://labelnest.in/tools): free five-minute tests with a score, a band and the three biggest gaps with a fix for each. No account; the full report opens with an email.
+- [For incubators](https://labelnest.in/tools/incubators): [Incubator Operations Score](https://labelnest.in/tools/incubator-operations-score), [Assessment Readiness Check](https://labelnest.in/tools/assessment-readiness-check), [Spreadsheet Cost Calculator](https://labelnest.in/tools/spreadsheet-cost-calculator)
+- [For funds](https://labelnest.in/tools/funds): [Fund Operations Score](https://labelnest.in/tools/fund-operations-score), [Portfolio Reporting Check for funds](https://labelnest.in/tools/portfolio-reporting-check-fund)
+- [For state bodies](https://labelnest.in/tools/state-bodies): [State Ecosystem Scorecard](https://labelnest.in/tools/state-ecosystem-scorecard), plus group links to test centres and startups
+- [For founders](https://labelnest.in/tools/founders): [Fundability Score](https://labelnest.in/tools/fundability-score), [Portfolio Reporting Check for founders](https://labelnest.in/tools/portfolio-reporting-check-company)
+
 ## Company
 
 - [LabelNest Ecosystem](https://labelnest.in/ecosystem): how NestLens, NestHR, and Managed

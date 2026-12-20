@@ -10,13 +10,13 @@ export const PRODUCT_NAME: Record<ProductId, string> = { orbit: 'Orbit', command
 
 export const AUDIENCES: Record<AudienceId, { name: string; short: string; line: string; product: ProductId; metaTitle: string; metaDescription: string }> = {
   incubators: { name: 'Incubators and accelerators', short: 'Incubators', line: 'Run the centre from records, not spreadsheets.', product: 'orbit',
-    metaTitle: 'Free tools for incubators and accelerators', metaDescription: 'Free five-minute tests for incubators and accelerators: score your operations, check how ready your records are for an assessment, and see what your spreadsheet costs each year.' },
+    metaTitle: 'Free tools for incubators and accelerators', metaDescription: 'Free five-minute tests for incubators: score your operations, check assessment readiness and see what your spreadsheets cost each year.' },
   funds: { name: 'Funds and fund managers', short: 'Funds', line: 'Be LP-ready every quarter, not after a rebuild.', product: 'command',
-    metaTitle: 'Free tools for funds and fund managers', metaDescription: 'Free five-minute tests for funds: score your fund operations and check how reliably your portfolio companies report.' },
+    metaTitle: 'Free tools for funds and fund managers', metaDescription: 'Free five-minute tests for funds: score your fund operations and check how reliably your portfolio companies report. No sign-up needed.' },
   'state-bodies': { name: 'State and regional bodies', short: 'State bodies', line: 'See the whole ecosystem, then fund what works.', product: 'orbit',
-    metaTitle: 'Free tools for state and regional startup bodies', metaDescription: 'Test your state startup ecosystem, send one link to your incubators and your startups, and see the combined picture.' },
+    metaTitle: 'Free tools for state and regional startup bodies', metaDescription: 'Test your state startup ecosystem, send one link to your incubators and your startups, and see the combined picture. Free, no sign-up.' },
   founders: { name: 'Startup founders', short: 'Founders', line: 'Know what investors will ask, before they ask.', product: 'ascent',
-    metaTitle: 'Free tools for startup founders', metaDescription: 'Free five-minute tests for founders: how fundable you are and how ready your numbers are for investors.' },
+    metaTitle: 'Free tools for startup founders', metaDescription: 'Free five-minute tests for founders: see how fundable you are and how ready your reporting is for investors. Free, no sign-up needed.' },
 }
 
 export const TOOLS: ToolConfig[] = [
@@ -61,7 +61,7 @@ export const TOOLS: ToolConfig[] = [
     id: 'assessment-readiness-check', audience: 'incubators', title: 'Assessment Readiness Check', product: 'orbit',
     hook: 'If a funder or a government assessment asked for your outcomes tomorrow, could you answer from your records?',
     measures: 'How ready your records are for assessments of incubators: outcomes, process records and inputs, in 10 questions.',
-    metaTitle: 'Assessment Readiness Check for incubators: free test', metaDescription: 'Could your incubator answer a funder or government assessment from its records? Ten questions, a band, your biggest gaps. Free, no sign-up.',
+    metaTitle: 'Assessment Readiness Check: free incubator test', metaDescription: 'Could your incubator answer a funder or government assessment from its records? Ten questions, a band, your biggest gaps. Free, no sign-up.',
     cta: { primary: 'Start a 7-day Orbit trial', secondary: 'Book a 20-minute walkthrough' },
     ownQuestions: true, assessmentNotice: true,
     bands: [
@@ -86,7 +86,7 @@ export const TOOLS: ToolConfig[] = [
     id: 'fund-operations-score', audience: 'funds', title: 'Fund Operations Score', product: 'command',
     hook: 'Is your fund LP-ready, or LP-ready after a week of rebuilding?',
     measures: 'How well your fund runs its deal pipeline, investment committee records, portfolio monitoring, LP reporting, capital calls and documents, in 20 questions.',
-    metaTitle: 'Fund Operations Score: free 5-minute test for fund managers', metaDescription: 'Score how your fund runs in 20 questions. Get a band, your three biggest gaps and one fix for each. Free, no sign-up.',
+    metaTitle: 'Fund Operations Score: free test for funds', metaDescription: 'Score how your fund runs in 20 questions. Get a band, your three biggest gaps and one fix for each. Free, five minutes, no sign-up.',
     cta: { primary: 'Start a Command trial', secondary: 'Book a 20-minute walkthrough' },
     bands: [
       { upTo: 15, label: 'High operational risk', line: 'Deals, decisions and numbers live in files. An LP question or a key departure would expose it.', tone: 'low' },
@@ -149,7 +149,7 @@ export const TOOLS: ToolConfig[] = [
     id: 'portfolio-reporting-check-company', audience: 'founders', title: 'Portfolio Reporting Check for companies', product: 'ascent',
     hook: 'If an investor asked for your numbers today, how fast could you send them?',
     measures: 'How ready your numbers, updates and documents are for investors, in 10 questions.',
-    metaTitle: 'Portfolio Reporting Check for founders: free test', metaDescription: 'How report-ready are you for your investors? Ten questions, a band and your biggest gaps. Free, no sign-up.',
+    metaTitle: 'Portfolio Reporting Check: free founder test', metaDescription: 'How report-ready are you for your investors? Ten questions, a band and your biggest gaps, with a fix for each. Free, five minutes, no sign-up.',
     cta: { primary: 'Start a free 7-day Ascent evaluation', secondary: 'Book a 20-minute walkthrough' },
     bands: [
       { upTo: 7, label: 'Not report-ready', line: 'Numbers take days to assemble and live with one person. Investors will notice.', tone: 'low' },
@@ -179,7 +179,7 @@ export const TOOLS: ToolConfig[] = [
     id: 'state-ecosystem-scorecard', audience: 'state-bodies', title: 'State Ecosystem Scorecard', product: 'orbit',
     hook: 'Can you tell your minister, in a day, how the state\u2019s startups are really doing?',
     measures: 'How clearly a state or regional body can see, fund, support and measure its startup ecosystem, in 17 questions.',
-    metaTitle: 'State Ecosystem Scorecard: free test for state startup bodies', metaDescription: 'Can your state see, fund and measure its startup ecosystem? 17 questions, a band and your biggest gaps. Free, no sign-up.',
+    metaTitle: 'State Ecosystem Scorecard: free state test', metaDescription: 'Can your state see, fund and measure its startup ecosystem? 17 questions, a band and your biggest gaps. Free, five minutes, no sign-up.',
     cta: { primary: "Get a free benchmark of your state's incubators", secondary: 'Book a 20-minute walkthrough' },
     ownQuestions: true, assessmentNotice: true,
     bands: [
@@ -210,7 +210,7 @@ export const TOOLS: ToolConfig[] = [
     id: 'fundability-score', audience: 'founders', title: 'Fundability Score', product: 'ascent',
     hook: 'Would an investor meeting go well today? Find the weak spots before they do.',
     measures: 'How ready your numbers, story, moat and proof are for investor meetings, in 12 questions.',
-    metaTitle: 'Fundability Score for startups: free 5-minute test', metaDescription: 'How fundable is your startup? 12 questions, a band and your biggest gaps. Free, no sign-up.',
+    metaTitle: 'Fundability Score: free startup test', metaDescription: 'How fundable is your startup? 12 questions, a band and your three biggest gaps, with a fix for each. Free, five minutes, no sign-up.',
     cta: { primary: 'Start a free 7-day Ascent evaluation', secondary: 'Book a 20-minute walkthrough' },
     bands: [
       { upTo: 8, label: 'Not yet fundable', line: 'The core investor questions are not answerable yet. Fix these before you pitch.', tone: 'low' },
@@ -248,7 +248,7 @@ export const CALCULATOR = {
   product: 'orbit' as ProductId,
   hook: 'What is your spreadsheet really costing you each year?',
   measures: 'Six inputs turn the hours your team spends updating and chasing into hours and rupees lost per year.',
-  metaTitle: 'Spreadsheet Cost Calculator for incubators: what it costs a year',
+  metaTitle: 'Spreadsheet Cost Calculator: free tool',
   metaDescription: 'Six numbers show how many hours and how many rupees your centre loses each year to spreadsheets and chasing. Free, no sign-up.',
   cta: { primary: 'Start a 7-day Orbit trial', secondary: 'Book a 20-minute walkthrough' },
   faq: [
@@ -281,4 +281,29 @@ export const GROUP_DEFAULT_TOOLS: Record<GroupType, string[]> = {
   Incubator: ['fundability-score'],
   Fund: ['portfolio-reporting-check-company'],
   Other: [],
+}
+
+
+/** Short FAQ shown (and marked up) on each audience page. */
+export const AUDIENCE_FAQ: Record<AudienceId, Array<{ q: string; a: string }>> = {
+  incubators: [
+    { q: 'How long do the incubator tests take?', a: 'About five minutes each. The Spreadsheet Cost Calculator takes about one minute.' },
+    { q: 'Do I need an account?', a: 'No. You see your score and band straight away. The full report, with every area and your three biggest gaps, opens when you give your email.' },
+    { q: 'Can I send a test to my startups or centres?', a: 'Yes. Create a group link, share it, and see combined results once at least three people have answered.' },
+  ],
+  funds: [
+    { q: 'How long do the fund tests take?', a: 'About five minutes each.' },
+    { q: 'Who sees my answers?', a: 'Only you. A group sender sees combined totals once three people have answered, never individual answers.' },
+    { q: 'Can I check how my portfolio companies report?', a: 'Yes. Send the founder version of the Portfolio Reporting Check to your companies as a group link.' },
+  ],
+  'state-bodies': [
+    { q: 'What can a state body test?', a: 'The state ecosystem as a whole, the incubators and centres it funds, and the startups it backs, each with its own test.' },
+    { q: 'Do I need an account?', a: 'No. Scores show straight away. The full report opens when you give your email.' },
+    { q: 'How do I test many centres at once?', a: 'Create a group link, send it to your centres, and see the combined picture once three have answered.' },
+  ],
+  founders: [
+    { q: 'What do the founder tests cover?', a: 'How fundable you are, and how ready your numbers and reporting are for investors.' },
+    { q: 'Do I need to share my data?', a: 'No. You only answer questions. Your result page is private to you.' },
+    { q: 'Are there other free founder tools?', a: 'Yes. The Ascent tools: investor readiness score, pitch deck analyzer, founder market fit and product market fit.' },
+  ],
 }

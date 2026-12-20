@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { getGroupByCode } from '@/lib/tools/group'
@@ -16,7 +17,8 @@ type Props = { params: Promise<{ code: string }> }
 export default async function GroupLanding({ params }: Props) {
   const { code } = await params
   const g = /^[a-z0-9-]{4,60}$/.test(code) ? await getGroupByCode(code) : null
-  const live = g && g.status === 'active'
+  if (!g) notFound()
+  const live = g.status === 'active'
   return (
     <div className="tlx">
       <ToolsStyle />
