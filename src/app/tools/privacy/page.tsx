@@ -15,7 +15,7 @@ export default function ToolsPrivacy() {
         <p className="ln-small"><Link href="/tools" className="ln-tlink">Free tools</Link> / privacy</p>
         <h1 className="ln-h2" style={{ margin: '10px 0 16px' }}>Privacy note for the free tools</h1>
         <h2 className="ln-h3" style={{ fontSize: 22, margin: '24px 0 8px' }}>What we collect</h2>
-        <p>Your answers to the questions. Nothing else is required. If you choose to email yourself the report, we store your name and email. If you take a test from a group link and tick the box to show your name, we store the name and organisation you type.</p>
+        <p>Your answers to the questions. Nothing else is required. To see your full report you give your email (and, optionally, your name), and we store them. If you take a test from a group link and tick the box to show your name, we store the name and organisation you type.</p>
         <h2 className="ln-h3" style={{ fontSize: 22, margin: '24px 0 8px' }}>Why we collect it</h2>
         <p>To show your result; to email you the report and up to three follow-up emails (one and two days later, and an offer on day five) only if you gave an email; to show a group sender combined results; and, unless you untick the benchmark box (it is ticked by default), to include your answers, anonymised and in aggregate, in LabelNest benchmark reports. We use it for nothing else.</p>
         <h2 className="ln-h3" style={{ fontSize: 22, margin: '24px 0 8px' }}>Who can see it</h2>

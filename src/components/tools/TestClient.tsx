@@ -83,7 +83,7 @@ export default function TestClient({ tool }: { tool: ToolView }) {
         <button className="ln-btn line" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
         <button className="ln-btn" disabled={!complete || busy} onClick={() => { if (last) { void submit() } else { setStep(step + 1); window.scrollTo(0, 0) } }}>{last ? (busy ? 'Scoring...' : 'See my result') : 'Next area'}</button>
       </div>
-      <p className="ln-small" style={{ marginTop: 18 }}>Your answers are private. Nothing is asked of you except answers. <Link href="/tools/privacy" className="ln-tlink">Privacy note</Link></p>
+      <p className="ln-small" style={{ marginTop: 18 }}>Your answers are private. Your score shows straight after the last question; the full report needs your email. <Link href="/tools/privacy" className="ln-tlink">Privacy note</Link></p>
     </div>
   )
 }

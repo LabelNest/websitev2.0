@@ -41,7 +41,7 @@ export default function ToolsHub() {
           <div className="ln-wrap">
             <p className="ln-eyebrow">Free tools · 5 minutes each · no sign-up</p>
             <h1 className="ln-h1" style={{ maxWidth: 900 }}>Find out where your operations leak, before someone else does.</h1>
-            <p className="ln-lead" style={{ maxWidth: 680, marginTop: 20 }}>Free tests for incubators, funds, state bodies and founders. Get a real score, your three biggest gaps and a fix for each. You see the result before we ask for anything.</p>
+            <p className="ln-lead" style={{ maxWidth: 680, marginTop: 20 }}>Free tests for incubators, funds, state bodies and founders. Get a real score, your three biggest gaps and a fix for each. You see your score straight away. The full report needs just your email.</p>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 28 }}>
               <Link href="/tools/incubator-operations-score" className="ln-btn light">Start with the incubator score</Link>
               <Link href="/tools/groups/new" className="ln-btn lightline">Send a test to a group</Link>
