@@ -20,7 +20,7 @@ export default function TestClient({ tool }: { tool: ToolView }) {
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
-  const [bench, setBench] = useState(false)
+  const [bench, setBench] = useState(true)
   const opened = useRef(Date.now())
   const hp = useRef<HTMLInputElement>(null)
 
@@ -76,7 +76,7 @@ export default function TestClient({ tool }: { tool: ToolView }) {
           </fieldset>
         ))}
       </div>
-      {last && <label className="chk" style={{ marginTop: 16 }}><input type="checkbox" checked={bench} onChange={(e) => setBench(e.target.checked)} /><span>Include my answers, anonymised, in LabelNest benchmark reports. (Optional.)</span></label>}
+      {last && <label className="chk" style={{ marginTop: 16 }}><input type="checkbox" checked={bench} onChange={(e) => setBench(e.target.checked)} /><span>Include my answers, anonymised, in LabelNest benchmark reports. Ticked by default; untick to opt out.</span></label>}
       <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="company_site" defaultValue="" />
       {err && <p className="tl-err" role="alert">{err}</p>}
       <div className="tl-row" style={{ marginTop: 20, justifyContent: 'space-between' }}>
