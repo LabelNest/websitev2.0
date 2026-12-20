@@ -4,6 +4,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { getGroupByCode } from '@/lib/tools/group'
 import { TOOL_BY_ID } from '@/lib/tools/configs'
+import { EXTERNAL_TOOLS } from '@/lib/tools/external'
 import { questionCount } from '@/lib/tools/engine'
 import JoinClient from '@/components/tools/JoinClient'
 import ToolsStyle from '@/components/tools/ToolsStyle'
@@ -32,7 +33,7 @@ export default async function GroupLanding({ params }: Props) {
             groupName={g.name}
             sender={{ name: g.creator_name, role: g.creator_role, org: g.creator_org }}
             purpose={g.purpose}
-            tools={g.tool_ids.filter((id) => TOOL_BY_ID[id]).map((id) => ({ id, title: TOOL_BY_ID[id].title, hook: TOOL_BY_ID[id].hook, questions: questionCount(TOOL_BY_ID[id]) }))}
+            tools={g.tool_ids.filter((id) => TOOL_BY_ID[id] || EXTERNAL_TOOLS[id]).map((id) => EXTERNAL_TOOLS[id] ? { id, title: EXTERNAL_TOOLS[id].title, hook: EXTERNAL_TOOLS[id].hook, questions: EXTERNAL_TOOLS[id].questions, href: `${EXTERNAL_TOOLS[id].url}?group=${encodeURIComponent(g.code)}` } : { id, title: TOOL_BY_ID[id].title, hook: TOOL_BY_ID[id].hook, questions: questionCount(TOOL_BY_ID[id]) })}
           />
         )}
       </div></section></main>

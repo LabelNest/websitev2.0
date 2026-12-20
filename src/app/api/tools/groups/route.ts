@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sql } from '@/lib/db'
 import { GROUP_TYPES, TOOL_BY_ID } from '@/lib/tools/configs'
+import { EXTERNAL_TOOLS } from '@/lib/tools/external'
 import { allow, cleanEmail, clip, groupCode, humanOk, ipHash, isPersonalMail, readUtm, recordEvent, sha256, SITE, token } from '@/lib/tools/server'
 import { emailVerify, sendMail } from '@/lib/tools/mail'
 
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
     const email = cleanEmail(b.email)
     const name = clip(b.creatorName, 120), org = clip(b.org, 160), groupName = clip(b.groupName, 80)
     const type = typeof b.groupType === 'string' && (GROUP_TYPES as readonly string[]).includes(b.groupType) ? b.groupType : null
-    const toolIds = Array.isArray(b.toolIds) ? b.toolIds.filter((x): x is string => typeof x === 'string' && !!TOOL_BY_ID[x]).slice(0, 8) : []
+    const toolIds = Array.isArray(b.toolIds) ? b.toolIds.filter((x): x is string => typeof x === 'string' && (!!TOOL_BY_ID[x] || !!EXTERNAL_TOOLS[x])).slice(0, 8) : []
     if (!email || !name || !org || !groupName || !type || toolIds.length === 0) return NextResponse.json({ error: 'Please fill in the group name, type, at least one tool, your name, organisation and work email.' }, { status: 400 })
     if (b.noticeAccepted !== true) return NextResponse.json({ error: 'Please accept the privacy notice.' }, { status: 400 })
 

@@ -278,7 +278,7 @@ export const GROUP_TYPES = ['State body', 'Incubator', 'Fund', 'Other'] as const
 export type GroupType = (typeof GROUP_TYPES)[number]
 export const GROUP_DEFAULT_TOOLS: Record<GroupType, string[]> = {
   'State body': ['incubator-operations-score'],
-  Incubator: ['fundability-score'],
+  Incubator: ['fundability-score', 'investor-readiness-score'],
   Fund: ['portfolio-reporting-check-company'],
   Other: [],
 }
