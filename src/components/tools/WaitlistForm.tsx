@@ -16,7 +16,7 @@ export default function WaitlistForm({ source }: { source: string }) {
       <b>Join the Orbit v2.0 waitlist and be among the first users.</b>
       <label className="f" htmlFor={`wl-${source}`}>Work email</label>
       <input id={`wl-${source}`} type="email" autoComplete="email" placeholder="name@organisation.in" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" defaultValue="" />
+      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" name="kx_ref_7" defaultValue="" />
       <label className="chk"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>LabelNest may email me about early access to Orbit v2.0. I can withdraw at any time. <a href="/tools/privacy">Privacy</a></span></label>
       <button className="ln-btn" disabled={busy} onClick={async () => {
         setMsg(''); setBusy(true)

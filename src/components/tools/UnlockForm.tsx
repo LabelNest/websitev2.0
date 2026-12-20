@@ -21,7 +21,7 @@ export default function UnlockForm({ token, areaCount }: { token: string; areaCo
       <p style={{ margin: '4px 0 8px' }}>Your score by all {areaCount} areas, your three biggest gaps and one fix for each. Give your email and it opens right here. We email you a copy too.</p>
       <label className="f" htmlFor="u-name">Name <small>(optional)</small></label><input id="u-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
       <label className="f" htmlFor="u-email">Email</label><input id="u-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" defaultValue="" />
+      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" name="kx_ref_7" defaultValue="" />
       <label className="chk"><input type="checkbox" checked={bench} onChange={(e) => setBench(e.target.checked)} /><span>Include my answers, anonymised, in LabelNest benchmark reports. Ticked by default; untick to opt out.</span></label>
       <button className="ln-btn" disabled={busy} onClick={async () => {
         setMsg(''); setBusy(true)

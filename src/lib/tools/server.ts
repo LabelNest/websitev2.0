@@ -57,8 +57,14 @@ export async function allow(key: string, limit: number, windowSeconds: number): 
 }
 
 /** Bot check: honeypot field must be empty, the form must have been open for a moment, and Turnstile must pass when it is configured. */
-export async function humanOk(body: { hp?: unknown; openedAt?: unknown; turnstile?: unknown }, req: NextRequest): Promise<boolean> {
-  if (typeof body.hp === 'string' && body.hp.trim() !== '') return false
+export async function humanOk(body: { hp?: unknown; openedAt?: unknown; turnstile?: unknown; email?: unknown; name?: unknown }, req: NextRequest): Promise<boolean> {
+  // The hidden trap field must stay empty. A browser or password manager that autofills it copies the person's own email or name,
+  // so a value equal to what they typed in the real fields is autofill, not a bot.
+  if (typeof body.hp === 'string' && body.hp.trim() !== '') {
+    const v = body.hp.trim().toLowerCase()
+    const own = [body.email, body.name].some((x) => typeof x === 'string' && x.trim().toLowerCase() === v)
+    if (!own) return false
+  }
   if (typeof body.openedAt === 'number' && Date.now() - body.openedAt < 1500) return false
   const secret = process.env.TURNSTILE_SECRET_KEY
   if (!secret) return true
