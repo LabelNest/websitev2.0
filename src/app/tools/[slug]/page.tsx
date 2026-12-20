@@ -133,6 +133,9 @@ export default async function ToolsSlugPage({ params }: Props) {
             <h1 className="ln-h1" style={{ fontSize: 'clamp(36px,5vw,64px)' }}>{a.line}</h1>
             <p className="ln-lead" style={{ marginTop: 16, maxWidth: 680 }}>Free tests for {a.name.toLowerCase()}. Each takes five minutes and ends with one plain next step.</p>
             <Edge audience={id} />
+            {(id === 'incubators' || id === 'state-bodies') && (
+              <p className="ln-small" style={{ margin: '0 0 18px', maxWidth: 680 }}><b>Not an official AIM or NITI Aayog assessment.</b> LabelNest is not affiliated with AIM, NITI Aayog, DST, DBT or DPIIT. These tests check your records against the questions assessments tend to ask; they do not predict an official score.</p>
+            )}
             {id === 'state-bodies' && (
               <div className="ln-night" style={{ padding: 28, margin: '8px 0 28px' }}>
                 <p className="ln-eyebrow">For state bodies and incubator networks, public or private: one ecosystem, three tests</p>
