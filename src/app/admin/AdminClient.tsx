@@ -1281,6 +1281,7 @@ const NAV: Array<{ id:string; icon:string; label:string; group:string; href?:str
   { id:'overview',     icon:'🏠', label:'Overview',     group:'Content'  },
   { id:'content',      icon:'✏️', label:'Page content', group:'Site'     },
   { id:'pricing',      icon:'💷', label:'Pricing and numbers', group:'Site' },
+  { id:'sitestats',    icon:'🔢', label:'Numbers strip', group:'Site', href:'/admin/stats' },
   { id:'briefings',    icon:'📝', label:'Briefings',    group:'Content'  },
   { id:'team',         icon:'👤', label:'Team',          group:'Content'  },
   { id:'legal',        icon:'⚖️', label:'Legal Hub',    group:'Content'  },

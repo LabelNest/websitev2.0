@@ -2,7 +2,7 @@
    Everything is prefixed ln- so the older pages' styles are untouched. Colours come from the theme tokens in globals.css. */
 
 .ln-wrap { max-width: 1200px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 40px); }
-.ln-page { padding-top: 64px; background: var(--bg); color: var(--text2); font-size: 17px; line-height: 1.6; }
+.ln-page { padding-top: calc(64px + var(--strip-h, 0px)); background: var(--bg); color: var(--text2); font-size: 17px; line-height: 1.6; }
 
 .ln-serif { font-family: var(--font-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.015em; color: var(--text); }
 .ln-h1 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.025em; color: var(--text); font-size: clamp(42px, 6.2vw, 84px); line-height: 1.02; margin: 0; }
