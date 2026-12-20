@@ -61,9 +61,19 @@ const CSS = `
 .nv-drop a{display:block;padding:10px 20px;font:500 14.5px var(--font-sans),sans-serif;color:var(--text);text-decoration:none}
 .nv-drop a:hover{background:var(--bg2)}
 .nv-m{display:none}
+.nv-ft{display:inline-flex;align-items:center;gap:2px}
+.nv-shine,.nv-pill{position:relative;align-items:center;border:1.5px solid var(--teal,#12706A);border-radius:99px;color:var(--teal,#12706A);font:600 14px var(--font-sans),system-ui,sans-serif;text-decoration:none;white-space:nowrap;background:linear-gradient(110deg,transparent 35%,rgba(18,112,106,.28) 50%,transparent 65%) 200% 0/250% 100% no-repeat,rgba(18,112,106,.07);animation:nv-sweep 3.4s ease-in-out infinite}
+.nv-shine{display:inline-flex;min-height:36px;padding:0 15px}
+.nv-shine:hover,.nv-pill:active{background:var(--teal,#12706A);color:#fff;animation:none}
+.nv-shine.nv-on{background:var(--teal,#12706A);color:#fff;animation:none}
+@keyframes nv-sweep{0%{background-position:200% 0,0 0}55%,100%{background-position:-60% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.nv-shine,.nv-pill{animation:none}}
+.nv-chev{background:none;border:0;padding:8px 6px;cursor:pointer;color:var(--text);display:inline-flex;align-items:center}
+.nv-pill{display:none;min-height:40px;padding:0 14px;font-size:13.5px}
 @media (max-width:1239px){
   .nv-links,.nv-desk{display:none!important}
   .nv-m{display:inline-flex}
+  .nv-pill{display:inline-flex}
   .nv-bar{padding:0 20px}
 }
 .nv-mobile{position:fixed;left:0;right:0;top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px);background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:8px 20px 40px}
@@ -117,7 +127,10 @@ export default function Nav() {
             <li><Link href="/ecosystem" className={`nv-link ${is('/ecosystem') ? 'nv-on' : ''}`}>How it connects</Link></li>
             <li><Link href="/nestlens/pricing" className={`nv-link ${is('/nestlens/pricing') ? 'nv-on' : ''}`}>Pricing</Link></li>
             <li style={{ position: 'relative' }}>
-              <button className={`nv-btn ${open === 'tools' || is('/resources') ? 'nv-on' : ''}`} onClick={() => toggle('tools')} aria-expanded={open === 'tools'}>Free tools {chev}</button>
+              <span className="nv-ft">
+                <Link href="/tools" className={`nv-shine ${is('/tools') ? 'nv-on' : ''}`} onClick={() => setOpen(null)}>Free tools</Link>
+                <button className="nv-chev" onClick={() => toggle('tools')} aria-expanded={open === 'tools'} aria-label="More free tools">{chev}</button>
+              </span>
               {open === 'tools' && (
                 <div className="nv-drop wide" style={{ top: 34, left: -20 }}>
                   {freeToolLinks('top-bar').map((l, i) => (
@@ -140,6 +153,7 @@ export default function Nav() {
             <FestiveToggle />
             <a className="nv-link nv-desk" href="https://nestlens.labelnest.in" style={{ fontSize: 14.5 }}>NestLens</a>
             <Link className="nv-cta nv-desk" href="/contact">Talk to us</Link>
+            <Link className="nv-pill" href="/tools" onClick={() => setMobile(false)}>Free tools</Link>
             <button className="nv-btn nv-m" onClick={() => setMobile((m) => !m)} aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} style={{ width: 44, height: 44, justifyContent: 'center', marginRight: -10 }}>
               {mobile
                 ? <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2l18 18M20 2L2 20" stroke="currentColor" strokeWidth="1.6" /></svg>
