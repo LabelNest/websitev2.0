@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { sql } from '@/lib/db'
 import { getAdminFromCookies } from '@/lib/auth'
 import { TOOLS, TOOL_BY_ID } from '@/lib/tools/configs'
+import { EXTERNAL_TOOLS } from '@/lib/tools/external'
 import ToolsStyle from '@/components/tools/ToolsStyle'
 
 export const dynamic = 'force-dynamic'
@@ -14,7 +15,7 @@ type SP = { tab?: string; tool?: string; band?: string; group?: string; source?:
 type Props = { searchParams: Promise<SP> }
 const TABS = [['results', 'Results'], ['emails', 'People and emails'], ['groups', 'Groups'], ['waitlist', 'Orbit v2.0 waitlist'], ['benchmarks', 'Benchmarks'], ['events', 'Events'], ['deletions', 'Deletions'], ['tables', 'Data tables']] as const
 const when = (d: unknown) => (d ? new Date(String(d)).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) : '')
-const title = (id: string) => TOOL_BY_ID[id]?.title ?? id
+const title = (id: string) => TOOL_BY_ID[id]?.title ?? EXTERNAL_TOOLS[id]?.title ?? id
 
 // LabelNest team view of the free tools: who took what, who gave an email, who created groups (and whether their email can be trusted),
 // the Orbit v2.0 waitlist, and consented benchmarks. Behind the website admin sign-in (middleware) and checked again here.

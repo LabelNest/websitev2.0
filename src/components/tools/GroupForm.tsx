@@ -63,7 +63,7 @@ export default function GroupForm({ tools }: { tools: Array<{ id: string; title:
           <div className="tl-grid" style={{ gap: 4 }}>
             {tools.map((t) => <label className="chk" key={t.id}><input type="checkbox" checked={picked.includes(t.id)} onChange={() => toggle(t.id)} /><span>{t.title}</span></label>)}
           </div>
-          <p className="ln-small">Ascent&rsquo;s own founder tools can be added to groups in a later update.</p>
+          <p className="ln-small">The Investor Readiness Score runs on Ascent. Respondents are sent there and come back as part of your group.</p>
         </fieldset>
         <h2 className="ln-h3" style={{ fontSize: 22, margin: '26px 0 4px' }}>Who is creating this group</h2>
         <p className="ln-small">We need this so respondents know who is asking, and so we can send you your dashboard link. Your email is verified before the link works.</p>

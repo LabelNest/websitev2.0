@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { track } from './track'
 
-interface Props { code: string; groupName: string; sender: { name: string; role: string; org: string }; purpose: string; tools: Array<{ id: string; title: string; hook: string; questions: number }> }
+interface Props { code: string; groupName: string; sender: { name: string; role: string; org: string }; purpose: string; tools: Array<{ id: string; title: string; hook: string; questions: number; href?: string }> }
 
 /** Before starting, a respondent reads who is asking and what the sender will see. Naming is opt-in and unticked. */
 export default function JoinClient({ code, groupName, sender, purpose, tools }: Props) {
@@ -35,7 +35,14 @@ export default function JoinClient({ code, groupName, sender, purpose, tools }: 
           <div className="tl-card" key={t.id} style={{ background: 'var(--bg)' }}>
             <h3>{t.title}</h3><p className="ln-small">{t.hook}</p>
             <p className="tl-meta">{t.questions} questions · 5 minutes</p>
-            <Link href={`/tools/${t.id}/test?g=${encodeURIComponent(code)}`} className="ln-btn" style={{ alignSelf: 'flex-start' }} onClick={() => { save(); track('tool_started', { toolId: t.id, groupCode: code }) }}>Start the test</Link>
+            {t.href ? (
+              <>
+                <a href={t.href} className="ln-btn" style={{ alignSelf: 'flex-start' }} onClick={() => track('tool_started', { toolId: t.id, groupCode: code })}>Start on Ascent</a>
+                <p className="ln-small">This test opens on Ascent. You choose there whether to share your name; the sender still sees only totals.</p>
+              </>
+            ) : (
+              <Link href={`/tools/${t.id}/test?g=${encodeURIComponent(code)}`} className="ln-btn" style={{ alignSelf: 'flex-start' }} onClick={() => { save(); track('tool_started', { toolId: t.id, groupCode: code }) }}>Start the test</Link>
+            )}
           </div>
         ))}
       </div>
