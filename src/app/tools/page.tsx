@@ -9,7 +9,7 @@ import { Shift } from '@/components/tools/Notices'
 import { founderToolCards } from '@/lib/tools/existing'
 import HubChips from '@/components/tools/HubChips'
 
-const WHO = AUDIENCE_IDS.map((a) => ({ id: a, label: AUDIENCES[a].short === 'Incubators' ? 'Incubator' : AUDIENCES[a].short === 'Funds' ? 'Fund manager' : AUDIENCES[a].short === 'State bodies' ? 'State body' : 'Founder' }))
+const WHO = AUDIENCE_IDS.map((a) => ({ id: a, label: AUDIENCES[a].short === 'Incubators' ? 'Incubator' : AUDIENCES[a].short === 'Funds' ? 'Fund manager' : AUDIENCES[a].short === 'State & network bodies' ? 'State or network body' : 'Founder' }))
 const GOALS = [
   { id: 'score', label: 'Score my operations' },
   { id: 'assess', label: 'Get ready for an assessment' },
@@ -22,7 +22,7 @@ const GOAL_OF: Record<string, string> = { 'incubator-operations-score': 'score',
 
 export const metadata: Metadata = {
   title: 'Free tools for incubators, funds and founders',
-  description: 'Free five-minute tests for incubators, funds, state bodies and founders. Get a score, your three biggest gaps and a fix for each.',
+  description: 'Free five-minute tests for incubators, funds, state and network bodies and founders. Get a score, your three biggest gaps and a fix for each.',
   alternates: { canonical: '/tools' },
 }
 
@@ -41,7 +41,7 @@ export default function ToolsHub() {
           <div className="ln-wrap">
             <p className="ln-eyebrow">Free tools · 5 minutes each · no sign-up</p>
             <h1 className="ln-h1" style={{ maxWidth: 900 }}>Find out where your operations leak, before someone else does.</h1>
-            <p className="ln-lead" style={{ maxWidth: 680, marginTop: 20 }}>Free tests for incubators, funds, state bodies and founders. Get a real score, your three biggest gaps and a fix for each. You see your score straight away. The full report needs just your email.</p>
+            <p className="ln-lead" style={{ maxWidth: 680, marginTop: 20 }}>Free tests for incubators, funds, state and network bodies and founders. Get a real score, your three biggest gaps and a fix for each. You see your score straight away. The full report needs just your email.</p>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 28 }}>
               <Link href="/tools/incubator-operations-score" className="ln-btn light">Start with the incubator score</Link>
               <Link href="/tools/groups/new" className="ln-btn lightline">Send a test to a group</Link>

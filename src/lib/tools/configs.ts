@@ -13,8 +13,8 @@ export const AUDIENCES: Record<AudienceId, { name: string; short: string; line: 
     metaTitle: 'Free tools for incubators and accelerators', metaDescription: 'Free five-minute tests for incubators: score your operations, check assessment readiness and see what your spreadsheets cost each year.' },
   funds: { name: 'Funds and fund managers', short: 'Funds', line: 'Be LP-ready every quarter, not after a rebuild.', product: 'command',
     metaTitle: 'Free tools for funds and fund managers', metaDescription: 'Free five-minute tests for funds: score your fund operations and check how reliably your portfolio companies report. No sign-up needed.' },
-  'state-bodies': { name: 'State and regional bodies', short: 'State bodies', line: 'See the whole ecosystem, then fund what works.', product: 'orbit',
-    metaTitle: 'Free tools for state and regional startup bodies', metaDescription: 'Test your state startup ecosystem, send one link to your incubators and your startups, and see the combined picture. Free, no sign-up.' },
+  'state-bodies': { name: 'State and network bodies', short: 'State & network bodies', line: 'See every centre you run or fund in one picture, then back what works.', product: 'orbit',
+    metaTitle: 'Free tools for state and network bodies', metaDescription: 'For state bodies and any public or private group that runs several incubators: send one link to your centres and startups and see the combined picture.' },
   founders: { name: 'Startup founders', short: 'Founders', line: 'Know what investors will ask, before they ask.', product: 'ascent',
     metaTitle: 'Free tools for startup founders', metaDescription: 'Free five-minute tests for founders: see how fundable you are and how ready your reporting is for investors. Free, no sign-up needed.' },
 }
@@ -263,7 +263,7 @@ export const AUDIENCE_IDS = Object.keys(AUDIENCES) as AudienceId[]
 
 /** Opening lines per audience. Shown on pages and in emails. */
 export const EDGE: Record<AudienceId, { head: string; body: string }> = {
-  'state-bodies': { head: 'A state startup ecosystem on spreadsheets is a two-edged sword.', body: 'It cuts in your favour today. The day it turns, it hurts the hand that holds it: a ministry question you cannot answer, a centre that left no records, a number that does not match.' },
+  'state-bodies': { head: 'An ecosystem run on spreadsheets is a two-edged sword.', body: 'It cuts in your favour today. The day it turns, it hurts the hand that holds it: a ministry or board question you cannot answer, a centre that left no records, a number that does not match.' },
   incubators: { head: 'Spreadsheets got your centre this far. They are also the other edge.', body: 'The funder who asks for outcomes by cohort, or the colleague who leaves with the file, is when the sheet stops helping.' },
   funds: { head: 'The sheet that ran Fund I will not survive Fund III and an LP audit.', body: 'It works while the fund is small. It fails when someone asks for a number you cannot trace.' },
   founders: { head: 'The numbers in your head got you the first cheque.', body: 'Investors will ask for them in writing, on one page, the same every time.' },
@@ -297,7 +297,7 @@ export const AUDIENCE_FAQ: Record<AudienceId, Array<{ q: string; a: string }>> =
     { q: 'Can I check how my portfolio companies report?', a: 'Yes. Send the founder version of the Portfolio Reporting Check to your companies as a group link.' },
   ],
   'state-bodies': [
-    { q: 'What can a state body test?', a: 'The state ecosystem as a whole, the incubators and centres it funds, and the startups it backs, each with its own test.' },
+    { q: 'Who is this for?', a: 'State and regional bodies, and any public or private group that manages several incubators, such as a university network, a corporate programme or a foundation. You can test the ecosystem as a whole, the centres you run or fund, and the startups they back, each with its own test.' },
     { q: 'Do I need an account?', a: 'No. Scores show straight away. The full report opens when you give your email.' },
     { q: 'How do I test many centres at once?', a: 'Create a group link, send it to your centres, and see the combined picture once three have answered.' },
   ],
