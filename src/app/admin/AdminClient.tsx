@@ -1277,7 +1277,7 @@ function NewsletterSection({ showToast }: { showToast:(m:string)=>void }) {
 }
 
 // ── NAV ────────────────────────────────────────────────────────────────────
-const NAV = [
+const NAV: Array<{ id:string; icon:string; label:string; group:string; href?:string }> = [
   { id:'overview',     icon:'🏠', label:'Overview',     group:'Content'  },
   { id:'content',      icon:'✏️', label:'Page content', group:'Site'     },
   { id:'pricing',      icon:'💷', label:'Pricing and numbers', group:'Site' },
@@ -1289,6 +1289,7 @@ const NAV = [
   { id:'upload',       icon:'⬆️', label:'Upload to R2', group:'Media'    },
   { id:'newsletter',   icon:'📬', label:'Newsletter',   group:'Outreach' },
   { id:'giftemail',    icon:'🎁', label:'Gift email',   group:'Outreach' },
+  { id:'freetools',    icon:'🧪', label:'Free tools (results, groups, waitlist)', group:'Outreach', href:'/admin/tools' },
   { id:'submissions',  icon:'📩', label:'Submissions',  group:'System'   },
   { id:'seo',          icon:'🔍', label:'SEO',           group:'System'   },
   { id:'settings',     icon:'⚙️', label:'Settings',     group:'System'   },
@@ -1628,7 +1629,7 @@ export default function AdminClient() {
             <div key={g}>
               <div style={{ fontFamily:'JetBrains Mono,monospace', fontSize:8.5, letterSpacing:'.14em', textTransform:'uppercase', color:S.text3, padding:'10px 16px 4px' }}>{g}</div>
               {NAV.filter(n=>n.group===g).map(n=>(
-                <div key={n.id} onClick={()=>setSection(n.id as Section)}
+                <div key={n.id} onClick={()=>{ if(n.href) window.location.assign(n.href); else setSection(n.id as Section) }}
                   style={{ display:'flex', alignItems:'center', gap:8, padding:'8px 16px', fontSize:12.5, cursor:'pointer', color:section===n.id?S.text:S.text2, background:section===n.id?'rgba(14,27,46,.05)':'transparent', borderLeft:`2px solid ${section===n.id?S.pink:'transparent'}`, transition:'all .12s' }}
                   onMouseEnter={e=>{ if(section!==n.id)(e.currentTarget as HTMLElement).style.background='rgba(14,27,46,.03)' }}
                   onMouseLeave={e=>{ if(section!==n.id)(e.currentTarget as HTMLElement).style.background='transparent' }}>

@@ -39,7 +39,7 @@ export default function JoinClient({ code, groupName, sender, purpose, tools }: 
           </div>
         ))}
       </div>
-      <p className="ln-small" style={{ marginTop: 14 }}>You get your own full result first. The sender sees group totals only after at least 3 people have responded. <Link href="/tools/privacy" className="ln-tlink">Privacy note</Link></p>
+      <p className="ln-small" style={{ marginTop: 14 }}>You see your own score first; your full report needs your email. The sender sees group totals only after at least 3 people have responded. <Link href="/tools/privacy" className="ln-tlink">Privacy note</Link></p>
     </div>
   )
 }

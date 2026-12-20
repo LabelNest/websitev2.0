@@ -8,6 +8,7 @@ import { AUDIENCES, PRODUCT_NAME, TOOL_BY_ID } from '@/lib/tools/configs'
 import { resultFromAreaScores } from '@/lib/tools/engine'
 import { AssessmentNotice, Shift } from '@/components/tools/Notices'
 import ResultActions from '@/components/tools/ResultActions'
+import UnlockForm from '@/components/tools/UnlockForm'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Your result', robots: { index: false, follow: false } }
@@ -25,6 +26,7 @@ export default async function ResultPage({ params }: Props) {
   const r = resultFromAreaScores(t, row.area_scores)
   const product = PRODUCT_NAME[t.product]
   const high = r.band.tone === 'high'
+  const unlocked = !!row.email
   const weakest = r.gaps[0]
   const pct = (r.total / r.max) * 100
   return (
@@ -44,6 +46,8 @@ export default async function ResultPage({ params }: Props) {
         </div>
         <div className="tl-split" style={{ marginTop: 28 }}>
           <div>
+            {unlocked ? (
+              <>
             <h2 className="ln-h3" style={{ marginBottom: 12 }}>Your score by area</h2>
             <div className="tl-card">
               {r.areas.map((a) => (
@@ -62,11 +66,15 @@ export default async function ResultPage({ params }: Props) {
                 </div>
               ))}
             </div>
+              </>
+            ) : (
+            <UnlockForm token={token} areaCount={t.areas.length} />
+            )}
             {t.assessmentNotice && <AssessmentNotice source={`result:${t.id}`} />}
             <Shift />
           </div>
           <aside style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
-            <ResultActions token={token} toolId={t.id} product={product} productKey={t.product} high={high} weakest={weakest.name} cta={t.cta} hasEmail={!!row.email} inGroup={!!row.group_id} audienceName={AUDIENCES[t.audience].short} />
+            <ResultActions token={token} toolId={t.id} product={product} productKey={t.product} high={high} weakest={unlocked ? weakest.name : ''} cta={t.cta} inGroup={!!row.group_id} audienceName={AUDIENCES[t.audience].short} />
           </aside>
         </div>
       </div></section></main>

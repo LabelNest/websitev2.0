@@ -2,7 +2,7 @@ import type { AudienceId, ProductId, ToolConfig, ToolFaq } from './types'
 
 const common = (what: string): ToolFaq[] => [
   { q: 'How long does it take?', a: 'About five minutes. Your answers are saved in your browser, so a refresh does not lose them.' },
-  { q: 'Do I need to sign up?', a: 'No. You see your full result first, without giving any details. Email is optional and asked only after the result.' },
+  { q: 'Do I need to sign up?', a: 'No account is needed. You see your score and band straight away. To open the full report (every area and your three biggest gaps with a fix for each) you give your email, and we send you a copy.' },
   { q: 'Who can see my answers?', a: `Nobody, unless you send your result yourself. If you took ${what} from a group link, the sender sees your scores, never your answers, and your name only if you tick a box.` },
 ]
 
