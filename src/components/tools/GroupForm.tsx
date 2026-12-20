@@ -81,7 +81,7 @@ export default function GroupForm({ tools }: { tools: Array<{ id: string; title:
         <select id="g-size" value={f.expectedSize} onChange={set('expectedSize')}>{SIZES.map((s) => <option key={s}>{s}</option>)}</select>
         <label className="f" htmlFor="g-purpose">What is the group for? <small>(one line, shown to respondents)</small></label>
         <textarea id="g-purpose" rows={2} maxLength={300} value={f.purpose} onChange={set('purpose')} />
-        <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="company_site" defaultValue="" />
+        <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" name="kx_ref_7" defaultValue="" />
         <label className="chk"><input type="checkbox" checked={notice} onChange={(e) => setNotice(e.target.checked)} /><span>I have read the <a href="/tools/privacy">privacy notice</a>. I understand LabelNest stores my name, role, organisation and email to run this group and verify who I am.</span></label>
         <label className="chk"><input type="checkbox" checked={contact} onChange={(e) => setContact(e.target.checked)} /><span>Optional: LabelNest may contact me about Orbit, Command or Ascent. This is separate and not required.</span></label>
         {err && <p className="tl-err" role="alert">{err}</p>}

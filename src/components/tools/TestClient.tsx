@@ -77,7 +77,7 @@ export default function TestClient({ tool }: { tool: ToolView }) {
         ))}
       </div>
       {last && <label className="chk" style={{ marginTop: 16 }}><input type="checkbox" checked={bench} onChange={(e) => setBench(e.target.checked)} /><span>Include my answers, anonymised, in LabelNest benchmark reports. Ticked by default; untick to opt out.</span></label>}
-      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="company_site" defaultValue="" />
+      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" name="kx_ref_7" defaultValue="" />
       {err && <p className="tl-err" role="alert">{err}</p>}
       <div className="tl-row" style={{ marginTop: 20, justifyContent: 'space-between' }}>
         <button className="ln-btn line" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>

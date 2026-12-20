@@ -14,7 +14,7 @@ export default function EmailRequestForm({ endpoint, button, doneText }: { endpo
     <div>
       <label className="f" htmlFor="rq-email">Email address</label>
       <input id="rq-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" defaultValue="" />
+      <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" name="kx_ref_7" defaultValue="" />
       <button className="ln-btn" style={{ marginTop: 12 }} disabled={busy || !email} onClick={async () => {
         setErr(''); setBusy(true)
         try {
