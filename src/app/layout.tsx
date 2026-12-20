@@ -3,6 +3,7 @@ import { Newsreader, Hanken_Grotesk } from 'next/font/google'
 import ScrollToTop from '@/components/ScrollToTop'
 import KaiWidget from '@/components/KaiWidget'
 import Festive from '@/components/Festive'
+import StatsStripServer from '@/components/StatsStripServer'
 import { GA_SNIPPET } from '@/lib/analytics'
 import './globals.css'
 import './ln.css'
@@ -130,7 +131,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
         />
       </head>
-      <body><ScrollToTop /><Festive />{children}<KaiWidget /></body>
+      <body><ScrollToTop /><Festive /><StatsStripServer />{children}<KaiWidget /></body>
     </html>
   )
 }

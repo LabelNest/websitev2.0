@@ -31,7 +31,7 @@ function A({ href, children, className, style }: { href: string; children: React
 }
 
 const CSS = `
-.nv-wrap{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nv-wrap{position:fixed;top:var(--strip-h,0px);left:0;right:0;z-index:300;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .nv-bar{max-width:1240px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .nv-links{display:flex;align-items:center;gap:20px;list-style:none;margin:0;padding:0}
 .nv-brand{display:flex;align-items:center;gap:10px;height:56px;flex-shrink:0;text-decoration:none;color:var(--text)}
@@ -41,7 +41,7 @@ const CSS = `
 .nv-on{text-decoration:underline;text-decoration-color:var(--brass-line);text-underline-offset:7px;text-decoration-thickness:2px}
 .nv-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;background:var(--text);color:var(--bg);font:600 14px var(--font-sans),system-ui,sans-serif;text-decoration:none;border-radius:2px}
 .nv-cta:hover{opacity:.9}
-.nv-panel{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--bord2);box-shadow:0 40px 60px -40px rgba(14,27,46,.35);max-height:calc(100vh - 64px);overflow-y:auto}
+.nv-panel{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--bord2);box-shadow:0 40px 60px -40px rgba(14,27,46,.35);max-height:calc(100vh - 64px - var(--strip-h,0px));overflow-y:auto}
 .nv-in{max-width:1240px;margin:0 auto;padding:34px 28px 40px;display:grid;grid-template-columns:2.4fr 1fr;gap:56px}
 .nv-eyebrow{font:600 12px var(--font-sans),sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:0 0 12px}
 .nv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}
@@ -76,7 +76,7 @@ const CSS = `
   .nv-pill{display:inline-flex}
   .nv-bar{padding:0 20px}
 }
-.nv-mobile{position:fixed;left:0;right:0;top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px);background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:8px 20px 40px}
+.nv-mobile{position:fixed;left:0;right:0;top:calc(64px + var(--strip-h,0px));height:calc(100vh - 64px - var(--strip-h,0px));height:calc(100dvh - 64px - var(--strip-h,0px));background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:8px 20px 40px}
 .nv-mobile h4{font:600 12px var(--font-sans),sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:26px 0 6px}
 .nv-mobile a.row{display:block;padding:14px 0;border-top:1px solid var(--border);text-decoration:none;color:var(--text);font-family:var(--font-serif),Georgia,serif;font-size:26px;line-height:1.1}
 .nv-mobile a.row small{display:block;font:400 14px var(--font-sans),sans-serif;color:var(--text3);margin-top:3px}
