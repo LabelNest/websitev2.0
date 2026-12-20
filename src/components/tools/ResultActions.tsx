@@ -9,7 +9,7 @@ interface Props { token: string; toolId: string; product: string; productKey: 'o
 export default function ResultActions(p: Props) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [bench, setBench] = useState(false)
+  const [bench, setBench] = useState(true)
   const [sent, setSent] = useState(p.hasEmail)
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
@@ -39,7 +39,7 @@ export default function ResultActions(p: Props) {
             <label className="f" htmlFor="r-name">Name</label><input id="r-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
             <label className="f" htmlFor="r-email">Email</label><input id="r-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             <input ref={hp} className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" defaultValue="" />
-            <label className="chk"><input type="checkbox" checked={bench} onChange={(e) => setBench(e.target.checked)} /><span>Include my answers, anonymised, in LabelNest benchmark reports.</span></label>
+            <label className="chk"><input type="checkbox" checked={bench} onChange={(e) => setBench(e.target.checked)} /><span>Include my answers, anonymised, in LabelNest benchmark reports. Ticked by default; untick to opt out.</span></label>
             <button className="ln-btn" disabled={busy} onClick={async () => {
               setMsg(''); setBusy(true)
               try {
