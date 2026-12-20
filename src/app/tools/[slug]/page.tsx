@@ -135,11 +135,11 @@ export default async function ToolsSlugPage({ params }: Props) {
             <Edge audience={id} />
             {id === 'state-bodies' && (
               <div className="ln-night" style={{ padding: 28, margin: '8px 0 28px' }}>
-                <p className="ln-eyebrow">For state bodies: one ecosystem, three tests</p>
+                <p className="ln-eyebrow">For state bodies and incubator networks, public or private: one ecosystem, three tests</p>
                 <div className="tl-grid" style={{ marginTop: 10 }}>
-                  <div><h3 className="ln-h3" style={{ fontSize: 24 }}>Test your state</h3><p>Can you tell the minister, in a day, how the state&rsquo;s startups are really doing? Take the State Ecosystem Scorecard yourself.</p><Link href="/tools/state-ecosystem-scorecard" className="ln-btn light">Take the scorecard</Link></div>
-                  <div><h3 className="ln-h3" style={{ fontSize: 24 }}>Test your centres</h3><p>Which of your incubators could answer a funder tomorrow, and which run on a spreadsheet and memory? One link finds out.</p><Link href="/tools/groups/new?type=state&tool=incubator-operations-score" className="ln-btn light">Send to your centres</Link></div>
-                  <div><h3 className="ln-h3" style={{ fontSize: 24 }}>Test your startups</h3><p>The founders you backed: do they know their runway, their numbers, their story? Find out before the next investor does.</p><Link href="/tools/groups/new?type=state&tool=fundability-score" className="ln-btn light">Send to your startups</Link></div>
+                  <div><h3 className="ln-h3" style={{ fontSize: 24 }}>Test your ecosystem</h3><p>Can you tell your minister, board or funders, in a day, how your startups are really doing across every centre? Take the scorecard yourself. It is built for state and regional programmes.</p><Link href="/tools/state-ecosystem-scorecard" className="ln-btn light">Take the scorecard</Link></div>
+                  <div><h3 className="ln-h3" style={{ fontSize: 24 }}>Test your centres</h3><p>Which of the incubators you run or fund could answer a funder tomorrow, and which run on a spreadsheet and memory? One link finds out.</p><Link href="/tools/groups/new?type=state&tool=incubator-operations-score" className="ln-btn light">Send to your centres</Link></div>
+                  <div><h3 className="ln-h3" style={{ fontSize: 24 }}>Test your startups</h3><p>The founders across your centres: do they know their runway, their numbers, their story? Find out before the next investor does.</p><Link href="/tools/groups/new?type=state&tool=fundability-score" className="ln-btn light">Send to your startups</Link></div>
                 </div>
               </div>
             )}
@@ -169,7 +169,7 @@ export default async function ToolsSlugPage({ params }: Props) {
               <h2 className="ln-h3" style={{ marginBottom: 8 }}>Questions {a.short.toLowerCase()} ask</h2>
               {afaq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
             </div>
-            <div className="tl-notice"><b>Send it to your people.</b> Create one group link and see how {id === 'state-bodies' ? 'your incubators and startups' : id === 'incubators' ? 'your startups' : id === 'funds' ? 'your portfolio companies' : 'others'} score together. <Link href="/tools/groups/new" className="ln-tlink">Create a group link</Link></div>
+            <div className="tl-notice"><b>Send it to your people.</b> Create one group link and see how {id === 'state-bodies' ? 'your centres and startups' : id === 'incubators' ? 'your startups' : id === 'funds' ? 'your portfolio companies' : 'others'} score together. <Link href="/tools/groups/new" className="ln-tlink">Create a group link</Link></div>
             <Shift />
           </div>
         </section>
