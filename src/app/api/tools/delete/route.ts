@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
     const t = token()
     await sql`INSERT INTO website_tool_deletions (token_hash, email_hash, email, expires_at) VALUES (${sha256(t)}, ${sha256(email)}, ${email}, ${new Date(Date.now() + 86400000).toISOString()})`
     const m = emailDeleteConfirm(`${SITE}/api/tools/delete/confirm?t=${t}`)
-    await sendMail(email, m.subject, m.html, m.text)
+    await sendMail(email, m.subject, m.html, m.text, { bcc: false })
     return NextResponse.json({ ok: true })
   } catch (e) {
     console.error('[tools/delete]', e instanceof Error ? e.message : e)

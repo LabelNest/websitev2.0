@@ -6,23 +6,7 @@ import { SITE } from './server'
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string)
 const F = "font-family:'Segoe UI',Helvetica,Arial,sans-serif;"
 
-/** Sends through Access Admin's mail gateway (Microsoft 365 no-reply mailbox), the same route the year-end gift uses. Returns true only when accepted. */
-export async function sendMail(to: string, subject: string, html: string, text: string): Promise<boolean> {
-  const url = process.env.MAIL_GATEWAY_URL
-  const key = process.env.MAIL_GATEWAY_KEY
-  if (!url || !key) return false
-  try {
-    const res = await fetch(`${url.replace(/\/$/, '')}/api/mail/bulk`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-gate-key': key },
-      body: JSON.stringify({ app: 'website_admin', to, subject, html, text }),
-      signal: AbortSignal.timeout(10000),
-    })
-    return res.ok
-  } catch {
-    return false
-  }
-}
+export { sendMail, toolsMailBcc } from './gateway'
 
 const shell = (inner: string, foot: string) => `<!doctype html><html><body style="margin:0;background:#f4f1ea;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e3ded2;">
