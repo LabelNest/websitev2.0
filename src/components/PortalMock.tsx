@@ -89,7 +89,7 @@ const Ring = ({ pct, label, color = '#1F3A5F' }: { pct: number; label: string; c
 
 const ATLAS = ['Explore', 'Markets', 'Capital managers', 'Capital providers', 'Funds', 'Companies', 'People', 'Market Pulse']
 const COMMAND = ['Fund overview', 'Deal flow', 'Diligence', 'Investment committee', 'LP directory', 'Capital accounts', 'LP reports', 'Automations']
-const ASCENT = ['Data room', 'Readiness', 'Templates', 'Investors', 'Share links', 'Activity']
+const ASCENT = ['Dashboard', 'Build & prepare', 'SRL report', 'Technology', 'Market', 'Business', 'Financial', 'Legal', 'Investor', 'After funding']
 const ORBIT = ['Dashboard', 'Programmes', 'Startups', 'Mentors', 'Capital connect', 'Finance', 'Reports']
 const CONNECT = ['Home', 'Funds', 'Mentors', 'Applications', 'Saved']
 const HR = ['People', 'Hiring', 'Performance', 'Expenses', 'Learning', 'Analytics', 'Documents']
@@ -154,12 +154,20 @@ const SCENES: Record<string, () => ReactNode> = {
     </Frame>
   ),
   'ascent-readiness': () => (
-    <Frame url="ascent.labelnest.in/readiness" nav={ASCENT} on={1} title="Readiness" sub="How complete is the room">
+    <Frame url="ascent.labelnest.in/cr/srl" nav={ASCENT} on={2} title="Startup Readiness Level" sub="Read from your data room">
       <div className="pm-row pm-12">
-        <div className="pm-card"><h4>Score by dimension</h4><Bars tone="b" rows={[['Company', 92], ['Financials', 71], ['Legal', 64], ['Product', 80], ['Team', 88], ['Market', 56]]} /></div>
-        <div className="pm-card"><Ring pct={72} label="of 100" color="#B58A3C" /><div className="pm-k" style={{ textAlign: 'center', marginTop: '.8em' }}>Ready for investor review</div></div>
+        <div className="pm-card"><h4>Six areas, each 0 to 9</h4><Bars tone="b" rows={[['Technology', 5], ['Market', 6], ['Business', 5], ['Financial', 4], ['Legal', 3], ['Investor', 5]]} /></div>
+        <div className="pm-card"><Ring pct={44} label="of 9" color="#4B3FE0" /><div className="pm-k" style={{ textAlign: 'center', marginTop: '.8em' }}>Combined level 4, held back by Legal</div></div>
       </div>
-      <div className="pm-card" style={{ marginTop: '1em' }}><h4>To do</h4>{['Upload audited accounts for last year', 'Add the signed shareholders agreement', 'Complete the market sizing note'].map((t) => <div className="pm-li" key={t}><p>{t}</p><span className="pm-pill a">Missing</span></div>)}</div>
+      <div className="pm-card" style={{ marginTop: '1em' }}><h4>Raise Legal first</h4>{['Add the signed shareholders agreement', 'Record the IP assignment for founders', 'Upload the latest compliance filing'].map((t) => <div className="pm-li" key={t}><p>{t}</p></div>)}</div>
+    </Frame>
+  ),
+  'ascent-verify': () => (
+    <Frame url="ascent.labelnest.in/cr/srl/financial" nav={ASCENT} on={6} title="Financial readiness" sub="Level 5, verified">
+      <div className="pm-row pm-12">
+        <div className="pm-card"><h4>What sets this level</h4>{['Monthly revenue entered for 12 months', 'Audited accounts for last year', 'Cash runway stated'].map((t) => <div className="pm-li" key={t}><p>{t}</p><span className="pm-pill g">Met</span></div>)}</div>
+        <div className="pm-card"><h4>Verification</h4><span className="pm-pill g">Verified by a chartered accountant</span><div className="pm-k" style={{ marginTop: '.8em' }}>Reviewer name and date show next to the level. Valid for 12 months.</div></div>
+      </div>
     </Frame>
   ),
   'ascent-templates': () => (
@@ -326,7 +334,7 @@ const List = ({ rows }: { rows: [string, string, string?, string?][] }) => <div 
 const MORE2: Record<string, () => ReactNode> = {
   'ascent-investor': () => (
     <Frame url="ascent.labelnest.in/cr/view/..." nav={['Overview', 'Our story', 'Traction', 'Financials', 'Team', 'Legal']} on={0} title="Sample Health" sub="Shared with you, confidential">
-      <div className="pm-row pm-c4" style={{ marginBottom: '1em' }}><Stat k="Readiness" v="82" s="Investor ready" /><Stat k="Revenue" v="$1.4M" s="+62% year on year" /><Stat k="Gross margin" v="58%" /><Stat k="Runway" v="14 mo" /></div>
+      <div className="pm-row pm-c4" style={{ marginBottom: '1em' }}><Stat k="Readiness level" v="5 of 9" s="Verified, stated, indicated" /><Stat k="Revenue" v="$1.4M" s="+62% year on year" /><Stat k="Gross margin" v="58%" /><Stat k="Runway" v="14 mo" /></div>
       <div className="pm-row pm-12"><div className="pm-card"><h4>Our story</h4><p style={{ margin: 0 }}>Digital health for tier-two cities. Repeat customers drive three quarters of revenue. Chosen by the founder, in the order the founder wants.</p></div><div className="pm-card"><h4>Shared with you</h4><Bars rows={[['Company', 100, 'Open'], ['Financials', 100, 'Open'], ['Cap table', 0, 'Not shared']]} /></div></div>
     </Frame>
   ),
