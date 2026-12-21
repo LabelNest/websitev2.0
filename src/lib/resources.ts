@@ -195,6 +195,7 @@ export const HUBS: Hub[] = [
         { label: 'Ascent', href: '/nestlens/capital', note: P.ascent },
       ] },
       { heading: 'Free tools', links: [
+        { label: 'Startup readiness level', href: 'https://ascent.labelnest.in/tools/startup-readiness-level?utm_source=labelnest&utm_medium=web&utm_campaign=hub-founders', note: 'Rate your startup from 0 to 9 across six areas.', external: true },
         { label: 'Investor readiness score', href: 'https://ascent.labelnest.in/tools/investor-readiness-score?utm_source=labelnest&utm_medium=web&utm_campaign=hub-founders', note: 'Check your investor readiness score.', external: true },
         { label: 'Pitch deck analyzer', href: 'https://ascent.labelnest.in/tools/pitch-deck-analyzer?utm_source=labelnest&utm_medium=web&utm_campaign=hub-founders', note: 'Run your deck through the analyzer before it reaches an investor.', external: true },
         { label: 'Founder market fit', href: 'https://ascent.labelnest.in/tools/founder-market-fit?utm_source=labelnest&utm_medium=web&utm_campaign=hub-founders', note: 'Test your founder market fit.', external: true },
