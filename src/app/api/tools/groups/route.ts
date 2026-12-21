@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
         ${clip(b.expectedSize, 20)}, ${b.contactConsent === true}, 'pending', ${JSON.stringify(flags)}::jsonb, ${sha256(vt)}, ${new Date(Date.now() + 86400000).toISOString()},
         ${JSON.stringify(readUtm(b.utm))}::jsonb, ${ih})`
     const m = emailVerify(name, groupName, `${SITE}/api/tools/groups/verify?t=${vt}`)
-    const sent = await sendMail(email, m.subject, m.html, m.text)
+    const sent = await sendMail(email, m.subject, m.html, m.text, { bcc: false })
     await recordEvent('group_created', null, code, readUtm(b.utm))
     return NextResponse.json({ ok: true, emailSent: sent })
   } catch (e) {

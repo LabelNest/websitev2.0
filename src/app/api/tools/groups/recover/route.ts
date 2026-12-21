@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
       const dash = token(32)
       await sql`UPDATE website_tool_groups SET dash_token_hash = ${sha256(dash)} WHERE id = ${g.id}`
       const m = emailRecover(g.creator_name, g.name, `${SITE}/d/${dash}`)
-      await sendMail(email, m.subject, m.html, m.text)
+      await sendMail(email, m.subject, m.html, m.text, { bcc: false })
     }
     return NextResponse.json({ ok: true })
   } catch (e) {
