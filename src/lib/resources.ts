@@ -174,7 +174,7 @@ const P = {
   atlas: 'Private markets data and deal sourcing: reviewed profiles of LPs, GPs, funds, companies and people, with a source and date on every field.',
   exchange: 'A marketplace to buy and sell datasets, research reports, alternative data and AI training data, with verified sellers and escrowed payment.',
   command: 'A fund management workspace.',
-  ascent: 'An extended version of data room with a readiness score, email-gated and watermarked sharing, pitch deck analyzer and builder, and deal flow.',
+  ascent: 'An extended version of data room with a Startup Readiness Level from 0 to 9, a readiness score, email-gated and watermarked sharing, pitch deck analyzer and builder, and deal flow.',
   orbit: 'Software for incubators and accelerators to run programmes.',
   connect: 'Apply to open fund theses, connect with mentors and legal partners.',
   avlokan: 'A searchable directory of funders, grants and competitions.',
