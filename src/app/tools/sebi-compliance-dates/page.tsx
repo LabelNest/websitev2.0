@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import FundDates from '@/components/tools/FundDates'
+import Surveys from '@/components/tools/Surveys'
 
 export const metadata: Metadata = {
   title: 'SEBI AIF compliance calendar: free tool',
@@ -21,6 +22,7 @@ export default function Page() {
             <h1 className="ln-h2">What is due for your AIF</h1>
             <p className="ln-lead">Choose your category. The dates update on this page. Nothing is sent or saved.</p>
             <FundDates />
+            <Surveys />
           </div>
         </section>
       </main>
