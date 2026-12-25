@@ -18,7 +18,12 @@ const GOALS = [
   { id: 'cost', label: 'Count what spreadsheets cost' },
 ]
 // Which goals a tool answers. Used only by the selector chips.
-const GOAL_OF: Record<string, string> = { 'incubator-operations-score': 'score', 'fund-operations-score': 'score', 'state-ecosystem-scorecard': 'score', 'assessment-readiness-check': 'assess', 'portfolio-reporting-check-fund': 'report', 'portfolio-reporting-check-company': 'report raise', 'fundability-score': 'raise score', 'spreadsheet-cost-calculator': 'cost' }
+const GOAL_OF: Record<string, string> = { 'incubator-operations-score': 'score', 'fund-operations-score': 'score', 'state-ecosystem-scorecard': 'score', 'assessment-readiness-check': 'assess', 'portfolio-reporting-check-fund': 'report', 'portfolio-reporting-check-company': 'report raise', 'fundability-score': 'raise score', 'fund-dpdp-readiness': 'assess', 'spreadsheet-cost-calculator': 'cost' }
+
+const FUND_EXTRAS = [
+  { href: '/tools/sebi-compliance-dates', title: 'SEBI AIF compliance dates', hook: 'Which filings fall due for your fund next?' },
+  { href: '/tools/fund-calculators', title: 'Fund calculators', hook: 'TVPI, carry waterfall, capital call share and cyber resilience tier.' },
+]
 
 export const metadata: Metadata = {
   title: 'Free tools for incubators, funds and founders',
@@ -74,6 +79,9 @@ export default function ToolsHub() {
                   {a === 'incubators' && (
                     <div className="tl-card" data-card data-goals="cost"><span className="tl-tag">{AUDIENCES[a].short}</span><h3>{CALCULATOR.title}</h3><p>{CALCULATOR.hook}</p><p className="tl-meta">6 inputs · 1 minute · leads to Orbit</p><Link href={`/tools/${CALCULATOR.id}`} className="ln-btn" style={{ alignSelf: 'flex-start' }}>Calculate</Link></div>
                   )}
+                  {a === 'funds' && FUND_EXTRAS.map((x) => (
+                    <div className="tl-card" key={x.href} data-card data-goals=""><span className="tl-tag">{AUDIENCES[a].short}</span><h3>{x.title}</h3><p>{x.hook}</p><Link href={x.href} className="ln-btn" style={{ alignSelf: 'flex-start' }}>Open</Link></div>
+                  ))}
                   {founderToolCards(a).map((c) => (
                     <div className="tl-card" key={c.href} data-card data-goals={a === 'founders' ? 'raise' : ''}><span className="tl-tag ex">Existing tool</span><h3>{c.title}</h3><p className="tl-meta">{c.note}</p><a href={c.href} className="ln-btn line" style={{ alignSelf: 'flex-start' }}>Open</a></div>
                   ))}
