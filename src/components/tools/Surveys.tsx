@@ -2,6 +2,7 @@ import { surveysFor } from '@/lib/tools/surveys'
 
 // Opens in a new tab so the visitor keeps the tool and their answers.
 export default function Surveys({ audience = 'all' }: { audience?: Parameters<typeof surveysFor>[0] }) {
+  if (surveysFor(audience).length === 0) return null
   return (
     <div style={{ marginTop: 32 }}>
       <h2 className="ln-h3" style={{ marginBottom: 12 }}>Tell us in a minute</h2>
