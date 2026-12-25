@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import FundCalculators from '@/components/tools/FundCalculators'
+import Surveys from '@/components/tools/Surveys'
 
 export const metadata: Metadata = {
   title: 'Fund calculators: TVPI, carry waterfall, capital call',
@@ -21,6 +22,7 @@ export default function Page() {
             <h1 className="ln-h2">Calculators for fund managers</h1>
             <p className="ln-lead">Fund multiples, carry, capital calls and your cyber resilience tier.</p>
             <FundCalculators />
+            <Surveys />
           </div>
         </section>
       </main>

@@ -8,6 +8,7 @@ import { breadcrumbSchema } from '@/lib/seo'
 import { Shift } from '@/components/tools/Notices'
 import { founderToolCards } from '@/lib/tools/existing'
 import HubChips from '@/components/tools/HubChips'
+import Surveys from '@/components/tools/Surveys'
 
 const WHO = AUDIENCE_IDS.map((a) => ({ id: a, label: AUDIENCES[a].short === 'Incubators' ? 'Incubator' : AUDIENCES[a].short === 'Funds' ? 'Fund manager' : AUDIENCES[a].short === 'State & network bodies' ? 'State or network body' : 'Founder' }))
 const GOALS = [
@@ -89,6 +90,7 @@ export default function ToolsHub() {
               </div>
             ))}
             </div>
+            <Surveys />
             <Shift />
           </div>
         </section>
