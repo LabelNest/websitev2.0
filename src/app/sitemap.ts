@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/who-we-serve/founder`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/numbers`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/tools`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    ...[...AUDIENCE_IDS, CALCULATOR.id, ...TOOLS.map((t) => t.id)].map((s) => ({ url: `${baseUrl}/tools/${s}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...[...AUDIENCE_IDS, CALCULATOR.id, 'sebi-compliance-dates', 'fund-calculators', ...TOOLS.map((t) => t.id)].map((s) => ({ url: `${baseUrl}/tools/${s}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${baseUrl}/tools/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/who-we-serve/incubator`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/who-we-serve/partner`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },

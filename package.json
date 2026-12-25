@@ -7,7 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types src/lib/gate.test.ts src/lib/gift.test.ts src/lib/tools/engine.test.ts src/lib/tools/external.test.ts src/lib/tools/mail.test.ts src/lib/festive.test.ts",
+    "test": "node --test --experimental-strip-types src/lib/gate.test.ts src/lib/gift.test.ts src/lib/tools/engine.test.ts src/lib/tools/fund.test.ts src/lib/tools/external.test.ts src/lib/tools/mail.test.ts src/lib/festive.test.ts",
     "migrate": "node scripts/migrate.mjs",
     "seed": "node scripts/seed.mjs"
   },
