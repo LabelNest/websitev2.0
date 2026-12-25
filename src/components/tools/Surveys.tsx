@@ -1,12 +1,12 @@
-import { FUND_SURVEYS } from '@/lib/tools/surveys'
+import { surveysFor } from '@/lib/tools/surveys'
 
 // Opens in a new tab so the visitor keeps the tool and their answers.
-export default function Surveys() {
+export default function Surveys({ audience = 'all' }: { audience?: Parameters<typeof surveysFor>[0] }) {
   return (
     <div style={{ marginTop: 32 }}>
       <h2 className="ln-h3" style={{ marginBottom: 12 }}>Tell us in a minute</h2>
       <div className="tl-grid">
-        {FUND_SURVEYS.map((s) => (
+        {surveysFor(audience).map((s) => (
           <div className="tl-card" key={s.href}>
             <h3>{s.title}</h3>
             <p>{s.line}</p>

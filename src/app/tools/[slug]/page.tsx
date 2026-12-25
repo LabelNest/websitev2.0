@@ -59,7 +59,7 @@ function ToolShell({ id, title, hook, measures, audience, product, faq, count, c
                 <p style={{ maxWidth: 640 }}>{measures}</p>
                 <Edge audience={audience} />
                 {children}
-                {audience === 'funds' && <Surveys />}
+                <Surveys audience={audience} />
                 {notice && <AssessmentNotice source={`tool:${id}`} />}
                 <div className="tl-faq" style={{ marginTop: 32 }}>
                   <h2 className="ln-h3" style={{ marginBottom: 8 }}>Questions people ask</h2>
@@ -170,7 +170,7 @@ export default async function ToolsSlugPage({ params }: Props) {
                 <div className="tl-card"><h3><Link href={`/tools/${CALCULATOR.id}`} style={{ color: 'inherit' }}>{CALCULATOR.title}</Link></h3><p>{CALCULATOR.measures}</p><p className="tl-meta">For incubators · 6 inputs · about 1 minute</p></div>
               )}
             </div>
-            {id === 'funds' && <Surveys />}
+            <Surveys audience={id} />
             <div className="tl-faq" style={{ marginTop: 32 }}>
               <h2 className="ln-h3" style={{ marginBottom: 8 }}>Questions {a.short.toLowerCase()} ask</h2>
               {afaq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
