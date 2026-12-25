@@ -22,7 +22,7 @@ export default function Page() {
             <h1 className="ln-h2">Calculators for fund managers</h1>
             <p className="ln-lead">Fund multiples, carry, capital calls and your cyber resilience tier.</p>
             <FundCalculators />
-            <Surveys />
+            <Surveys audience="funds" />
           </div>
         </section>
       </main>

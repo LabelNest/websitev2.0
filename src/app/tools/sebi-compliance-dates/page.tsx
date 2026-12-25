@@ -22,7 +22,7 @@ export default function Page() {
             <h1 className="ln-h2">What is due for your AIF</h1>
             <p className="ln-lead">Choose your category. The dates update on this page. Nothing is sent or saved.</p>
             <FundDates />
-            <Surveys />
+            <Surveys audience="funds" />
           </div>
         </section>
       </main>
