@@ -25,8 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const countries = (await getCountries().catch(() => [])).filter((c) => isIndexable(c.organisations))
   const marketPages: MetadataRoute.Sitemap = countries.length
     ? [
-        { url: `${baseUrl}/markets`, lastModified: new Date(countries.map((c) => c.latest).sort().at(-1)!), changeFrequency: 'weekly', priority: 0.8 },
-        ...countries.map((c) => ({ url: `${baseUrl}/markets/${c.slug}`, lastModified: new Date(c.latest), changeFrequency: 'weekly' as const, priority: 0.7 })),
+        { url: `${baseUrl}/countries`, lastModified: new Date(countries.map((c) => c.latest).sort().at(-1)!), changeFrequency: 'weekly', priority: 0.8 },
+        ...countries.map((c) => ({ url: `${baseUrl}/countries/${c.slug}`, lastModified: new Date(c.latest), changeFrequency: 'weekly' as const, priority: 0.7 })),
       ]
     : []
 

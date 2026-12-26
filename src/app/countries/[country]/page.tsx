@@ -20,7 +20,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = await getMarket((await params).country)
   if (!m) return {}
-  const meta = await pageMetadata(`/markets/${m.slug}`, {
+  const meta = await pageMetadata(`/countries/${m.slug}`, {
     title: `${m.name} private markets: funds, managers and investors`,
     description: `${fmt(m.funds)} investment funds, ${fmt(m.managers)} fund managers and ${fmt(m.companies)} companies in ${inSentence(m.name)} on NestLens, by city, fund type and year.`,
   })
@@ -72,13 +72,13 @@ export default async function CountryMarket({ params }: Props) {
     { label: 'Incubators and accelerators', n: m.builders },
   ].filter((t) => t.n > 0)
   const jsonLd = [
-    breadcrumbSchema([{ name: 'Markets', path: '/markets' }, { name: m.name, path: `/markets/${m.slug}` }]),
+    breadcrumbSchema([{ name: 'Countries', path: '/countries' }, { name: m.name, path: `/countries/${m.slug}` }]),
     {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
       name: `${m.name} private markets`,
       description: `Counts of funds, fund managers, investors and companies in ${place} recorded on NestLens.`,
-      url: `https://labelnest.in/markets/${m.slug}`,
+      url: `https://labelnest.in/countries/${m.slug}`,
       dateModified: m.latest,
       spatialCoverage: m.name,
       creator: { '@type': 'Organization', name: 'LabelNest', url: 'https://labelnest.in' },
@@ -94,7 +94,7 @@ export default async function CountryMarket({ params }: Props) {
       <main className="ln-page">
         <section className="ln-sec mk" style={{ paddingTop: 48 }}>
           <div className="ln-wrap">
-            <p className="ln-eyebrow"><Link href="/markets">Markets</Link> / {m.name}</p>
+            <p className="ln-eyebrow"><Link href="/countries">Countries</Link> / {m.name}</p>
             <h1 className="ln-h1 mk-h1">{m.name} private markets</h1>
             <p className="ln-lead">
               NestLens tracks {fmt(m.funds)} investment funds, {fmt(m.managers)} venture capital, private equity and other fund managers, {fmt(m.providers)} investors in funds and {fmt(m.companies)} startups and companies in {place}.
@@ -151,7 +151,7 @@ export default async function CountryMarket({ params }: Props) {
                 Counts cover records published on NestLens with {m.name} as headquarters or fund country. They describe NestLens coverage, not the whole market. Records still being classified are left out of the breakdowns.
                 Sources: {m.sebi.length || m.gift.length ? 'SEBI and IFSCA registrations and ' : ''}NestLens research. Information only, not investment advice.
               </p>
-              <p><Link href="/markets">See other countries</Link></p>
+              <p><Link href="/countries">See other countries</Link></p>
             </section>
           </div>
         </section>

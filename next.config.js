@@ -39,6 +39,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The country pages first went out under /markets; Atlas already has a screen called Markets.
+      { source: '/markets', destination: '/countries', permanent: true },
+      { source: '/markets/:path*', destination: '/countries/:path*', permanent: true },
       // Links in NestLens emails sent before 2026-12-07 pointed at this site (a mail-sending service had no app address set, so it fell back to labelnest.in).
       // None of these paths exist here; each is an app page, so people who click an old email land on the right place. Temporary, not permanent.
       { source: '/subscription', destination: 'https://nestlens.labelnest.in/workspace/subscription', permanent: false },
