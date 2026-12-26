@@ -18,6 +18,9 @@ interface Props {
   schemaType: string
   primary: { label: string; href: string; external?: boolean }
   secondary?: { label: string; href: string }
+  highlight?: { label: string; href: string }
+  /** Shown above the page heading. */
+  top?: ReactNode
   stats?: { label: string; value: string }[]
   children?: ReactNode
 }
@@ -45,7 +48,7 @@ const CSS = `
 .pd-faq p{margin:12px 0 0;max-width:46em}
 `
 
-export default async function ProductDetail({ id, name, path, schemaType, primary, secondary, stats, children }: Props) {
+export default async function ProductDetail({ id, name, path, schemaType, primary, secondary, highlight, top, stats, children }: Props) {
   const [raw, st] = await Promise.all([getContent(), getAtlasStats()])
   const c = deepFill(raw, st)
   const k = (s: string) => `pd.${id}.${s}`
@@ -72,6 +75,7 @@ export default async function ProductDetail({ id, name, path, schemaType, primar
       <style>{CSS}</style>
       <Nav />
       <main className="ln-page">
+        {top}
 
         <section style={{ padding: '88px 0 80px' }}>
           <div className="ln-wrap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,460px),1fr))', gap: 56, alignItems: 'end' }}>
@@ -83,6 +87,7 @@ export default async function ProductDetail({ id, name, path, schemaType, primar
               <p className="ln-lead" style={{ margin: '0 0 28px', maxWidth: '32em' }}>{text(c, k('lead'))}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
                 {primary.external ? <a className="ln-btn" href={primary.href} target="_blank" rel="noopener noreferrer">{primary.label}</a> : <Link className="ln-btn" href={primary.href}>{primary.label}</Link>}
+                {highlight && <Link className="ln-btn" href={highlight.href} style={{ background: '#FBBF24', borderColor: '#B45309', color: '#111827', fontWeight: 800 }}>{highlight.label}</Link>}
                 {secondary && <Link className="ln-btn line" href={secondary.href}>{secondary.label}</Link>}
               </div>
               <p className="ln-small" style={{ margin: '16px 0 0' }}>{text(c, k('note'))}</p>

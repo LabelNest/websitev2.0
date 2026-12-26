@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import ProductDetail from '@/components/ProductDetail'
 import PlanSection from '@/components/PlanSection'
+import CountriesMap from '@/components/CountriesMap'
 import { getAtlasStats } from '@/lib/plans'
 import { pageMetadata } from '@/lib/seo'
 
@@ -20,6 +21,8 @@ export default async function AtlasPage() {
     <ProductDetail
       id="atlas" name="Atlas" path="/nestlens/intelligence" schemaType="SoftwareApplication"
       primary={{ label: 'Open Atlas', href: 'https://atlas.labelnest.in', external: true }}
+      highlight={{ label: '🌍 Countries', href: '/countries' }}
+      top={<CountriesMap />}
       secondary={{ label: 'See pricing', href: '/nestlens/pricing#atlas' }}
       stats={[{ label: 'entities', value: s.entities }, { label: 'funds', value: s.funds }, { label: 'companies', value: s.companies }, { label: 'people', value: s.people }]}
     >
