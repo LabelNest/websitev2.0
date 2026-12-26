@@ -211,7 +211,7 @@ export const CONTENT_FIELDS: ContentField[] = [
   L(P_PRICE, 'Atlas', 'pricing.atlas.note', 'Note under the table', 'Higher plans add alerts, faster refresh, API access and a discount on each record unlocked. Enterprise: custom seats and an SLA.'),
   L(P_PRICE, 'Exchange', 'pricing.exchange.freeNote', 'Free plan: extra terms', '25% platform fee on closed deals.'),
   L(P_PRICE, 'Exchange', 'pricing.exchange.sellerNote', 'Seller plan: extra terms', '15% platform fee on closed deals.'),
-  L(P_PRICE, 'Command', 'pricing.command.note', 'Note under the table', 'Every feature. 3 seats, 1 vehicle, 50 portfolio companies, 100 LPs tracked, 20 AI memo credits a month and 2,000 Atlas credits a year. Free tier: 1 fund room and 5 portfolio companies.'),
+  L(P_PRICE, 'Command', 'pricing.command.note', 'Note under the table', 'Every feature. 3 seats, 1 vehicle, 50 portfolio companies, 100 LPs tracked, 20 AI memo credits a month and 2,000 Atlas credits a year. Onboarding and migration in 24 hours.'),
   L(P_PRICE, 'Ascent', 'pricing.ascent.note', 'Note', 'Thirty days of full access, free. Then the room turns read-only unless you subscribe.'),
   L(P_PRICE, 'Ascent', 'pricing.ascent.includes', 'What the founder plan includes', 'Every section, investor sharing links and analytics, unlimited readiness audits, a free mentor introduction call.'),
   L(P_PRICE, 'Ascent', 'pricing.ascent.group', 'Group of startups', 'One price for a cohort, a network or a portfolio.'),
