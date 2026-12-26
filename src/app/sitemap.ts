@@ -8,6 +8,8 @@ import { getTeamData } from '@/lib/team-feed'
 import { PLAYBOOKS, CHECKED } from '@/lib/playbooks'
 import { RESOURCES, HUBS, RESOURCES_CHECKED } from '@/lib/resources'
 import { AUDIENCE_IDS, CALCULATOR, TOOLS } from '@/lib/tools/configs'
+import { getCountries } from '@/lib/markets'
+import { isIndexable } from '@/lib/markets-shared'
 
 const baseUrl = 'https://labelnest.in'
 
@@ -18,6 +20,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getTeamMembers().catch(() => []),
     getTeamData().catch(() => ({ people: [] })),
   ])
+
+  // Country pages with enough records; the date is that of the newest record, so it moves only when the numbers do.
+  const countries = (await getCountries().catch(() => [])).filter((c) => isIndexable(c.organisations))
+  const marketPages: MetadataRoute.Sitemap = countries.length
+    ? [
+        { url: `${baseUrl}/markets`, lastModified: new Date(countries.map((c) => c.latest).sort().at(-1)!), changeFrequency: 'weekly', priority: 0.8 },
+        ...countries.map((c) => ({ url: `${baseUrl}/markets/${c.slug}`, lastModified: new Date(c.latest), changeFrequency: 'weekly' as const, priority: 0.7 })),
+      ]
+    : []
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
@@ -162,5 +173,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }))
 
-  return [...staticPages, ...vsPages, ...briefingPages, ...playbookPages, ...legalPages, ...teamPages]
+  return [...staticPages, ...marketPages, ...vsPages, ...briefingPages, ...playbookPages, ...legalPages, ...teamPages]
 }
