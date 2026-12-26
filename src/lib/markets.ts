@@ -24,7 +24,10 @@ export interface Market extends CountryIndex {
   events: Count[]
   topManagerCity: string | null
   topManagers: Count[]
+  abroad: AbroadFirm[]
 }
+
+export interface AbroadFirm { name: string; home: string }
 
 export const getCountries = cache(async (): Promise<CountryIndex[]> => {
   const rows = await sql`
@@ -39,6 +42,53 @@ export const getCountries = cache(async (): Promise<CountryIndex[]> => {
       FROM e WHERE NULLIF(btrim(c), '') IS NOT NULL GROUP BY c ORDER BY 2 DESC`
   return (rows as Omit<CountryIndex, 'slug'>[]).map((r) => ({ ...r, slug: countrySlug(r.name) }))
 })
+
+// Firms with a head office elsewhere for which we hold a sourced office, location or regulator licence here.
+// Not part of any headline count. For the United States only SEC-registered advisers (801-) count as licensed;
+// exempt reporting advisers (802-) are not.
+async function getAbroad(name: string): Promise<AbroadFirm[]> {
+  const rows = await sql`
+    WITH raw AS (
+      SELECT COALESCE(entity_id, id) AS e, name, hq_country AS home, other_office_country AS other, office_locations_json AS offices, sec_registration AS sec
+        FROM an_gp_profile WHERE deleted_at IS NULL AND visible_in_nestlens
+      UNION ALL SELECT COALESCE(entity_id, id), name, hq_country, other_office_country, office_locations_json, NULL FROM an_lp_profile WHERE deleted_at IS NULL AND visible_in_nestlens
+      UNION ALL SELECT COALESCE(entity_id, id), name, hq_country, other_office_country, NULL, NULL FROM an_sp_profile WHERE deleted_at IS NULL AND visible_in_nestlens
+      UNION ALL SELECT COALESCE(entity_id, id), name, hq_country, NULL, NULL, NULL FROM an_pc_profile WHERE deleted_at IS NULL AND visible_in_nestlens
+      UNION ALL SELECT id, name, country, NULL, NULL, NULL FROM an_venture_studios WHERE deleted_at IS NULL AND visible_in_nestlens
+    ), f AS (
+      -- some head office values are still stored as codes or old names
+      SELECT e, name, other, offices, sec,
+             CASE btrim(home) WHEN 'IN' THEN 'India' WHEN 'US' THEN 'United States' WHEN 'UK' THEN 'United Kingdom'
+                  WHEN 'UAE' THEN 'United Arab Emirates' WHEN 'SG' THEN 'Singapore' WHEN 'Czech Republic' THEN 'Czechia' ELSE btrim(home) END AS home
+        FROM raw
+    ), here AS (
+      SELECT e FROM f WHERE other = ${name} AND home <> ${name}
+         AND EXISTS (SELECT 1 FROM an_field_sources s WHERE s.entity_id = f.e AND s.field_key LIKE 'other_office%')
+      UNION SELECT e FROM f, jsonb_array_elements(CASE WHEN jsonb_typeof(f.offices) = 'array' THEN f.offices ELSE '[]'::jsonb END) AS o
+       WHERE f.home <> ${name} AND o->>'country' = ${name} AND o->>'source_url' LIKE 'http%'
+      UNION SELECT f.e FROM f
+        JOIN an_entity_locations l ON l.entity_id = f.e::text
+        JOIN an_locations a ON a.id = l.location_id
+       WHERE f.home <> ${name} AND a.country = ${name}
+         AND EXISTS (SELECT 1 FROM an_field_sources s WHERE s.entity_id = f.e AND (s.field_key = 'locations' OR s.field_key LIKE '%office%'))
+      UNION SELECT i.entity_id FROM an_entity_identifiers i
+        JOIN (VALUES ('ADGM_FSP', 'United Arab Emirates'), ('DFSA_REF', 'United Arab Emirates'), ('SCA_CODE', 'United Arab Emirates'),
+                     ('SEBI_REG_NO', 'India'), ('SEBI_FVCI_REG_NO', 'India'), ('IFSCA_REG_NO', 'India'),
+                     ('FCA_FRN', 'United Kingdom'), ('ASIC_AFSL', 'Australia'), ('FSCA_FSP', 'South Africa'),
+                     ('AMF_AGREMENT', 'France'), ('CBI_REF', 'Ireland')) AS r(type, country) ON r.type = i.identifier_type
+       WHERE i.deleted_at IS NULL AND NULLIF(btrim(i.source), '') IS NOT NULL AND r.country = ${name}
+      UNION SELECT e FROM f WHERE ${name} = 'United States' AND home <> ${name} AND sec LIKE '801-%'
+         AND EXISTS (SELECT 1 FROM an_field_sources s WHERE s.entity_id = f.e AND s.field_key = 'sec_registration')
+    )
+    SELECT min(f.name) AS name, min(f.home) AS home
+      FROM f JOIN here USING (e)
+     WHERE NULLIF(f.home, '') IS NOT NULL
+       AND f.e NOT IN (SELECT e FROM f WHERE home = ${name} AND e IS NOT NULL)
+       AND lower(f.name) NOT IN (SELECT lower(name) FROM f WHERE home = ${name} AND name IS NOT NULL)
+     GROUP BY lower(f.name)
+     ORDER BY 1`
+  return rows as AbroadFirm[]
+}
 
 export const getMarket = cache(async (slug: string): Promise<Market | null> => {
   const country = (await getCountries()).find((c) => c.slug === slug)
@@ -79,7 +129,7 @@ export const getMarket = cache(async (slug: string): Promise<Market | null> => {
   const cities = [...allCities].sort((a, b) => b.total - a.total).slice(0, 10)
   const managerCity = [...allCities].sort((a, b) => b.managers - a.managers)[0]
 
-  const [fundRows, sectorRows, providerRows, eventRows, topRows] = await Promise.all([
+  const [fundRows, sectorRows, providerRows, eventRows, topRows, abroad] = await Promise.all([
     sql`
       SELECT NULLIF(btrim(fund_type), '') AS type, vintage_year AS vintage,
              CASE WHEN registration_number ~* '^IN/AIF[123]/' THEN 'sebi' WHEN registration_number ~* '^IFSC/' THEN 'gift' END AS register,
@@ -117,6 +167,7 @@ export const getMarket = cache(async (slug: string): Promise<Market | null> => {
          WHERE g.deleted_at IS NULL AND g.visible_in_nestlens AND g.hq_country = ${name} AND lower(btrim(g.hq_city)) = lower(${managerCity.city})
          GROUP BY g.id, g.name HAVING count(f.id) >= 3 ORDER BY 2 DESC, 1 LIMIT 10`
       : Promise.resolve([]),
+    getAbroad(name),
   ])
 
   const funds = fundRows as { type: string | null; vintage: number | null; register: string | null; category: string | null; n: number }[]
@@ -151,5 +202,6 @@ export const getMarket = cache(async (slug: string): Promise<Market | null> => {
     events: eventRows as Count[],
     topManagerCity: managerCity?.city ?? null,
     topManagers: topRows as Count[],
+    abroad,
   }
 })

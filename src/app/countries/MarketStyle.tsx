@@ -18,6 +18,9 @@ const CSS = `
 .mk-bar strong,.mk-row strong,.mk-card td{text-align:right;font-variant-numeric:tabular-nums}
 .mk-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
 .mk-scroll{overflow-x:auto}
+.mk-tall{max-height:520px;overflow-y:auto}
+.mk-group{font-family:var(--font-serif),serif;font-weight:400;font-size:26px;color:var(--text);margin:0}
+.mk .mk-group+.mk-note{margin-bottom:14px}
 .mk-card table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
 .mk-card th,.mk-card td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right}
 .mk-card th:first-child{text-align:left}
