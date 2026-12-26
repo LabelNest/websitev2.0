@@ -4,13 +4,18 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
-import { getMarket, type Count, type Market } from '@/lib/markets'
+import { getCountries, getMarket, type Count, type Market } from '@/lib/markets'
 import { fmt, inSentence, isIndexable } from '@/lib/markets-shared'
 import MarketStyle from '../MarketStyle'
 
 export const revalidate = 86400
 
 type Props = { params: Promise<{ country: string }> }
+
+// Indexed countries are built ahead of time and refreshed daily; the rest are built on first visit and then cached.
+export async function generateStaticParams() {
+  return (await getCountries()).filter((c) => isIndexable(c.organisations)).map((c) => ({ country: c.slug }))
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = await getMarket((await params).country)
