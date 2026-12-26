@@ -105,6 +105,8 @@ export default async function CountryMarket({ params }: Props) {
               <a className="ln-btn line" href="#method">How we count</a>
             </div>
 
+            <h2 className="mk-group">Headquartered in {place}</h2>
+            <p className="mk-note">Organisations whose head office is in {place}, and funds recorded for {place}. These are the totals.</p>
             <div className="mk-totals">
               {totals.map((t) => <div key={t.label}><b>{fmt(t.n)}</b><span>{t.label}</span></div>)}
             </div>
@@ -140,6 +142,23 @@ export default async function CountryMarket({ params }: Props) {
               <Bars title="Activity, last 12 months" note="Events recorded for managers and companies here." rows={m.events} />
               <Bars title="Investors in funds" note="By type, where the type is on file." rows={m.providerTypes} />
             </div>
+
+            {m.abroad.length > 0 && (
+              <section className="mk-card">
+                <h2>Operating in {place} from abroad</h2>
+                <p className="mk-note">
+                  Firms with a head office in another country for which we hold a sourced office, location or regulator licence in {place}. Not counted in the totals above. {fmt(m.abroad.length)} on file.
+                </p>
+                <div className="mk-scroll mk-tall">
+                  <table>
+                    <thead><tr><th>Firm</th><th>Home country</th></tr></thead>
+                    <tbody>
+                      {m.abroad.map((f) => <tr key={f.name}><th>{f.name}</th><td>{f.home}</td></tr>)}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
 
             <section className="mk-card">
               <h2>Common questions</h2>
