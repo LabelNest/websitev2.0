@@ -52,7 +52,7 @@ const DATA: VsPageData = {
   },
   finalTag: 'Start where you are',
   finalHeading: 'Not raised yet? Build your data room first.',
-  finalBody: 'Free to start. Investor tier scoring included. Built for Indian and emerging market fund managers.',
+  finalBody: 'Onboarding and migration in 24 hours. Investor tier scoring included. Built for Indian and emerging market fund managers.',
   finalPrimaryCta: { href: 'https://nestlens.labelnest.in', label: 'Open Capital Readiness ↗', external: true },
   finalSecondaryCta: { href: '/vs/dynamo', label: 'Also see: vs Dynamo Software →' },
 }
