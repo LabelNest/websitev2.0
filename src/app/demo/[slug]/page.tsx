@@ -4,114 +4,77 @@ import { notFound } from 'next/navigation'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CopyLink from '@/components/CopyLink'
+import ProductDemo from '@/components/demo/ProductDemo'
+import { CSS } from '@/components/demo/shared'
 import { pageMetadata } from '@/lib/seo'
-import { DEMOS, SITE_URL, demoUrl, getDemo, r2Url } from '@/lib/demos'
+import { DEMO_DATE, PRODUCTS, SITE_URL, demoUrl, getProduct, playable, videosFor } from '@/lib/demos'
+import { GUIDES } from '@/lib/guides'
 
 type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
-  return DEMOS.map((d) => ({ slug: d.slug }))
+  return PRODUCTS.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const d = getDemo(slug)
-  if (!d) return { title: 'Demo' }
-  const base = await pageMetadata(`/demo/${slug}`, {
-    title: `${d.title}`,
-    description: d.summary,
-  })
-  const image = d.posterKey ? r2Url(d.posterKey) : `${SITE_URL}/og-default.png`
+  const p = getProduct(slug)
+  if (!p) return { title: 'Demo' }
+  const title = `${p.name} demo and guide`
+  const base = await pageMetadata(`/demo/${slug}`, { title, description: p.blurb })
+  const first = playable(videosFor(slug)[0])
   return {
     ...base,
-    openGraph: {
-      ...base.openGraph,
-      type: 'video.other',
-      images: [{ url: image, width: 1200, height: 630 }],
-      videos: [{ url: r2Url(d.videoKey), type: 'video/mp4' }],
-    },
-    twitter: { ...base.twitter, images: [image] },
+    openGraph: { ...base.openGraph, type: 'video.other', images: [{ url: first.poster, width: 1280, height: 720 }], videos: [{ url: first.src, type: 'video/mp4' }] },
+    twitter: { ...base.twitter, images: [first.poster] },
   }
 }
 
-export default async function DemoPage({ params }: Props) {
+export default async function ProductDemoPage({ params }: Props) {
   const { slug } = await params
-  const d = getDemo(slug)
-  if (!d) notFound()
-  const url = demoUrl(d.slug)
-  const others = DEMOS.filter((x) => x.slug !== d.slug)
+  const p = getProduct(slug)
+  if (!p) notFound()
+  const videos = videosFor(slug).map(playable)
+  // One video from each related product, then their others, so "People also watch" is varied.
+  const related = p.related.map((r) => videosFor(r).map(playable))
+  const others = [...related.map((list) => list[0]), ...related.flatMap((list) => list.slice(1))]
 
-  const schema = {
+  const schema = videos.map((v) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    name: d.title,
-    description: d.summary,
-    uploadDate: d.date,
-    contentUrl: r2Url(d.videoKey),
-    thumbnailUrl: d.posterKey ? r2Url(d.posterKey) : `${SITE_URL}/og-default.png`,
-    publisher: {
-      '@type': 'Organization',
-      name: 'LabelNest India Private Limited',
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-default.png` },
-    },
-  }
+    name: v.title,
+    description: v.summary,
+    uploadDate: DEMO_DATE,
+    duration: `PT${Math.floor(v.seconds / 60)}M${v.seconds % 60}S`,
+    contentUrl: v.src,
+    thumbnailUrl: v.poster,
+    publisher: { '@type': 'Organization', name: 'LabelNest India Private Limited', logo: { '@type': 'ImageObject', url: `${SITE_URL}/og-default.png` } },
+  }))
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <style>{CSS}</style>
       <Nav />
-      <main style={{ paddingTop: 64 }}>
-        <section style={{ padding: '56px 28px 24px' }}>
-          <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-            <Link href="/demo" style={{ fontSize: 13.5, color: 'var(--text3)', textDecoration: 'none' }}>← All demos</Link>
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.1em', textTransform: 'uppercase', color: '#9A4B1F', margin: '22px 0 12px' }}>
-              {d.product} · Demo
-            </div>
-            <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: 'clamp(28px,4.2vw,44px)', fontWeight: 800, letterSpacing: '-.03em', lineHeight: 1.1, color: 'var(--text)', margin: '0 0 14px' }}>
-              {d.title}
-            </h1>
-            <p style={{ fontSize: 16.5, lineHeight: 1.7, color: 'var(--text2)', margin: '0 0 24px', maxWidth: 680 }}>{d.summary}</p>
-
-            <div style={{ borderRadius: 16, overflow: 'hidden', background: '#000', border: '1px solid var(--border)' }}>
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster={d.posterKey ? r2Url(d.posterKey) : undefined}
-                style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '16 / 9' }}
-              >
-                <source src={r2Url(d.videoKey)} type="video/mp4" />
-                Your browser cannot play this video. <a href={r2Url(d.videoKey)}>Download it instead</a>.
-              </video>
-            </div>
-
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', padding: '20px 0 8px', alignItems: 'center' }}>
-              <Link href="/contact" style={{ font: '600 13px var(--font-sans),system-ui,sans-serif', padding: '9px 14px', borderRadius: 8, background: 'var(--text)', color: 'var(--bg)', textDecoration: 'none' }}>
-                Book a walkthrough
-              </Link>
-              <Link href={d.productHref} style={{ font: '600 13px var(--font-sans),system-ui,sans-serif', padding: '9px 14px', borderRadius: 8, border: '1px solid var(--border)', color: 'var(--text)', textDecoration: 'none' }}>
-                About {d.product}
-              </Link>
-              <CopyLink text={url} label="Copy link" copiedLabel="Link copied" variant="ghost" />
+      <main className="ln-page">
+        <section style={{ padding: '80px 0 28px' }}>
+          <div className="ln-wrap">
+            <Link href="/demo" className="ln-tlink">All demos</Link>
+            <p className="ln-eyebrow" style={{ marginTop: 22 }}>{p.tagline}</p>
+            <h1 className="ln-h1">{p.name}</h1>
+            <p className="ln-lead" style={{ maxWidth: '34em' }}>{p.blurb}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 22, alignItems: 'center' }}>
+              <Link className="ln-btn" href="/contact">Book a walkthrough</Link>
+              <Link className="ln-btn line" href={p.href}>About {p.name}</Link>
+              <CopyLink text={demoUrl(p.slug)} label="Copy page link" copiedLabel="Link copied" variant="ghost" />
             </div>
           </div>
         </section>
-
-        {others.length > 0 && (
-          <section style={{ padding: '24px 28px 80px' }}>
-            <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--text3)', marginBottom: 14 }}>More demos</div>
-              <div style={{ display: 'grid', gap: 14 }}>
-                {others.map((o) => (
-                  <Link key={o.slug} href={`/demo/${o.slug}`} style={{ display: 'block', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 14, padding: '18px 22px', textDecoration: 'none' }}>
-                    <div style={{ fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{o.title}</div>
-                    <div style={{ fontSize: 14, color: 'var(--text2)' }}>{o.summary}</div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+        <section style={{ padding: '16px 0 96px' }}>
+          <div className="ln-wrap">
+            <ProductDemo product={p.slug} videos={videos} others={others} tasks={GUIDES[p.slug] ?? []} />
+          </div>
+        </section>
       </main>
       <Footer />
     </>

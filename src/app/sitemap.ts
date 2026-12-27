@@ -3,7 +3,7 @@ import { getBriefings, getLegalDocuments, getTeamMembers } from '@/lib/db'
 import { LISTED_ANNOUNCEMENTS } from '@/lib/announcements'
 import { publicReviews, SECTIONS } from '@/lib/annualReviews'
 import { LISTED_PARTNERS } from '@/lib/partners'
-import { DEMOS } from '@/lib/demos'
+import { PRODUCTS, DEMO_DATE } from '@/lib/demos'
 import { getTeamData } from '@/lib/team-feed'
 import { PLAYBOOKS, CHECKED } from '@/lib/playbooks'
 import { RESOURCES, HUBS, RESOURCES_CHECKED } from '@/lib/resources'
@@ -66,8 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...publicReviews().map((r) => ({ url: `${baseUrl}/annual-review/${r.slug}`, lastModified: new Date(r.published ?? new Date()), changeFrequency: 'yearly' as const, priority: 0.7 })),
     ...publicReviews().flatMap((r) => SECTIONS.map((s) => ({ url: `${baseUrl}/annual-review/${r.slug}/${s.slug}`, lastModified: new Date(r.published ?? new Date()), changeFrequency: 'yearly' as const, priority: 0.6 }))),
     { url: `${baseUrl}/demo`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/demo/guide`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
-    ...DEMOS.map((d) => ({ url: `${baseUrl}/demo/${d.slug}`, lastModified: new Date(d.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...PRODUCTS.map((p) => ({ url: `${baseUrl}/demo/${p.slug}`, lastModified: new Date(DEMO_DATE), changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${baseUrl}/partners`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/partners-and-clients`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     ...LISTED_PARTNERS.map((p) => ({ url: `${baseUrl}/partners-and-clients/${p.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.6 })),

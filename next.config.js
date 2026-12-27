@@ -39,6 +39,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The guides moved into each product's demo page on 2026-12-27.
+      { source: '/demo/guide', destination: '/demo', permanent: true },
+      { source: '/demo/guide/:path*', destination: '/demo', permanent: true },
       // The country pages first went out under /markets; Atlas already has a screen called Markets.
       { source: '/markets', destination: '/countries', permanent: true },
       { source: '/markets/:path*', destination: '/countries/:path*', permanent: true },

@@ -89,6 +89,7 @@ export default async function ProductDetail({ id, name, path, schemaType, primar
                 {primary.external ? <a className="ln-btn" href={primary.href} target="_blank" rel="noopener noreferrer">{primary.label}</a> : <Link className="ln-btn" href={primary.href}>{primary.label}</Link>}
                 {highlight && <Link className="ln-btn" href={highlight.href} style={{ background: '#FBBF24', borderColor: '#B45309', color: '#111827', fontWeight: 800 }}>{highlight.label}</Link>}
                 {secondary && <Link className="ln-btn line" href={secondary.href}>{secondary.label}</Link>}
+                <Link className="ln-btn line" href={`/demo/${id}`}>Watch the demo</Link>
               </div>
               <p className="ln-small" style={{ margin: '16px 0 0' }}>{text(c, k('note'))}</p>
               {primary.external && <p className="ln-small" style={{ margin: '6px 0 0' }}>Live at <a className="ln-tlink" href={primary.href} target="_blank" rel="noopener noreferrer">{primary.href.replace(/^https?:\/\//, '')}</a></p>}
