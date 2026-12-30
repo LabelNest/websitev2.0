@@ -12,6 +12,8 @@ import { pageMetadata } from '@/lib/seo'
 import { getContent, text, items } from '@/lib/siteContent'
 import { getAtlasStats } from '@/lib/plans'
 import { getBriefings, getTeamMembers } from '@/lib/db'
+import { getCountries } from '@/lib/markets'
+import { isIndexable } from '@/lib/markets-shared'
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('/', {
@@ -57,9 +59,10 @@ export default async function HomePage() {
         { value: stats.companies, label: 'portfolio companies' },
         { value: stats.people, label: 'people, with dated career moves' },
       ]
-  const [briefings, team] = await Promise.all([
+  const [briefings, team, countries] = await Promise.all([
     getBriefings().then((b) => b.filter((x) => !/newsletter/i.test(x.scope)).slice(0, 3)).catch(() => []),
     getTeamMembers().catch(() => []),
+    getCountries().then((list) => list.filter((x) => isIndexable(x.organisations)).slice(0, 12)).catch(() => []),
   ])
   const founder = team.find((t) => /ankit/i.test(t.name))
   const methodImage = text(c, 'home.method.image')
@@ -216,6 +219,23 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* COUNTRIES */}
+        {countries.length > 0 && (
+          <section className="ln-rule ln-sec">
+            <div className="ln-wrap">
+              <p className="ln-eyebrow">Countries</p>
+              <h2 className="ln-h2">Private markets by country</h2>
+              <p className="ln-lead" style={{ margin: '20px 0 0', maxWidth: '30em' }}>Investment funds, fund managers, investors and companies tracked by NestLens, country by country.</p>
+              <ul style={{ listStyle: 'none', margin: '32px 0 28px', padding: 0, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                {countries.map((x) => (
+                  <li key={x.slug}><Link className="ln-btn line" href={`/countries/${x.slug}`}>{x.name}</Link></li>
+                ))}
+              </ul>
+              <Link className="ln-tlink" href="/countries">See all countries</Link>
+            </div>
+          </section>
+        )}
 
         {/* VIDEO (only when a link is set) */}
         {text(c, 'home.video.url') && (
