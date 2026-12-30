@@ -5,7 +5,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { getCountries, getMarket, type Count, type Market } from '@/lib/markets'
-import { fmt, inSentence, isIndexable } from '@/lib/markets-shared'
+import { countryDescription, countryTitle, fmt, inSentence, isIndexable } from '@/lib/markets-shared'
 import MarketStyle from '../MarketStyle'
 
 export const revalidate = 86400
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = await getMarket((await params).country)
   if (!m) return {}
   const meta = await pageMetadata(`/countries/${m.slug}`, {
-    title: `${m.name} private markets: funds, managers and investors`,
-    description: `${fmt(m.funds)} investment funds, ${fmt(m.managers)} fund managers and ${fmt(m.companies)} companies in ${inSentence(m.name)} on NestLens, by city, fund type and year.`,
+    title: countryTitle(m.name),
+    description: countryDescription(m),
   })
   return isIndexable(m.organisations) ? meta : { ...meta, robots: { index: false, follow: true } }
 }

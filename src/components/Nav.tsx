@@ -144,7 +144,7 @@ export default function Nav() {
             </li>
             <li><Link href="/partners-and-clients" className={`nv-link ${is('/partners-and-clients') || is('/partners') ? 'nv-on' : ''}`}>Partners &amp; Clients</Link></li>
             <li style={{ position: 'relative' }}>
-              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/announcements') || is('/briefings') || is('/reports') || is('/demo') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
+              <button className={`nv-btn ${open === 'company' || is('/about') || is('/team') || is('/careers') || is('/announcements') || is('/briefings') || is('/reports') || is('/demo') || is('/countries') ? 'nv-on' : ''}`} onClick={() => toggle('company')} aria-expanded={open === 'company'}>Company {chev}</button>
               {open === 'company' && <div className="nv-drop" style={{ top: 34, left: -20 }}>{COMPANY.map((r) => <A key={r.href} href={r.href}>{r.label}</A>)}</div>}
             </li>
           </ul>

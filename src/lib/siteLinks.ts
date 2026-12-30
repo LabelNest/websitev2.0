@@ -66,6 +66,7 @@ export function freeToolLinks(campaign: string): NamedLink[] {
 
 /** Pages people read to learn: the same names in the top bar's Company menu and the footer's Learn column. */
 export const LEARN_LINKS: NamedLink[] = [
+  { label: 'Countries', href: '/countries' },
   { label: 'Announcements', href: '/announcements' },
   { label: 'Briefings and newsletters', href: '/briefings' },
   { label: 'Research reports', href: '/reports' },
