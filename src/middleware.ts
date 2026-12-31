@@ -3,6 +3,15 @@ import type { NextRequest } from 'next/server'
 import { jwtVerify } from 'jose'
 import { gateAllows, jwtSecretBytes } from '@/lib/gate'
 
+// Old /team addresses whose person now has a page under another spelling. Matched exactly (case matters).
+const MOVED_TEAM_PAGES: Record<string, string> = {
+  '/team/Rahul_Kumar': '/team/rahul-kumar',
+  '/team/richa_sharma': '/team/richa-sharma',
+  '/team/sowmya_polakonda': '/team/sowmya-polakonda',
+  '/team/Jeevan_Prakash_K_V': '/team/jeevan-prakash-k-v',
+  '/team/Damodar-Sharma': '/team/damodar-sharma',
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
@@ -22,6 +31,9 @@ export async function middleware(request: NextRequest) {
     url.port = ''
     return NextResponse.redirect(url, 308)
   }
+
+  const moved = MOVED_TEAM_PAGES[pathname]
+  if (moved) return NextResponse.redirect(new URL(moved, request.url), 301)
 
   // Protect /admin routes (but not the login page itself or the login API)
   if (pathname.startsWith('/admin') && pathname !== '/admin/login') {

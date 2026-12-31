@@ -163,7 +163,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Only members with a real slug have a /team/[slug] page at all --
   // TeamMember.slug is nullable (see lib/db.ts).
-  const teamSlugs = [...new Set([...teamData.people.map(p => p.slug), ...teamMembers.flatMap(m => (m.slug ? [m.slug] : []))])]
+  // A website-table slug spelled differently from the feed's ("a_b" for "a-b") is an old address that redirects, so it is not listed.
+  const feedSlugs = new Set(teamData.people.map(p => p.slug))
+  const oldSpelling = (slug: string) => !feedSlugs.has(slug) && feedSlugs.has(slug.toLowerCase().replace(/_/g, '-'))
+  const teamSlugs = [...new Set([...feedSlugs, ...teamMembers.flatMap(m => (m.slug && !oldSpelling(m.slug) ? [m.slug] : []))])]
   const teamPages: MetadataRoute.Sitemap = teamSlugs
     .map(slug => ({
       url: `${baseUrl}/team/${slug}`,

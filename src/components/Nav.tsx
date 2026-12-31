@@ -39,7 +39,7 @@ const CSS = `
 .nv-btn,.nv-link{background:none;border:0;padding:0;font:500 14px var(--font-sans),system-ui,sans-serif;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
 .nv-btn:hover,.nv-link:hover{text-decoration:underline;text-decoration-color:var(--brass-line);text-underline-offset:7px;text-decoration-thickness:2px}
 .nv-on{text-decoration:underline;text-decoration-color:var(--brass-line);text-underline-offset:7px;text-decoration-thickness:2px}
-.nv-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;background:var(--text);color:var(--bg);font:600 14px var(--font-sans),system-ui,sans-serif;text-decoration:none;border-radius:2px}
+.nv-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;background:var(--text);color:var(--bg);font:600 14px var(--font-sans),system-ui,sans-serif;text-decoration:none;border-radius:2px;white-space:nowrap}
 .nv-cta:hover{opacity:.9}
 .nv-panel{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--bord2);box-shadow:0 40px 60px -40px rgba(14,27,46,.35);max-height:calc(100vh - 64px - var(--strip-h,0px));overflow-y:auto}
 .nv-in{max-width:1240px;margin:0 auto;padding:34px 28px 40px;display:grid;grid-template-columns:2.4fr 1fr;gap:56px}
@@ -61,6 +61,9 @@ const CSS = `
 .nv-drop a{display:block;padding:10px 20px;font:500 14.5px var(--font-sans),sans-serif;color:var(--text);text-decoration:none}
 .nv-drop a:hover{background:var(--bg2)}
 .nv-m{display:none}
+.nv-right{display:flex;align-items:center;gap:20px}
+/* The full row only just fits the 1240px bar: tighten it, and show the festive switch without its words (it keeps its name for screen readers and on hover). */
+@media (min-width:1240px){.nv-links,.nv-right{gap:13px}.nv-bar .fxt-label{display:none}}
 .nv-ft{display:inline-flex;align-items:center;gap:2px}
 .nv-shine,.nv-pill{position:relative;align-items:center;border:1.5px solid var(--teal,#12706A);border-radius:99px;color:var(--teal,#12706A);font:600 14px var(--font-sans),system-ui,sans-serif;text-decoration:none;white-space:nowrap;background:linear-gradient(110deg,transparent 35%,rgba(18,112,106,.28) 50%,transparent 65%) 200% 0/250% 100% no-repeat,rgba(18,112,106,.07);animation:nv-sweep 3.4s ease-in-out infinite}
 .nv-shine{display:inline-flex;min-height:36px;padding:0 15px}
@@ -149,7 +152,7 @@ export default function Nav() {
             </li>
           </ul>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <div className="nv-right">
             <FestiveToggle />
             <a className="nv-link nv-desk" href="https://nestlens.labelnest.in" style={{ fontSize: 14.5 }}>NestLens</a>
             <Link className="nv-cta nv-desk" href="/contact">Talk to us</Link>

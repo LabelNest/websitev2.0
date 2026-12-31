@@ -2,9 +2,15 @@
 // a scheme, e.g. "www.linkedin.com/in/handle" — rendered as <a href> directly, that
 // resolves as a same-origin relative path instead of an external link (confirmed live
 // 2026-08-16 via GSC: labelnest.in/www.linkedin.com/in/jeevanprakashkv showing as a
-// 404 in Coverage). Prepend https:// whenever no scheme is already present.
+// 404 in Coverage). Prepend https:// whenever no scheme is already present. A path on this site
+// ("/careers") stays as it is, and a bare email address becomes a mail link.
 export function normalizeExternalUrl(url: string): string {
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`
+  const u = url.trim()
+  if (/^(https?|mailto|tel):/i.test(u)) return u
+  if (u.startsWith('//')) return `https:${u}`
+  if (u.startsWith('/') && !/^\/(www\.|linkedin\.com)/i.test(u)) return u
+  if (/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(u)) return `mailto:${u}`
+  return `https://${u.replace(/^\//, '')}`
 }
 
 // Timestamp display — always IST (Asia/Kolkata), regardless of viewer/server timezone

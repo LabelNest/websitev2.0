@@ -24,7 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: countryTitle(m.name),
     description: countryDescription(m),
   })
-  return isIndexable(m.organisations) ? meta : { ...meta, robots: { index: false, follow: true } }
+  // The share image is opengraph-image.tsx in this folder; show it large.
+  const card: Metadata = { ...meta, twitter: { ...meta.twitter, card: 'summary_large_image' } }
+  return isIndexable(m.organisations) ? card : { ...card, robots: { index: false, follow: true } }
 }
 
 function Bars({ title, note, rows }: { title: string; note: string; rows: Count[] }) {

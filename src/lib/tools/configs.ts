@@ -331,7 +331,7 @@ export const AUDIENCE_FAQ: Record<AudienceId, Array<{ q: string; a: string }>> =
     { q: 'Who is this for?', a: 'State and regional bodies, and any public or private group that manages several incubators, such as a university network, a corporate programme or a foundation. You can test the ecosystem as a whole, the centres you run or fund, and the startups they back, each with its own test.' },
     { q: 'Do I need an account?', a: 'No. Scores show straight away. The full report opens when you give your email.' },
     { q: 'How do I test many centres at once?', a: 'Create a group link, send it to your centres, and see the combined picture once three have answered.' },
-    { q: 'Is this an official assessment?', a: 'No. It is not an official assessment by any government body, and LabelNest is not affiliated with AIM, NITI Aayog, DST, DBT or DPIIT.' },
+    { q: 'Is this an official assessment?', a: 'No. It is not an official assessment by any government body, and LabelNest is not affiliated with AIM, NITI Aayog, DST, DBT or DPIIT. These tests check your records against the questions assessments tend to ask; they do not predict an official score.' },
   ],
   founders: [
     { q: 'What do the founder tests cover?', a: 'How fundable you are, and how ready your numbers and reporting are for investors.' },
