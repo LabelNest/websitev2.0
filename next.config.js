@@ -39,6 +39,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The 2026 year-end gift page closed with the offer; links in the emails sent then still point here.
+      { source: '/gift', destination: '/', permanent: false },
       // The guides moved into each product's demo page on 2026-12-27.
       { source: '/demo/guide', destination: '/demo', permanent: true },
       { source: '/demo/guide/:path*', destination: '/demo', permanent: true },

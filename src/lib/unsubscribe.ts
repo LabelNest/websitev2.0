@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'crypto'
 
 // Signed unsubscribe links: the token is an HMAC of the address, so only links we issued work and nobody can
-// unsubscribe a stranger by guessing. Same recipe is used by scripts/schedule-gift-email.mjs when it builds links.
+// unsubscribe a stranger by guessing.
 export function cleanAddress(raw: string): string {
   return String(raw ?? '').trim().toLowerCase()
 }

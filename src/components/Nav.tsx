@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import FestiveToggle from '@/components/FestiveToggle'
 import { AUDIENCE_INDEX, COMPANY_LINKS, CORE_PRODUCTS, LEARN_LINKS, MORE_PRODUCTS, WHO_CHOICES, freeToolLinks, isExternal } from '@/lib/siteLinks'
 
 // The menu bar. Two large dropdowns (Products, Who it is for) say what each product works with,
@@ -62,8 +61,8 @@ const CSS = `
 .nv-drop a:hover{background:var(--bg2)}
 .nv-m{display:none}
 .nv-right{display:flex;align-items:center;gap:20px}
-/* The full row only just fits the 1240px bar: tighten it, and show the festive switch without its words (it keeps its name for screen readers and on hover). */
-@media (min-width:1240px){.nv-links,.nv-right{gap:13px}.nv-bar .fxt-label{display:none}}
+/* The full row only just fits the 1240px bar: tighten it. */
+@media (min-width:1240px){.nv-links,.nv-right{gap:13px}}
 .nv-ft{display:inline-flex;align-items:center;gap:2px}
 .nv-shine,.nv-pill{position:relative;align-items:center;border:1.5px solid var(--teal,#12706A);border-radius:99px;color:var(--teal,#12706A);font:600 14px var(--font-sans),system-ui,sans-serif;text-decoration:none;white-space:nowrap;background:linear-gradient(110deg,transparent 35%,rgba(18,112,106,.28) 50%,transparent 65%) 200% 0/250% 100% no-repeat,rgba(18,112,106,.07);animation:nv-sweep 3.4s ease-in-out infinite}
 .nv-shine{display:inline-flex;min-height:36px;padding:0 15px}
@@ -153,7 +152,6 @@ export default function Nav() {
           </ul>
 
           <div className="nv-right">
-            <FestiveToggle />
             <a className="nv-link nv-desk" href="https://nestlens.labelnest.in" style={{ fontSize: 14.5 }}>NestLens</a>
             <Link className="nv-cta nv-desk" href="/contact">Talk to us</Link>
             <Link className="nv-pill" href="/tools" onClick={() => setMobile(false)}>Free tools</Link>
